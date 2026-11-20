@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Secrets / konfigurasi lokal
+.env
+.env.*
+!.env.example
+
+# Database lokal (berisi data case & foto)
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Log
+*.log
+npm-debug.log*
