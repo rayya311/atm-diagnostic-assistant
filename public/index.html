@@ -496,12 +496,54 @@ textarea { min-height: 130px; resize: vertical; line-height: 1.55; }
 ========================================================= */
 .troubleshooting-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px; }
 .troubleshooting-grid .full { grid-column: 1 / -1; }
+.ts-checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px 14px; }
+.ts-check { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: var(--text); cursor: pointer; line-height: 1.4; }
+.ts-check input { width: auto; margin-top: 2px; flex-shrink: 0; }
+.ts-group-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; color: var(--text-soft); margin: 6px 0; }
+.ts-check-group { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-top: 8px; }
+.ts-check-group summary { cursor: pointer; font-weight: 600; font-size: 13px; }
+.ts-check-group[open] summary { margin-bottom: 10px; }
+.ts-preview { font-family: Consolas, monospace; font-size: 12.5px; min-height: 150px; background: #F8FAFC; }
 .result-box { padding: 20px; border-radius: 13px; background: var(--green-bg); border: 1px solid #BBF7D0; }
 .result-box h3 { margin: 0 0 8px; color: var(--green-dark); font-size: 14px; }
 .result-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 15px; }
 .result-item { padding: 12px; background: white; border-radius: 9px; border: 1px solid #D1FAE5; }
 .result-item label { display: block; margin-bottom: 4px; color: var(--text-soft); font-size: 9px; font-weight: 700; text-transform: uppercase; }
 .result-item p { margin: 0; font-size: 11px; line-height: 1.5; }
+
+/* Riwayat case serupa (tertutup default, isi bisa di-scroll) */
+.similar-details > summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.similar-details > summary::-webkit-details-marker { display: none; }
+.similar-details:not([open]) > summary { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
+.similar-toggle::after { content: 'Tampilkan ▾'; font-size: 12px; font-weight: 600; color: var(--blue-700); white-space: nowrap; }
+.similar-details[open] .similar-toggle::after { content: 'Sembunyikan ▴'; }
+:root[lang="en"] .similar-toggle::after { content: 'Show ▾'; }
+:root[lang="en"] .similar-details[open] .similar-toggle::after { content: 'Hide ▴'; }
+
+/* Tombol bahasa ID / EN */
+.lang-switch { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; background: #fff; }
+.lang-switch button { border: 0; background: transparent; padding: 5px 11px; font-size: 11px; font-weight: 700; color: var(--text-soft); cursor: pointer; }
+.lang-switch button.active { background: var(--blue-700); color: #fff; }
+.lang-switch-login { position: fixed; top: 16px; right: 16px; z-index: 5; }
+.similar-scroll { max-height: 360px; overflow-y: auto; padding-right: 4px; }
+.similar-case { padding: 16px; border: 1px solid var(--border); border-radius: 12px; background: #FAFCFF; }
+.similar-case + .similar-case { margin-top: 12px; }
+.history-list { list-style: none; margin: 0; padding: 0 0 0 14px; border-left: 2px solid var(--border); }
+.history-item { position: relative; padding: 0 0 14px 14px; }
+.history-item::before { content: ''; position: absolute; left: -21px; top: 3px; width: 10px; height: 10px; border-radius: 50%; background: var(--blue-500); border: 2px solid #fff; box-shadow: 0 0 0 1px var(--border); }
+.history-item.ev-closed::before { background: var(--green-dark); }
+.history-item.ev-analyzed::before { background: var(--orange-500); }
+.history-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.history-head strong { font-size: 12px; color: var(--text); }
+.history-detail { font-size: 11px; color: var(--text-soft); margin-top: 3px; overflow-wrap: anywhere; }
+.history-more { margin-top: 6px; font-size: 11px; }
+.history-more summary { cursor: pointer; color: var(--blue-700); }
+.history-more p { margin: 4px 0 0; overflow-wrap: anywhere; }
+.similar-case .result-grid { margin-top: 10px; }
+.similar-case .result-item { border-color: var(--border); }
+.similar-head { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.similar-head strong { color: var(--blue-700); font-size: 13px; }
+.similar-reasons { margin: 8px 0 0; padding-left: 18px; color: var(--text-soft); font-size: 11px; line-height: 1.6; }
 
 /* =========================================================
    TABLE
@@ -648,6 +690,10 @@ tbody tr:last-child td { border-bottom: none; }
      LOGIN PAGE
 ========================================================= -->
 <div id="loginPage">
+    <div class="lang-switch lang-switch-login" role="group" aria-label="Language" data-no-i18n>
+        <button type="button" data-lang="id" onclick="setLang('id')">ID</button>
+        <button type="button" data-lang="en" onclick="setLang('en')">EN</button>
+    </div>
     <div class="login-container">
 
         <div class="login-brand">
@@ -701,22 +747,20 @@ tbody tr:last-child td { border-bottom: none; }
             <div class="sidebar-section">
                 <div class="sidebar-label">Menu Utama</div>
 
-                <button id="navDashboard" class="nav-item active" onclick="showDashboard()">
+                <button id="navDashboard" class="nav-item active" onclick="go('/dashboard')">
                     <span class="nav-icon" data-icon="grid"></span> Dashboard
                 </button>
-                <button id="navNewCase" class="nav-item" onclick="showNewCase()">
-                    <span class="nav-icon" data-icon="file"></span> Diagnostic Case
+                <button id="navNewCase" class="nav-item" onclick="go('/new-case')">
+                    <span class="nav-icon" data-icon="file"></span> <span id="navNewCaseLabel">Diagnostic Case</span>
                 </button>
-                <button id="navMachines" class="nav-item" onclick="showMachines()">
+                <button id="navMachines" class="nav-item" onclick="go('/machines')">
                     <span class="nav-icon" data-icon="atm"></span> Mesin ATM
                 </button>
-                <button id="navHistory" class="nav-item" onclick="showHistory()">
-                    <span class="nav-icon" data-icon="history"></span> Historical Case
+                <button id="navHistory" class="nav-item" onclick="go('/history')">
+                    <span class="nav-icon" data-icon="history"></span> <span id="navHistoryLabel">Historical Case</span>
                 </button>
-                <button id="navReport" class="nav-item" onclick="showPlaceholder('navReport','Laporan','Ringkasan dan laporan diagnosis','chart')">
-                    <span class="nav-icon" data-icon="chart"></span> Laporan
-                </button>
-                <button id="navSettings" class="nav-item" onclick="showPlaceholder('navSettings','Pengaturan','Pengaturan sistem dan akun','gear')">
+                    </button>
+                <button id="navSettings" class="nav-item" onclick="go('/settings')">
                     <span class="nav-icon" data-icon="gear"></span> Pengaturan
                 </button>
             </div>
@@ -751,6 +795,10 @@ tbody tr:last-child td { border-bottom: none; }
                 </div>
 
                 <div class="topbar-right">
+                    <div class="lang-switch" role="group" aria-label="Language" data-no-i18n>
+                        <button type="button" data-lang="id" onclick="setLang('id')">ID</button>
+                        <button type="button" data-lang="en" onclick="setLang('en')">EN</button>
+                    </div>
                     <div class="topbar-status">
                         <span class="status-dot"></span>
                         Sistem Online
@@ -810,6 +858,471 @@ function hydrateIcons() {
         brand.dataset.done = '1';
     }
 }
+
+
+/* =========================================================
+   BAHASA (ID / EN)
+   Teks di kode boleh ditulis dalam salah satu bahasa. Lapisan ini
+   menerjemahkan teks yang tampil di layar ke bahasa yang dipilih
+   (dua arah), termasuk placeholder/title dan pesan error server.
+   Data (log, hasil AI, isian teknisi) tidak ikut diterjemahkan.
+========================================================= */
+const I18N_PAIRS = [
+    // Umum / navigasi
+    ['Masuk untuk mengakses sistem diagnosis ATM.', 'Sign in to access the ATM diagnostic system.'],
+    ['Masuk ke Sistem', 'Sign In'],
+    ['Menu Utama', 'Main Menu'],
+    ['Mesin ATM', 'ATM Machines'],
+    ['Riwayat Case', 'Historical Case'],
+    ['Pengaturan', 'Settings'],
+    ['Pengguna', 'User'],
+    ['Teknisi', 'Technician'],
+    ['Monitoring dan diagnosis kerusakan ATM', 'ATM fault monitoring and diagnosis'],
+    ['Sistem Online', 'System Online'],
+    ['Keluar', 'Logout'],
+    ['Buka menu', 'Open menu'],
+    ['Notifikasi', 'Notifications'],
+    ['Batal', 'Cancel'],
+    ['← Kembali', '← Back'],
+    ['Lihat', 'View'],
+    ['Halaman ini belum tersedia.', 'This page is not available yet.'],
+    ['Terjadi kesalahan.', 'An error occurred.'],
+    ['Silakan tunggu sebentar.', 'Please wait a moment.'],
+    ['Riwayat Saya', 'My History'],
+    ['Buat Diagnostic Case', 'Create Diagnostic Case'],
+
+    // Login
+    ['Masukkan username', 'Enter username'],
+    ['Masukkan password', 'Enter password'],
+    ['Username dan password wajib diisi.', 'Username and password are required.'],
+
+    // Pengaturan
+    ['Akun Saya', 'My Account'],
+    ['Informasi akun yang sedang login.', 'Information about the signed-in account.'],
+    ['Nama', 'Name'],
+    ['Peran', 'Role'],
+    ['Ganti Password', 'Change Password'],
+    ['Minimal 8 karakter. Perangkat lain yang login dengan akun ini akan dikeluarkan.', 'At least 8 characters. Other devices signed in with this account will be signed out.'],
+    ['Password Lama', 'Current Password'],
+    ['Password Baru', 'New Password'],
+    ['Ulangi Password Baru', 'Repeat New Password'],
+    ['Simpan Password', 'Save Password'],
+    ['Kelola Pengguna', 'Manage Users'],
+    ['Tambah Pengguna', 'Add User'],
+    ['Contoh: username', 'Example: username'],
+    [', nama "Budi Santoso", role Teknisi.', ', name "Budi Santoso", role Technician.'],
+    ['Nama Lengkap', 'Full Name'],
+    ['Password Awal', 'Initial Password'],
+    ['Reset Password Pengguna', 'Reset User Password'],
+    ['Untuk pengguna yang lupa password. Pengguna tersebut akan dikeluarkan dan harus login dengan password baru.', 'For users who forgot their password. The user will be signed out and must sign in with the new password.'],
+    ['Nama teknisi', 'Technician name'],
+    ['Minimal 8 karakter', 'At least 8 characters'],
+    ['Isi password lama dan password baru.', 'Enter the current and new password.'],
+    ['Password baru minimal 8 karakter.', 'The new password must be at least 8 characters.'],
+    ['Ulangi password baru tidak sama.', 'The repeated new password does not match.'],
+    ['Password berhasil diganti. Gunakan password baru saat login berikutnya.', 'Password changed. Use the new password next time you sign in.'],
+    ['Username, nama, dan password awal wajib diisi.', 'Username, name, and initial password are required.'],
+    ['Isi password baru.', 'Enter a new password.'],
+    ['Akun Anda dan pengelolaan pengguna', 'Your account and user management'],
+    ['Akun dan keamanan', 'Account and security'],
+    ['Pilih pengguna', 'Select user'],
+
+    // Dashboard
+    ['Tidak ada ATM yang memerlukan penanganan segera.', 'No ATMs need immediate attention.'],
+    ['Memuat dashboard...', 'Loading dashboard...'],
+    ['hari ini', 'today'],
+    ['Case Terbuka', 'Open Cases'],
+    ['Status OPEN', 'OPEN status'],
+    ['Menunggu Analisis AI', 'Awaiting AI Analysis'],
+    ['Menunggu ditutup', 'Awaiting closure'],
+    ['Sudah Didiagnosis', 'Diagnosed'],
+    ['Perlu perhatian', 'Needs attention'],
+    ['Tren Case Mingguan', 'Weekly Case Trend'],
+    ['7 hari terakhir', 'Last 7 days'],
+    ['Masuk', 'Incoming'],
+    ['Selesai', 'Completed'],
+    ['Eskalasi', 'Escalation'],
+    ['Status ATM Kritis', 'Critical ATM Status'],
+    ['Perlu penanganan segera', 'Needs immediate attention'],
+    ['Case Terbaru', 'Latest Cases'],
+    ['10 case terakhir', 'Last 10 cases'],
+    ['Belum ada diagnostic case', 'No diagnostic cases yet'],
+    ['Buat case baru untuk memulai diagnosis.', 'Create a new case to start a diagnosis.'],
+    ['Min', 'Sun'], ['Sen', 'Mon'], ['Sel', 'Tue'], ['Rab', 'Wed'], ['Kam', 'Thu'], ['Jum', 'Fri'], ['Sab', 'Sat'],
+    ['KRITIS', 'CRITICAL'], ['TINGGI', 'HIGH'], ['SEDANG', 'MEDIUM'], ['RENDAH', 'LOW'],
+    ['Prioritas', 'Priority'],
+    ['baru saja', 'just now'],
+
+    // Mesin
+    ['Memuat data mesin...', 'Loading machine data...'],
+    ['Daftar Mesin ATM', 'ATM Machine List'],
+    ['Diambil dari riwayat diagnostic case.', 'Taken from the diagnostic case history.'],
+    ['Lokasi', 'Location'],
+    ['Total Case', 'Total Cases'],
+    ['Status Terakhir', 'Last Status'],
+    ['Belum ada data mesin', 'No machine data yet'],
+    ['Data akan muncul setelah case dibuat.', 'Data will appear once a case is created.'],
+    ['Daftar mesin ATM yang pernah tercatat dalam case', 'ATM machines recorded in cases'],
+
+    // Case baru
+    ['Masukkan informasi ATM dan error log untuk dianalisis.', 'Enter the ATM information and error log to analyze.'],
+    ['● CASE BARU', '● NEW CASE'],
+    ['Model / Merek', 'Model / Brand'],
+    ['Unggah Error Log', 'Upload Error Log'],
+    ['Format yang didukung: TXT, LOG, CSV. Maksimal 500 KB.', 'Supported formats: TXT, LOG, CSV. Maximum 500 KB.'],
+    ['Wajib. Pastikan error log berisi informasi M-STATUS dan M-DATA jika tersedia.', 'Required. Make sure the error log contains M-STATUS and M-DATA information if available.'],
+    ['Simpan Diagnostic Case', 'Save Diagnostic Case'],
+    ['Isi Error Log atau upload file log.', 'Fill in the error log or upload a log file.'],
+    ['Error log terlalu panjang.', 'The error log is too long.'],
+    ['Contoh: 94-44905617 atau 44905617', 'Example: 94-44905617 or 44905617'],
+    ['Terisi otomatis dari SN, atau ketik manual', 'Filled automatically from the SN, or type manually'],
+    ['Opsional, contoh: 56XX', 'Optional, e.g. 56XX'],
+    ['Paste error log ATM di sini...', 'Paste the ATM error log here...'],
+    ['Diagnostic Case Baru', 'New Diagnostic Case'],
+    ['Buat case baru untuk analisis kerusakan ATM', 'Create a new case for ATM fault analysis'],
+    ['Ukuran file maksimal 500 KB.', 'Maximum file size is 500 KB.'],
+    ['File tidak dapat dibaca.', 'The file could not be read.'],
+    ['Hapus foto', 'Remove photo'],
+    ['SN belum terdaftar di master lokasi. Isi ATM ID dan lokasi secara manual.', 'The SN is not registered in the location master. Fill in the ATM ID and location manually.'],
+    ['Foto (opsional)', 'Photos (optional)'],
+    ['Mencari lokasi...', 'Looking up location...'],
+
+    // Detail case
+    ['Memuat case...', 'Loading case...'],
+    ['Mengambil data diagnostic case.', 'Fetching diagnostic case data.'],
+    ['Informasi Mesin', 'Machine Information'],
+    ['Identitas ATM yang sedang dianalisis.', 'Identity of the ATM being analyzed.'],
+    ['Data log yang digunakan sebagai input proses RAG.', 'Log data used as input to the RAG process.'],
+    ['Tidak ada error log teks.', 'No text error log.'],
+    ['Foto yang dilampirkan pada case ini. Klik untuk memperbesar.', 'Photos attached to this case. Click to enlarge.'],
+    ['Detail dan proses diagnosis ATM', 'ATM diagnosis details and process'],
+    ['Analisis Ulang', 'Re-analyze'],
+    ['↻ Analisis Ulang', '↻ Re-analyze'],
+    ['✦ Analisis dengan AI', '✦ Analyze with AI'],
+    ['Analisis Diagnostik AI', 'AI Diagnostic Analysis'],
+    ['Jalankan ulang analisis dengan knowledge base & aturan terbaru. Hasil sebelumnya akan diganti.', 'Run the analysis again with the latest knowledge base & rules. The previous result will be replaced.'],
+    ['AI mengekstrak device & M-Status dari error log, Anda konfirmasi, lalu sistem mencari di knowledge base.', 'AI extracts the device & M-Status from the error log, you confirm, then the system looks it up in the knowledge base.'],
+    ['⟳ Mengekstrak...', '⟳ Extracting...'],
+    ['⟳ Mendiagnosis...', '⟳ Diagnosing...'],
+    ['Lihat Hasil Ekstraksi', 'View Extraction Result'],
+    ['Lihat hasil analisis ini', 'View this analysis result'],
+    ['Riwayat Aktivitas', 'Activity History'],
+    ['Semua langkah pada case ini, tersimpan di database. Analisis sebelumnya tetap tersimpan saat dianalisis ulang.', 'Every step on this case, stored in the database. Previous analyses are kept when the case is re-analyzed.'],
+    ['Belum ada riwayat aktivitas untuk case ini.', 'No activity history for this case yet.'],
+    ['Identifikasi', 'Identification'],
+    ['Analisis', 'Analyze'],
+    ['Diagnosis', 'Diagnosis'],
+    ['Temuan Aktual', 'Actual Findings'],
+    ['Tutup', 'Close'],
+
+    // Ekstraksi
+    ['Ekstrak informasi error log dengan AI? Hasilnya ditampilkan untuk Anda periksa sebelum diagnosis.', 'Extract the error log information with AI? The result is shown for you to check before diagnosis.'],
+    ['Konfirmasi Hasil Ekstraksi', 'Confirm Extraction Result'],
+    ['Waktu', 'Time'],
+    ['AI tidak menemukan entri pada error log ini.', 'AI found no entries in this error log.'],
+    ['Konfirmasi & Diagnosis', 'Confirm & Diagnose'],
+    ['Dikoreksi teknisi — dicek ulang saat konfirmasi.', 'Corrected by technician — re-checked on confirmation.'],
+    ['Baris terpilih', 'Selected row'],
+    ['perlu dicek', 'needs review'],
+    ['TEKS LOG ASLI', 'ORIGINAL LOG TEXT'],
+    ['(teks baris tidak tersedia)', '(line text not available)'],
+    ['Pilih Baris Ini', 'Use This Row'],
+    ['‹ Sebelumnya', '‹ Previous'],
+    ['Berikutnya ›', 'Next ›'],
+    ['Device (hasil AI)', 'Device (AI result)'],
+    ['Device di knowledge base', 'Device in knowledge base'],
+    ['Keterangan', 'Remarks'],
+    ['(tidak dipetakan)', '(not mapped)'],
+    ['Bandingkan hasil ekstraksi AI dengan teks log asli di bawah.', 'Compare the AI extraction with the original log text below.'],
+    ['✓ Ada di KB', '✓ In KB'],
+    ['Kode belum ada di KB', 'Code not in KB'],
+    ['Belum dipetakan', 'Not mapped'],
+    ['Perlu koreksi', 'Needs correction'],
+    ['Pilih satu baris yang akan didiagnosis.', 'Select one row to diagnose.'],
+    ['Device wajib diisi.', 'Device is required.'],
+    ['M-Status harus berupa angka (1-3 digit).', 'M-Status must be a number (1-3 digits).'],
+
+    // Diagnosis
+    ['Hasil Diagnosis AI', 'AI Diagnosis Result'],
+    ['Berdasarkan hasil retrieval dari knowledge base', 'Based on retrieval from the knowledge base'],
+    ['⚠ Eskalasi', '⚠ Escalation'],
+    ['✓ Teranalisis', '✓ Analyzed'],
+    ['Kode error pada log ini tidak dikenali oleh knowledge base, sehingga AI', 'The error code in this log is not recognized by the knowledge base, so AI is'],
+    ['tidak', 'not'],
+    ['dipakai untuk menebak diagnosis. Gunakan bagian', 'used to guess a diagnosis. Use the'],
+    ['dan SOP perusahaan.', 'section and company SOP.'],
+    ['Error Terdeteksi', 'Detected Error'],
+    ['Tidak teridentifikasi', 'Not identified'],
+    ['Arti / Deskripsi Error', 'Error Meaning / Description'],
+    ['Tidak tersedia pada knowledge base.', 'Not available in the knowledge base.'],
+    ['Kemungkinan Penyebab', 'Possible Causes'],
+    ['Knowledge base tidak memberikan penyebab secara eksplisit untuk error ini. Lihat penyebab aktual dari case sebelumnya di bagian', 'The knowledge base gives no explicit cause for this error. See the actual causes of previous cases in the'],
+    ['Checklist Pengecekan', 'Inspection Checklist'],
+    ['Belum terdapat langkah pengecekan yang secara eksplisit terkait dengan error ini pada knowledge base.', 'The knowledge base has no inspection steps explicitly related to this error.'],
+    ['Komponen Terkait', 'Related Components'],
+    ['Komponen tidak disebutkan secara eksplisit pada knowledge base untuk error ini.', 'No components are explicitly mentioned in the knowledge base for this error.'],
+    ['Rekomendasi Tindakan', 'Recommended Actions'],
+    ['Tidak terdapat tindakan yang secara eksplisit diberikan oleh knowledge base untuk error ini.', 'The knowledge base gives no explicit action for this error.'],
+    ['Sistem merekomendasikan pemeriksaan lebih lanjut atau eskalasi sesuai SOP perusahaan.', 'The system recommends further inspection or escalation according to company SOP.'],
+    ['Referensi Knowledge Base', 'Knowledge Base Reference'],
+    ['Tidak terdapat referensi knowledge base.', 'No knowledge base reference.'],
+    ['Hasil diagnosis merupakan alat bantu teknisi. Diagnosis tidak menggantikan judgement teknisi, SOP perusahaan, maupun prosedur keselamatan kerja.', 'The diagnosis is a tool to assist technicians. It does not replace technician judgement, company SOP, or work safety procedures.'],
+    ['perlu eskalasi', 'needs escalation'],
+
+    // Riwayat case serupa
+    ['Riwayat Case Serupa', 'Similar Case History'],
+    ['Penanganan nyata oleh teknisi pada case yang sudah ditutup. Bukan hasil AI — gunakan sebagai referensi dan verifikasi di lapangan.', 'Actual handling by technicians on closed cases. Not AI output — use as a reference and verify on site.'],
+    ['Belum ada case tertutup yang mirip dengan case ini. Riwayat akan bertambah setiap kali teknisi menutup case beserta penyebab aktual dan tindakannya.', 'No closed cases similar to this one yet. The history grows every time a technician closes a case with its actual cause and action.'],
+    ['Penyebab Aktual', 'Actual Cause'],
+    ['Tindakan', 'Action'],
+    ['Komponen', 'Component'],
+
+    // Troubleshooting
+    ['Temuan & Troubleshooting', 'Findings & Troubleshooting'],
+    ['Sesuai hasil diagnosis', 'Based on diagnosis'],
+    ['Pilih problem', 'Select problem'],
+    ['Pilih root cause', 'Select root cause'],
+    ['Pilih komponen (opsional)', 'Select component (optional)'],
+    ['Lainnya (isi manual)…', 'Other (type manually)…'],
+    ['Tulis sendiri...', 'Type your own...'],
+    ['(boleh lebih dari satu)', '(select one or more)'],
+    ['Tindakan lain (opsional)...', 'Other action (optional)...'],
+    ['NOTE — jenis tindakan', 'NOTE — action type'],
+    ['posisi tidak sesuai', 'position not correct'],
+    ['menukar / memindahkan', 'swap / move'],
+    ['pembersihan', 'cleaning'],
+    ['penggantian', 'replacement'],
+    ['Part yang diganti / digunakan (jika ada)', 'Part replaced / used (if any)'],
+    ['Pilih kondisi', 'Select condition'],
+    ['Catatan tambahan', 'Additional notes'],
+    ['Catatan tambahan (opsional)...', 'Additional notes (optional)...'],
+    ['Hasil', 'Result'],
+    ['Pilih hasil', 'Select result'],
+    ['Hasil template (otomatis)', 'Template output (automatic)'],
+    ['✓ Tutup Diagnostic Case', '✓ Close Diagnostic Case'],
+    ['Tutup diagnostic case ini?', 'Close this diagnostic case?'],
+    ['Diagnostic case berhasil ditutup.', 'Diagnostic case closed successfully.'],
+    ['Hasil Akhir Diagnostik', 'Final Diagnostic Result'],
+    ['Temuan aktual setelah proses troubleshooting.', 'Actual findings after troubleshooting.'],
+    ['✓ Case Selesai', '✓ Case Completed'],
+    ['Diagnostic case telah ditutup oleh teknisi.', 'The diagnostic case has been closed by the technician.'],
+    ['Ditutup Pada', 'Closed At'],
+    ['Catatan', 'Notes'],
+
+    // Riwayat
+    ['Memuat riwayat...', 'Loading history...'],
+    ['Riwayat Diagnostik', 'Diagnostic History'],
+    ['Riwayat Diagnostic Case', 'Diagnostic Case History'],
+    ['Histori diagnosis dan troubleshooting ATM', 'ATM diagnosis and troubleshooting history'],
+    ['Case diagnosis yang Anda buat', 'Diagnosis cases you created'],
+    ['Belum ada history', 'No history yet'],
+    ['Belum terdapat diagnostic case.', 'There are no diagnostic cases yet.'],
+    ['Kode Error', 'Error Code'],
+
+    // Dialog & foto
+    ['Maksimal', 'Maximum'],
+
+    // Pesan server
+    ['ATM ID wajib diisi.', 'ATM ID is required.'],
+    ['Case sudah ditutup.', 'The case is already closed.'],
+    ['Error log terlalu pendek.', 'The error log is too short.'],
+    ['Foto tidak valid. Gunakan JPG, PNG, atau WEBP maksimal 5 MB.', 'Invalid photo. Use JPG, PNG, or WEBP, maximum 5 MB.'],
+    ['Isi error log (tempel teks atau upload file log).', 'Provide an error log (paste text or upload a log file).'],
+    ['Log tidak dapat dibaca atau bukan teks.', 'The log cannot be read or is not text.'],
+    ['Lokasi / branch wajib diisi (atau isi Serial Number yang terdaftar di master lokasi).', 'Location / branch is required (or enter a Serial Number registered in the location master).'],
+    ['Penyebab aktual wajib diisi.', 'Actual cause is required.'],
+    ['Pilih hasil: Resolved, Unresolved, atau Escalated.', 'Select a result: Resolved, Unresolved, or Escalated.'],
+    ['Serial Number wajib diisi.', 'Serial Number is required.'],
+    ['Tindakan wajib diisi.', 'Action is required.'],
+    ['Ukuran log terlalu besar. Maksimal 500 KB.', 'The log is too large. Maximum 500 KB.'],
+    ['Analisis untuk case ini sedang berjalan. Tunggu hingga selesai.', 'An analysis for this case is already running. Wait until it finishes.'],
+    ['Belum login atau sesi sudah berakhir.', 'Not signed in or the session has expired.'],
+    ['Case tidak ditemukan.', 'Case not found.'],
+    ['Case tidak memiliki error log teks untuk dianalisis.', 'The case has no text error log to analyze.'],
+    ['Format JSON tidak valid.', 'Invalid JSON format.'],
+    ['Hanya admin yang boleh mengelola pengguna.', 'Only admins can manage users.'],
+    ['Konfirmasi hasil ekstraksi (device dan M-Status) terlebih dahulu.', 'Confirm the extraction result (device and M-Status) first.'],
+    ['Nama wajib diisi (maksimal 80 karakter).', 'Name is required (maximum 80 characters).'],
+    ['Password baru harus berbeda dari password lama.', 'The new password must differ from the current password.'],
+    ['Password lama salah.', 'The current password is incorrect.'],
+    ['Pengguna tidak ditemukan.', 'User not found.'],
+    ['Role harus admin, supervisor, atau teknisi.', 'Role must be admin, supervisor, or teknisi.'],
+    ['Terjadi kesalahan pada server. Coba lagi beberapa saat.', 'A server error occurred. Try again shortly.'],
+    ['Terlalu banyak percobaan gagal. Coba lagi dalam 15 menit.', 'Too many failed attempts. Try again in 15 minutes.'],
+    ['Terlalu banyak percobaan login gagal. Coba lagi dalam 15 menit.', 'Too many failed sign-in attempts. Try again in 15 minutes.'],
+    ['Ukuran data terlalu besar.', 'The data is too large.'],
+    ['Username 3-32 karakter: huruf kecil, angka, titik, strip, atau garis bawah (contoh: teknisi1).', 'Username 3-32 characters: lowercase letters, digits, dot, dash, or underscore (e.g. teknisi1).'],
+    ['Username atau password salah.', 'Incorrect username or password.'],
+    ['Device belum diisi.', 'Device is not filled in.'],
+
+    // Tambahan dari pemindaian halaman
+    ['(Anda)', '(You)'],
+    ['→ (tidak dipetakan)', '→ (not mapped)'],
+    ['Isi SN untuk mengisi ATM ID & lokasi otomatis.', 'Enter the SN to fill in the ATM ID & location automatically.'],
+    ['Semua case yang telah dibuat dalam sistem.', 'All cases created in the system.'],
+    ['Hanya case yang Anda buat.', 'Only cases you created.'],
+    ['Setiap akun punya data case sendiri. Teknisi hanya melihat case yang ia buat; admin dan supervisor melihat semua.', 'Each account has its own case data. Technicians only see cases they created; admins and supervisors see all.'],
+    ['Case dibuat', 'Case created'],
+    ['Case ditutup', 'Case closed'],
+    ['Teks dibaca dari foto', 'Text read from photo']
+];
+
+/* Teks dengan bagian yang berubah-ubah ({0}, {1} diterjemahkan juga jika ada di kamus). */
+const I18N_PATTERNS = [
+    ['Diekstrak AI dari {0} baris entri terbaru (total {1} baris di log). Periksa dan koreksi Device & M-Status (kotak merah = perlu diperiksa), pilih satu baris, lalu klik Konfirmasi & Diagnosis. Klik View untuk melihat detail dan teks log asli.',
+     'Extracted by AI from the {0} latest entry lines (total {1} lines in the log). Check and correct Device & M-Status (red box = needs review), select one row, then click Confirm & Diagnose. Click View to see details and the original log text.'],
+    ['Diekstrak AI dari {0} baris entri . Periksa dan koreksi Device & M-Status (kotak merah = perlu diperiksa), pilih satu baris, lalu klik Konfirmasi & Diagnosis. Klik View untuk melihat detail dan teks log asli.',
+     'Extracted by AI from {0} entry lines. Check and correct Device & M-Status (red box = needs review), select one row, then click Confirm & Diagnose. Click View to see details and the original log text.'],
+    ['Detail Hasil Ekstraksi — Baris {0} dari {1}', 'Extraction Detail — Row {0} of {1}'],
+    ['Riwayat Case Serupa ({0})', 'Similar Case History ({0})'],
+    ['Isi sesuai template: #PROBLEM #ROOTCAUSE #ACTION #CONDITION #TRANSACTION (wajib). Pilihan bertanda “Sesuai hasil diagnosis” diambil dari hasil diagnosis case ini.',
+     'Fill in using the template: #PROBLEM #ROOTCAUSE #ACTION #CONDITION #TRANSACTION (required). Options marked “Based on diagnosis” come from this case\'s diagnosis.'],
+    ['Wajib diisi: {0}.', 'Required: {0}.'],
+    ['Informasi belum memadai. {0}', 'Insufficient information. {0}'],
+    ["Perangkat '{0}' belum dipetakan ke knowledge base.", "Device '{0}' is not mapped to the knowledge base yet."],
+    ['Kode M-Status {0} untuk {1} belum ada di knowledge base.', 'M-Status code {0} for {1} is not in the knowledge base yet.'],
+    ["M-Status '{0}' tidak valid (harus angka).", "M-Status '{0}' is invalid (must be a number)."],
+    ['Ekstraksi gagal{0}', 'Extraction failed{0}'],
+    ['Analisis gagal. {0}', 'Analysis failed. {0}'],
+    ['{0} mnt lalu', '{0} min ago'],
+    ['+{0} hari ini', '+{0} today'],
+    ['{0} · ditutup {1}', '{0} · closed {1}'],
+    ['Analisis ke-{0} (terbaru)', 'Analysis #{0} (latest)'],
+    ['Analisis ke-{0}', 'Analysis #{0}'],
+    ['{0} record error perangkat identik ({1}), {2}% dari error di log ini', '{0} identical device error record(s) ({1}), {2}% of the errors in this log'],
+    ['Kode error sama: {0}', 'Same error code: {0}'],
+    ['Pesan error mirip ({0}% baris error sama)', 'Similar error messages ({0}% of error lines match)'],
+    ['{0} menit lalu', '{0} minutes ago'],
+    ['{0} jam lalu', '{0} hours ago'],
+    ['{0} hari lalu', '{0} days ago'],
+    ['ditutup {0}', 'closed {0}'],
+    ['Pengguna "{0}" berhasil ditambahkan. Berikan password awal kepada pengguna dan minta ia menggantinya di menu Pengaturan.',
+     'User "{0}" was added. Give the initial password to the user and ask them to change it in Settings.'],
+    ['Password {0} berhasil di-reset.', 'Password for {0} was reset.'],
+    ['File "{0}" bukan gambar.', 'File "{0}" is not an image.'],
+    ['Ukuran foto "{0}" maksimal 5 MB.', 'Photo "{0}" must be at most 5 MB.'],
+    ['Foto "{0}" tidak dapat dibaca.', 'Photo "{0}" could not be read.'],
+    ['Maksimal {0} foto.', 'Maximum {0} photos.']
+];
+
+const I18N_ATTRS = ['placeholder', 'title', 'aria-label', 'label'];
+const I18N_SKIP = 'script, style, textarea, .log-viewer, [data-no-i18n]';
+
+let lang = 'id';
+try { if (localStorage.getItem('atm-lang') === 'en') lang = 'en'; } catch {}
+
+const i18nNorm = s => s.replace(/\s+/g, ' ').trim();
+const I18N_MAP = { en: new Map(), id: new Map() };
+for (const [id, en] of I18N_PAIRS) {
+    I18N_MAP.en.set(i18nNorm(id), en);
+    I18N_MAP.id.set(i18nNorm(en), id);
+}
+
+function i18nRegex(template) {
+    const esc = i18nNorm(template).replace(/[.*+?^$()|[\]\\]/g, '\\$&');
+    return new RegExp('^' + esc.replace(/\\?\{(\d)\\?\}/g, '(.+?)') + '$');
+}
+const I18N_RULES = { en: [], id: [] };
+for (const [id, en] of I18N_PATTERNS) {
+    I18N_RULES.en.push([i18nRegex(id), en]);
+    I18N_RULES.id.push([i18nRegex(en), id]);
+}
+
+/* Terjemahkan satu teks ke bahasa aktif; null jika tidak ada di kamus. */
+function translateText(text, depth = 0) {
+    const key = i18nNorm(text);
+    if (!key) return null;
+    const hit = I18N_MAP[lang].get(key);
+    if (hit !== undefined) return hit;
+    if (depth > 1) return null;
+    for (const [re, target] of I18N_RULES[lang]) {
+        const m = key.match(re);
+        if (m) return target.replace(/\{(\d)\}/g, (_, n) => translateText(m[+n + 1], depth + 1) ?? m[+n + 1]);
+    }
+    return null;
+}
+
+/* Teks untuk dipakai langsung di JS (mis. dialog). */
+function t(text) {
+    return translateText(text) ?? text;
+}
+
+function translateNode(root) {
+    if (!root) return;
+    if (root.nodeType === Node.TEXT_NODE) {
+        const parent = root.parentElement;
+        /* Isi log tidak diterjemahkan, tapi judul kotaknya (.log-header) boleh. */
+        if (!parent || (parent.closest(I18N_SKIP) && !parent.closest('.log-header'))) return;
+        const out = translateText(root.nodeValue);
+        if (out !== null && out !== i18nNorm(root.nodeValue)) {
+            const lead = root.nodeValue.match(/^\s*/)[0];
+            const tail = root.nodeValue.match(/\s*$/)[0];
+            root.nodeValue = lead + out + tail;
+        }
+        return;
+    }
+    if (root.nodeType !== Node.ELEMENT_NODE) return;
+    if (root.matches(I18N_SKIP)) {
+        if (root.matches('textarea')) translateAttrs(root);
+        return;
+    }
+    translateAttrs(root);
+    root.querySelectorAll('[placeholder], [title], [aria-label], optgroup[label]').forEach(el => {
+        if (!el.closest('.log-viewer, [data-no-i18n]')) translateAttrs(el);
+    });
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(translateNode);
+}
+
+function translateAttrs(el) {
+    for (const attr of I18N_ATTRS) {
+        if (attr === 'label' && el.tagName !== 'OPTGROUP') continue;
+        const value = el.getAttribute(attr);
+        if (!value) continue;
+        const out = translateText(value);
+        if (out !== null && out !== value) el.setAttribute(attr, out);
+    }
+}
+
+const i18nObserver = new MutationObserver(records => {
+    for (const r of records) {
+        if (r.type === 'childList') r.addedNodes.forEach(translateNode);
+        else if (r.type === 'characterData') translateNode(r.target);
+        else if (r.type === 'attributes') translateAttrs(r.target);
+    }
+    i18nObserver.takeRecords(); // abaikan perubahan dari terjemahan sendiri
+});
+
+function setLang(next) {
+    lang = next === 'en' ? 'en' : 'id';
+    try { localStorage.setItem('atm-lang', lang); } catch {}
+    document.documentElement.lang = lang;
+    document.querySelectorAll('.lang-switch button').forEach(b => {
+        b.classList.toggle('active', b.dataset.lang === lang);
+    });
+    translateNode(document.body);
+    updateTsTemplate();
+}
+
+function appLocale() {
+    return lang === 'en' ? 'en-GB' : 'id-ID';
+}
+
+function initI18n() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('.lang-switch button').forEach(b => {
+        b.classList.toggle('active', b.dataset.lang === lang);
+    });
+    translateNode(document.body);
+    i18nObserver.observe(document.body, {
+        childList: true, subtree: true, characterData: true,
+        attributes: true, attributeFilter: I18N_ATTRS
+    });
+}
+
+initI18n();
 
 
 /* =========================================================
@@ -915,8 +1428,48 @@ function showApp() {
     document.getElementById('userRole').textContent = me?.role || 'User';
     document.getElementById('userAvatar').textContent = initials(displayName);
 
+    applyRoleMenu();
     hydrateIcons();
-    showDashboard();
+    route();
+}
+
+
+/* =========================================================
+   TAMPILAN PER ROLE
+   Teknisi hanya melihat "Buat Diagnostic Case", riwayat
+   case miliknya sendiri, dan Pengaturan (ganti password). (Server juga sudah membatasi:
+   GET /api/cases untuk teknisi hanya mengembalikan case miliknya,
+   dan case milik orang lain ditolak.)
+========================================================= */
+const TEKNISI_HIDDEN_NAV = ['navDashboard', 'navMachines', 'navReport'];
+
+function isTeknisi() {
+    return me?.role === 'teknisi';
+}
+
+function applyRoleMenu() {
+    const teknisi = isTeknisi();
+    for (const id of TEKNISI_HIDDEN_NAV) {
+        document.getElementById(id)?.classList.toggle('hidden', teknisi);
+    }
+    document.getElementById('navNewCaseLabel').textContent = teknisi ? 'Buat Diagnostic Case' : 'Diagnostic Case';
+    document.getElementById('navHistoryLabel').textContent = teknisi ? 'Riwayat Saya' : 'Historical Case';
+}
+
+/* Halaman awal & tujuan tombol "Batal". */
+function goHome() {
+    if (isTeknisi()) {
+        showNewCase();
+    } else {
+        showDashboard();
+    }
+}
+
+/* Halaman yang tidak untuk teknisi: arahkan ke halaman awal teknisi. */
+function teknisiBlocked() {
+    if (!isTeknisi()) return false;
+    showNewCase();
+    return true;
 }
 
 
@@ -940,18 +1493,87 @@ function setPageTitle(title, subtitle) {
     document.getElementById('pageSubtitle').textContent = subtitle;
 }
 
+
+/* =========================================================
+   ROUTING (hash URL)
+   Setiap halaman/langkah punya alamat sendiri (#/cases/12, ...)
+   sehingga tombol Back browser, refresh, dan bookmark berfungsi.
+========================================================= */
+const ROUTES = [
+    [/^\/dashboard$/, () => showDashboard()],
+    [/^\/new-case$/, () => showNewCase()],
+    [/^\/machines$/, () => showMachines()],
+    [/^\/history$/, () => showHistory()],
+    [/^\/settings$/, () => showSettings()],
+    [/^\/cases\/(\d+)$/, m => openCase(Number(m[1]))],
+    [/^\/cases\/(\d+)\/extract$/, m => openExtraction(Number(m[1]))],
+    [/^\/cases\/(\d+)\/extract\/(\d+)$/, m => openExtraction(Number(m[1]), Number(m[2]))]
+];
+
+let routing = false;
+let lastRouted = null;
+
+function currentPath() {
+    return decodeURIComponent(location.hash.replace(/^#/, ''));
+}
+
+/* Pindah halaman lewat URL (dipakai semua tombol navigasi). */
+function go(path) {
+    if (currentPath() === path) {
+        route();
+    } else {
+        location.hash = path;
+    }
+}
+
+/* Dipanggil setiap halaman saat tampil: menyamakan URL dengan halaman. */
+function syncRoute(path) {
+    lastRouted = path;
+    if (currentPath() === path) return;
+    if (routing) {
+        history.replaceState(null, '', '#' + path);
+    } else {
+        history.pushState(null, '', '#' + path);
+    }
+}
+
+function route() {
+    if (!me) return;
+    const path = currentPath();
+    lastRouted = path;
+    for (const [pattern, handler] of ROUTES) {
+        const match = path.match(pattern);
+        if (match) {
+            routing = true;
+            try { handler(match); } finally { routing = false; }
+            return;
+        }
+    }
+    routing = true;
+    try { goHome(); } finally { routing = false; }
+}
+
+function onLocationChange() {
+    if (currentPath() !== lastRouted) route();
+}
+
+window.addEventListener('hashchange', onLocationChange);
+window.addEventListener('popstate', onLocationChange);
+
 function todayLabel() {
     const now = new Date();
-    const date = now.toLocaleDateString('id-ID', {
+    const date = now.toLocaleDateString(appLocale(), {
         weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
     });
-    const time = now.toLocaleTimeString('id-ID', {
+    const time = now.toLocaleTimeString(appLocale(), {
         hour: '2-digit', minute: '2-digit', hour12: false
     }).replace('.', ':');
     return `${date} — ${time} WIB`;
 }
 
 function showPlaceholder(navId, title, subtitle, iconName) {
+
+    if (teknisiBlocked()) return;
 
     setActiveNav(navId);
     setPageTitle(title, subtitle);
@@ -969,12 +1591,270 @@ function showPlaceholder(navId, title, subtitle, iconName) {
 
 
 /* =========================================================
+   PENGATURAN
+   - Semua role: info akun + ganti password sendiri.
+   - Admin: kelola pengguna (tambah akun, reset password).
+========================================================= */
+const ROLE_LABEL = { admin: 'Admin', supervisor: 'Supervisor', teknisi: 'Teknisi' };
+
+function isAdmin() {
+    return me?.role === 'admin';
+}
+
+function settingsAlert(id, type, message) {
+    const box = document.getElementById(id);
+    if (box) box.innerHTML = '<div class="alert alert-' + type + '">' + escapeHtml(message) + '</div>';
+}
+
+async function showSettings() {
+
+    syncRoute('/settings');
+    setActiveNav('navSettings');
+    setPageTitle('Pengaturan', isAdmin() ? 'Akun Anda dan pengelolaan pengguna' : 'Akun dan keamanan');
+
+    document.getElementById('content').innerHTML = `
+        <div class="card">
+            <div class="card-header">
+                <div>
+                    <h2 class="card-title">Akun Saya</h2>
+                    <p class="card-subtitle">Informasi akun yang sedang login.</p>
+                </div>
+            </div>
+            <div class="result-grid">
+                <div class="result-item"><label>Nama</label><p>${escapeHtml(me?.name || '-')}</p></div>
+                <div class="result-item"><label>Username</label><p>${escapeHtml(me?.username || '-')}</p></div>
+                <div class="result-item"><label>Role</label><p>${escapeHtml(ROLE_LABEL[me?.role] || me?.role || '-')}</p></div>
+            </div>
+        </div>
+
+        <div class="card section-gap">
+            <div class="card-header">
+                <div>
+                    <h2 class="card-title">Ganti Password</h2>
+                    <p class="card-subtitle">Minimal 8 karakter. Perangkat lain yang login dengan akun ini akan dikeluarkan.</p>
+                </div>
+            </div>
+            <div id="pwAlert"></div>
+            <div class="form-grid">
+                <div class="form-group full">
+                    <label class="form-label">Password Lama <span>*</span></label>
+                    <input id="pwOld" type="password" autocomplete="current-password">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password Baru <span>*</span></label>
+                    <input id="pwNew" type="password" autocomplete="new-password">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Ulangi Password Baru <span>*</span></label>
+                    <input id="pwNew2" type="password" autocomplete="new-password">
+                </div>
+            </div>
+            <div class="button-row">
+                <button id="pwSave" class="btn btn-primary" onclick="changeOwnPassword()">Simpan Password</button>
+            </div>
+        </div>
+
+        ${isAdmin() ? '<div id="userAdmin" class="section-gap"></div>' : ''}
+    `;
+
+    if (isAdmin()) await renderUserAdmin();
+}
+
+async function changeOwnPassword() {
+    const oldPw = document.getElementById('pwOld').value;
+    const newPw = document.getElementById('pwNew').value;
+    const newPw2 = document.getElementById('pwNew2').value;
+
+    if (!oldPw || !newPw) return settingsAlert('pwAlert', 'error', 'Isi password lama dan password baru.');
+    if (newPw.length < 8) return settingsAlert('pwAlert', 'error', 'Password baru minimal 8 karakter.');
+    if (newPw !== newPw2) return settingsAlert('pwAlert', 'error', 'Ulangi password baru tidak sama.');
+
+    const btn = document.getElementById('pwSave');
+    btn.disabled = true;
+    try {
+        await api('me/password', 'POST', { old_password: oldPw, new_password: newPw });
+        ['pwOld', 'pwNew', 'pwNew2'].forEach(id => { document.getElementById(id).value = ''; });
+        settingsAlert('pwAlert', 'success', 'Password berhasil diganti. Gunakan password baru saat login berikutnya.');
+    } catch (error) {
+        settingsAlert('pwAlert', 'error', error.message);
+    } finally {
+        btn.disabled = false;
+    }
+}
+
+
+/* ---------- Kelola pengguna (admin) ---------- */
+
+async function renderUserAdmin() {
+
+    const box = document.getElementById('userAdmin');
+    if (!box) return;
+
+    let users = [];
+    try {
+        users = await api('users');
+    } catch (error) {
+        box.innerHTML = '<div class="alert alert-error">' + escapeHtml(error.message) + '</div>';
+        return;
+    }
+
+    const options = users.map(u =>
+        '<option value="' + u.id + '">' + escapeHtml(u.username + ' — ' + u.name) + '</option>'
+    ).join('');
+
+    box.innerHTML = `
+        <div class="card">
+            <div class="card-header">
+                <div>
+                    <h2 class="card-title">Kelola Pengguna</h2>
+                    <p class="card-subtitle">Setiap akun punya data case sendiri. Teknisi hanya melihat case yang ia buat; admin dan supervisor melihat semua.</p>
+                </div>
+            </div>
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr><th>Username</th><th>Nama</th><th>Role</th></tr></thead>
+                    <tbody>
+                        ${users.map(u => `
+                            <tr>
+                                <td><strong>${escapeHtml(u.username)}</strong>${u.id === me?.id ? ' <span class="muted small">(Anda)</span>' : ''}</td>
+                                <td>${escapeHtml(u.name)}</td>
+                                <td>${escapeHtml(ROLE_LABEL[u.role] || u.role)}</td>
+                            </tr>`).join('')}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card section-gap">
+            <div class="card-header">
+                <div>
+                    <h2 class="card-title">Tambah Pengguna</h2>
+                    <p class="card-subtitle">Contoh: username <strong>teknisi1</strong>, nama "Budi Santoso", role Teknisi.</p>
+                </div>
+            </div>
+            <div id="newUserAlert"></div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label">Username <span>*</span></label>
+                    <input id="nuUsername" type="text" placeholder="teknisi1" autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Nama Lengkap <span>*</span></label>
+                    <input id="nuName" type="text" placeholder="Nama teknisi">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Role <span>*</span></label>
+                    <select id="nuRole">
+                        <option value="teknisi">Teknisi</option>
+                        <option value="supervisor">Supervisor</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password Awal <span>*</span></label>
+                    <input id="nuPassword" type="password" autocomplete="new-password" placeholder="Minimal 8 karakter">
+                </div>
+            </div>
+            <div class="button-row">
+                <button id="nuSave" class="btn btn-primary" onclick="createUser()">Tambah Pengguna</button>
+            </div>
+        </div>
+
+        <div class="card section-gap">
+            <div class="card-header">
+                <div>
+                    <h2 class="card-title">Reset Password Pengguna</h2>
+                    <p class="card-subtitle">Untuk pengguna yang lupa password. Pengguna tersebut akan dikeluarkan dan harus login dengan password baru.</p>
+                </div>
+            </div>
+            <div id="resetAlert"></div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label">Pengguna <span>*</span></label>
+                    <select id="rpUser">${options}</select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password Baru <span>*</span></label>
+                    <input id="rpPassword" type="password" autocomplete="new-password" placeholder="Minimal 8 karakter">
+                </div>
+            </div>
+            <div class="button-row">
+                <button id="rpSave" class="btn btn-secondary" onclick="resetUserPassword()">Reset Password</button>
+            </div>
+        </div>
+    `;
+}
+
+async function createUser() {
+    const body = {
+        username: document.getElementById('nuUsername').value.trim().toLowerCase(),
+        name: document.getElementById('nuName').value.trim(),
+        role: document.getElementById('nuRole').value,
+        password: document.getElementById('nuPassword').value
+    };
+    if (!body.username || !body.name || !body.password) {
+        return settingsAlert('newUserAlert', 'error', 'Username, nama, dan password awal wajib diisi.');
+    }
+
+    const btn = document.getElementById('nuSave');
+    btn.disabled = true;
+    try {
+        const u = await api('users', 'POST', body);
+        await renderUserAdmin();
+        settingsAlert('newUserAlert', 'success',
+            'Pengguna "' + u.username + '" berhasil ditambahkan. Berikan password awal kepada pengguna dan minta ia menggantinya di menu Pengaturan.');
+    } catch (error) {
+        settingsAlert('newUserAlert', 'error', error.message);
+        btn.disabled = false;
+    }
+}
+
+async function resetUserPassword() {
+    const select = document.getElementById('rpUser');
+    const id = select.value;
+    const label = select.options[select.selectedIndex]?.text || '';
+    const pw = document.getElementById('rpPassword').value;
+
+    if (!pw) return settingsAlert('resetAlert', 'error', 'Isi password baru.');
+    if (pw.length < 8) return settingsAlert('resetAlert', 'error', 'Password baru minimal 8 karakter.');
+
+    const ok = await appConfirm('Reset password untuk ' + label + '?');
+    if (!ok) return;
+
+    const btn = document.getElementById('rpSave');
+    btn.disabled = true;
+    try {
+        await api('users/' + encodeURIComponent(id) + '/password', 'POST', { new_password: pw });
+        document.getElementById('rpPassword').value = '';
+        settingsAlert('resetAlert', 'success', 'Password ' + label + ' berhasil di-reset.');
+    } catch (error) {
+        settingsAlert('resetAlert', 'error', error.message);
+    } finally {
+        btn.disabled = false;
+    }
+}
+
+
+/* =========================================================
    CASE HELPERS
 ========================================================= */
 function parseDate(value) {
     if (!value) return null;
-    const d = new Date(String(value).replace(' ', 'T'));
+    let s = String(value).replace(' ', 'T');
+    // SQLite CURRENT_TIMESTAMP = UTC tanpa penanda zona -> tambahkan "Z".
+    // Supabase sudah mengirim zona (mis. "+00:00"), jadi dibiarkan.
+    if (!/(Z|[+-]\d{2}:?\d{2})$/.test(s)) s += 'Z';
+    const d = new Date(s);
     return isNaN(d) ? null : d;
+}
+
+function formatDateTime(value) {
+    const d = parseDate(value);
+    if (!d) return '-';
+    return d.toLocaleString(appLocale(), {
+        day: 'numeric', month: 'short', year: 'numeric',
+        hour: '2-digit', minute: '2-digit', hour12: false
+    });
 }
 
 function timeAgo(value) {
@@ -1133,7 +2013,7 @@ function renderCritical(cases) {
     return `
         <div class="critical-list">
             ${active.map(({ c, p }) => `
-                <div class="critical-item" onclick="openCase(${c.id})">
+                <div class="critical-item" onclick="go('/cases/${c.id}')">
                     <span class="critical-dot dot-${p}"></span>
                     <div class="critical-main">
                         <strong>${escapeHtml(c.atm_id || '-')}</strong>
@@ -1148,6 +2028,9 @@ function renderCritical(cases) {
 
 async function showDashboard() {
 
+    if (teknisiBlocked()) return;
+
+    syncRoute('/dashboard');
     setActiveNav('navDashboard');
     setPageTitle('Dashboard', todayLabel());
 
@@ -1259,7 +2142,7 @@ async function showDashboard() {
                         <p class="card-subtitle">10 case terakhir</p>
                     </div>
 
-                    <button class="btn btn-navy" onclick="showNewCase()">
+                    <button class="btn btn-navy" onclick="go('/new-case')">
                         ${icon('plus')} Buat Diagnostic Case
                     </button>
                 </div>
@@ -1295,6 +2178,9 @@ async function showDashboard() {
 ========================================================= */
 async function showMachines() {
 
+    if (teknisiBlocked()) return;
+
+    syncRoute('/machines');
     setActiveNav('navMachines');
     setPageTitle('Mesin ATM', 'Daftar mesin ATM yang pernah tercatat dalam case');
 
@@ -1348,7 +2234,7 @@ async function showMachines() {
                                     </thead>
                                     <tbody>
                                         ${machines.map(m => `
-                                            <tr onclick="openCase(${m.last.id})">
+                                            <tr onclick="go('/cases/${m.last.id}')">
                                                 <td><span class="atm-id">${escapeHtml(m.atm_id)}</span></td>
                                                 <td>${escapeHtml(m.model || '-')}</td>
                                                 <td>${escapeHtml(m.location || '-')}</td>
@@ -1430,8 +2316,112 @@ function renderWorkflow(status) {
 /* =========================================================
    NEW CASE
 ========================================================= */
+/* -----------------------------------------------------
+   ATM ID & Lokasi otomatis dari Serial Number
+   (master: data/lokasi-atm.csv). Isian yang diketik
+   manual tidak akan ditimpa. SN yang tercatat di lebih
+   dari satu ATM ditampilkan sebagai pilihan.
+----------------------------------------------------- */
+
+let serialLookupTimer = null;
+let serialLookupSeq = 0;
+let serialCandidates = [];
+
+function onSerialInput() {
+    clearTimeout(serialLookupTimer);
+    serialLookupTimer = setTimeout(lookupLocationFromSerial, 300);
+}
+
+function markManual(el) {
+    el.dataset.auto = '';
+}
+
+/* Isi field bila kosong atau sebelumnya terisi otomatis. */
+function autoFill(el, value) {
+    if (!el) return false;
+    if (el.value.trim() && el.dataset.auto !== '1') return false;
+    el.value = value || '';
+    el.dataset.auto = value ? '1' : '';
+    return true;
+}
+
+function clearAutoFilled() {
+    for (const id of ['atmId', 'location']) {
+        const el = document.getElementById(id);
+        if (el && el.dataset.auto === '1') { el.value = ''; el.dataset.auto = ''; }
+    }
+}
+
+function pickSerialCandidate(i) {
+    const c = serialCandidates[i];
+    if (!c) return;
+    const atmEl = document.getElementById('atmId');
+    const locEl = document.getElementById('location');
+    if (c.atm_id) { atmEl.value = c.atm_id; atmEl.dataset.auto = '1'; }
+    locEl.value = c.location; locEl.dataset.auto = '1';
+    document.getElementById('serialHint').innerHTML =
+        '✓ Dipilih: ATM ' + escapeHtml(c.atm_id || '-') + ' · ' + escapeHtml(c.location) + ' (bisa diubah).';
+}
+
+async function lookupLocationFromSerial() {
+    serialLookupTimer = null;
+    const serialEl = document.getElementById('serial');
+    const atmEl = document.getElementById('atmId');
+    const locEl = document.getElementById('location');
+    const hint = document.getElementById('serialHint');
+    if (!serialEl || !atmEl || !locEl || !hint) return;
+
+    const seq = ++serialLookupSeq;
+    const serial = serialEl.value.trim();
+    serialCandidates = [];
+
+    if (!serial) {
+        hint.textContent = '';
+        clearAutoFilled();
+        return;
+    }
+
+    let result;
+    try {
+        result = await api('locations/lookup?serial=' + encodeURIComponent(serial));
+    } catch {
+        return;
+    }
+    if (seq !== serialLookupSeq) return; // sudah ada ketikan yang lebih baru
+
+    const list = result.candidates || [];
+
+    if (result.location) {
+        const filledAtm = result.atm_id ? autoFill(atmEl, result.atm_id) : false;
+        const filledLoc = autoFill(locEl, result.location);
+        const what = [filledAtm && 'ATM ID', filledLoc && 'lokasi'].filter(Boolean).join(' & ');
+        hint.innerHTML = what
+            ? '✓ SN terdaftar: ' + what + ' terisi otomatis (bisa diubah).'
+            : 'SN terdaftar: ATM ' + escapeHtml(result.atm_id || '-') + ' · ' + escapeHtml(result.location)
+              + ' (isian manual tidak ditimpa).';
+        return;
+    }
+
+    clearAutoFilled();
+
+    if (list.length > 1) {
+        serialCandidates = list;
+        hint.innerHTML = '⚠ SN ini tercatat di ' + list.length + ' ATM. Pilih yang sesuai:'
+            + '<div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:6px;">'
+            + list.map((c, i) =>
+                '<button type="button" class="btn btn-secondary" style="padding:6px 10px; font-size:11px;" onclick="pickSerialCandidate(' + i + ')">'
+                + escapeHtml(c.atm_id || '-') + ' · ' + escapeHtml(c.location) + '</button>'
+              ).join('')
+            + '</div>';
+        return;
+    }
+
+    hint.textContent = 'SN belum terdaftar di master lokasi. Isi ATM ID dan lokasi secara manual.';
+}
+
 function showNewCase() {
 
+    syncRoute('/new-case');
     setActiveNav('navNewCase');
 
     casePhotos = [];
@@ -1458,23 +2448,24 @@ function showNewCase() {
             <div class="form-grid">
 
                 <div class="form-group">
-                    <label class="form-label">ATM ID <span>*</span></label>
-                    <input id="atmId" type="text" placeholder="Contoh: ATM-001">
+                    <label class="form-label">Serial Number <span>*</span></label>
+                    <input id="serial" type="text" placeholder="Contoh: 94-44905617 atau 44905617" oninput="onSerialInput()">
+                    <div id="serialHint" class="help-text" style="margin-top:6px;">Isi SN untuk mengisi ATM ID &amp; lokasi otomatis.</div>
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label">Model / Brand <span>*</span></label>
-                    <input id="model" type="text" placeholder="Contoh: 56XX">
+                    <label class="form-label">ATM ID <span>*</span></label>
+                    <input id="atmId" type="text" placeholder="Terisi otomatis dari SN, atau ketik manual" oninput="markManual(this)">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Model / Brand</label>
+                    <input id="model" type="text" placeholder="Opsional, contoh: 56XX">
                 </div>
 
                 <div class="form-group">
                     <label class="form-label">Location <span>*</span></label>
-                    <input id="location" type="text" placeholder="Contoh: Cabang Jakarta">
-                </div>
-
-                <div class="form-group">
-                    <label class="form-label">Serial Number</label>
-                    <input id="serial" type="text" placeholder="Opsional">
+                    <input id="location" type="text" placeholder="Terisi otomatis dari SN, atau ketik manual" oninput="markManual(this)">
                 </div>
 
 
@@ -1494,29 +2485,17 @@ function showNewCase() {
                     <label class="form-label">Error Log</label>
                     <textarea id="rawLog" placeholder="Paste error log ATM di sini..."></textarea>
                     <div class="help-text">
-                        Opsional jika Anda mengupload foto. Pastikan error log berisi informasi M-STATUS dan M-DATA jika tersedia.
+                        Wajib. Pastikan error log berisi informasi M-STATUS dan M-DATA jika tersedia.
                     </div>
                 </div>
 
 
-                <div class="form-group full">
-                    <label class="form-label">Upload Foto</label>
-
-                    <div class="file-box">
-                        <input id="photoFile" type="file" accept="image/*" multiple onchange="handlePhotoFiles()">
-                        <div id="photoGrid" class="photo-grid"></div>
-                    </div>
-
-                    <div class="help-text">
-                        Opsional. Bisa diisi sendiri atau bersama Error Log. Format gambar (JPG, PNG, WEBP). Maksimal 5 foto, 5 MB per foto.
-                    </div>
-                </div>
-
+               
             </div>
 
 
             <div class="button-row">
-                <button class="btn btn-secondary" onclick="showDashboard()">Batal</button>
+                <button class="btn btn-secondary" onclick="goHome()">Batal</button>
                 <button class="btn btn-primary" onclick="saveCase()">Simpan Diagnostic Case</button>
             </div>
 
@@ -1542,7 +2521,11 @@ async function handleLogFile() {
     }
 
     try {
-        const text = await file.text();
+        // DEVLOG NCR berformat UTF-16 (BOM FF FE); file lain dibaca sebagai UTF-8.
+        const bytes = new Uint8Array(await file.arrayBuffer());
+        const encoding = bytes[0] === 0xFF && bytes[1] === 0xFE ? 'utf-16le'
+            : bytes[0] === 0xFE && bytes[1] === 0xFF ? 'utf-16be' : 'utf-8';
+        const text = new TextDecoder(encoding).decode(bytes).replace(/^﻿/, '');
         document.getElementById('rawLog').value = text;
     } catch {
         await appAlert('File tidak dapat dibaca.');
@@ -1555,25 +2538,37 @@ async function handleLogFile() {
 ========================================================= */
 async function saveCase() {
 
+    const alertBox = document.getElementById('caseAlert');
+    alertBox.innerHTML = '';
+
+    /* SN baru diketik lalu langsung klik Simpan: selesaikan dulu
+       pencarian lokasi yang masih menunggu (debounce 300 ms). */
+    const serial = document.getElementById('serial').value.trim();
+    if (serial && (serialLookupTimer
+            || !document.getElementById('location').value.trim()
+            || !document.getElementById('atmId').value.trim())) {
+        clearTimeout(serialLookupTimer);
+        serialLookupTimer = null;
+        await lookupLocationFromSerial();
+    }
+
     const atmId = document.getElementById('atmId').value.trim();
     const model = document.getElementById('model').value.trim();
     const location = document.getElementById('location').value.trim();
-    const serial = document.getElementById('serial').value.trim();
     const rawLog = document.getElementById('rawLog').value.trim();
-    const alertBox = document.getElementById('caseAlert');
 
-    alertBox.innerHTML = '';
-
-    if (!atmId || !model || !location) {
+    if (!serial || !atmId || !location) {
         alertBox.innerHTML = `
-            <div class="alert alert-error">ATM ID, Model/Brand, dan Location wajib diisi.</div>
+            <div class="alert alert-error">Serial Number, ATM ID, dan Location wajib diisi.
+            ATM ID dan Location terisi otomatis bila Serial Number terdaftar di master lokasi
+            (untuk SN yang tercatat di beberapa ATM, pilih salah satu di bawah kolom SN).</div>
         `;
         return;
     }
 
-    if (!rawLog && !casePhotos.length) {
+    if (!rawLog) {
         alertBox.innerHTML = `
-            <div class="alert alert-error">Isi Error Log, upload file log, atau upload foto.</div>
+            <div class="alert alert-error">Isi Error Log atau upload file log.</div>
         `;
         return;
     }
@@ -1611,8 +2606,9 @@ async function saveCase() {
 /* =========================================================
    OPEN CASE
 ========================================================= */
-async function openCase(id) {
+async function openCase(id, { keepRoute = false } = {}) {
 
+    if (!keepRoute) syncRoute(`/cases/${id}`);
     setPageTitle('Diagnostic Case', 'Detail dan proses diagnosis ATM');
 
     const content = document.getElementById('content');
@@ -1628,6 +2624,7 @@ async function openCase(id) {
     try {
         const c = await api(`cases/${id}`);
         renderCase(c);
+        return c;
     } catch (error) {
         content.innerHTML = `
             <div class="alert alert-error">${escapeHtml(error.message)}</div>
@@ -1639,8 +2636,11 @@ async function openCase(id) {
 /* =========================================================
    RENDER CASE
 ========================================================= */
+let currentCase = null;
+
 function renderCase(c) {
 
+    currentCase = c;
     setActiveNav(null);
 
     const content = document.getElementById('content');
@@ -1724,7 +2724,7 @@ function renderCase(c) {
                     <span style="margin-left:5px;">ATM ERROR LOG</span>
                 </div>
 
-                ${escapeHtml(c.raw_log || 'Tidak ada error log teks. Lihat foto yang dilampirkan.')}
+                ${escapeHtml(c.raw_log || 'Tidak ada error log teks.')}
 
             </div>
 
@@ -1763,21 +2763,30 @@ function renderCase(c) {
     }
 
 
-    /* ANALYZE */
-    if (c.status === 'OPEN') {
+    /* ANALYZE (OPEN) / ANALISIS ULANG (ANALYZED) */
+    if (c.status === 'OPEN' || c.status === 'ANALYZED') {
+
+        const again = c.status === 'ANALYZED';
 
         html += `
 
             <div class="analyze-panel">
 
                 <div class="analyze-info">
-                    <h3>AI Diagnostic Analysis</h3>
-                    <p>Analisis error log menggunakan Retrieval-Augmented Generation.</p>
+                    <h3>${again ? 'Analisis Ulang' : 'AI Diagnostic Analysis'}</h3>
+                    <p>${
+                        again
+                            ? 'Jalankan ulang analisis dengan knowledge base & aturan terbaru. Hasil sebelumnya akan diganti.'
+                            : 'AI mengekstrak device & M-Status dari error log, Anda konfirmasi, lalu sistem mencari di knowledge base.'
+                    }</p>
                 </div>
 
-                <button class="btn btn-orange" onclick="analyzeCase(${c.id})">
-                    ✦ Analyze with AI
-                </button>
+                <div style="display:flex; gap:10px; flex-wrap:wrap">
+                    ${loadExtraction(c.id) ? `<button class="btn btn-secondary" onclick="go('/cases/${c.id}/extract')">Lihat Hasil Ekstraksi</button>` : ''}
+                    <button class="btn btn-orange" data-analyze-label="${again ? '↻ Analisis Ulang' : '✦ Analyze with AI'}" onclick="analyzeCase(${c.id})">
+                        ${again ? '↻ Analisis Ulang' : '✦ Analyze with AI'}
+                    </button>
+                </div>
 
             </div>
 
@@ -1802,6 +2811,10 @@ function renderCase(c) {
     }
 
 
+    /* RIWAYAT CASE SERUPA (penanganan nyata dari case tertutup) */
+    html += renderSimilarCases(c.similar_cases || []);
+
+
     /* TROUBLESHOOTING */
     if (c.status === 'ANALYZED' || c.status === 'CLOSED') {
 
@@ -1812,16 +2825,191 @@ function renderCase(c) {
         }
     }
 
+
+    /* RIWAYAT AKTIVITAS (tabel case_history) */
+    html += renderCaseHistory(c.history || []);
+
     content.innerHTML = html;
+    updateTsTemplate();
+}
+
+
+/* =========================================================
+   RIWAYAT AKTIVITAS CASE
+   Setiap langkah tersimpan di database, termasuk hasil
+   analisis lama sebelum "Analisis Ulang".
+========================================================= */
+function renderCaseHistory(list) {
+
+    const label = {
+        CREATED: 'Case dibuat',
+        OCR: 'Teks dibaca dari foto',
+        ANALYZED: 'Analisis',
+        CLOSED: 'Case ditutup'
+    };
+
+    const detail = (h) => {
+        const d = h.data || {};
+        if (h.event === 'CREATED') {
+            return [d.atm_id && 'ATM ' + d.atm_id, d.location, d.serial && 'SN ' + d.serial,
+                    d.photos ? d.photos + ' foto' : ''].filter(Boolean).join(' · ');
+        }
+        if (h.event === 'OCR') return (d.chars || 0) + ' karakter terbaca';
+        if (h.event === 'ANALYZED') {
+            const a = d.analysis || {};
+            const parts = [a.error_terdeteksi || '-'];
+            if (a.eskalasi) parts.push('perlu eskalasi');
+            if ((a.referensi || []).length) parts.push('ref: ' + a.referensi.join(', '));
+            return parts.join(' · ');
+        }
+        if (h.event === 'CLOSED') {
+            return [d.result, d.actual_cause && 'Penyebab: ' + d.actual_cause, d.action && 'Tindakan: ' + d.action]
+                .filter(Boolean).join(' · ');
+        }
+        return '';
+    };
+
+    const analyses = list.filter(h => h.event === 'ANALYZED');
+    const titleOf = (h) => {
+        if (h.event !== 'ANALYZED') return label[h.event] || h.event;
+        const n = analyses.indexOf(h) + 1;
+        return analyses.length > 1 ? 'Analisis ke-' + n + (n === analyses.length ? ' (terbaru)' : '') : 'Analisis';
+    };
+
+    const fullAnalysis = (h) => {
+        const a = (h.data || {}).analysis;
+        if (h.event !== 'ANALYZED' || !a || analyses.indexOf(h) === analyses.length - 1) return '';
+        const lines = [
+            ['Arti', a.arti],
+            ['Penyebab', (a.penyebab || []).join('; ')],
+            ['Pengecekan', (a.pengecekan || []).join('; ')],
+            ['Tindakan', a.tindakan]
+        ].filter(([, v]) => v);
+        if (!lines.length) return '';
+        return '<details class="history-more"><summary>Lihat hasil analisis ini</summary>'
+            + lines.map(([k, v]) => '<p><strong>' + k + ':</strong> ' + escapeHtml(v) + '</p>').join('')
+            + '</details>';
+    };
+
+    return `
+        <div class="card section-gap">
+            <div class="card-header">
+                <div>
+                    <h2 class="card-title">Riwayat Aktivitas</h2>
+                    <p class="card-subtitle">Semua langkah pada case ini, tersimpan di database. Analisis sebelumnya tetap tersimpan saat dianalisis ulang.</p>
+                </div>
+            </div>
+            ${
+                list.length
+                    ? '<ol class="history-list">' + list.map(h => `
+                        <li class="history-item ev-${escapeHtml(h.event.toLowerCase())}">
+                            <div class="history-head">
+                                <strong>${escapeHtml(titleOf(h))}</strong>
+                                <span class="muted small">${escapeHtml(formatDateTime(h.created_at))}${h.user_name ? ' · ' + escapeHtml(h.user_name) : ''}${(h.data || {}).backfill ? ' · dari data lama' : ''}</span>
+                            </div>
+                            <div class="history-detail">${escapeHtml(detail(h))}</div>
+                            ${fullAnalysis(h)}
+                        </li>`).join('') + '</ol>'
+                    : '<div class="empty-info">Belum ada riwayat aktivitas untuk case ini.</div>'
+            }
+        </div>
+    `;
 }
 
 
 /* =========================================================
    ANALYZE CASE
 ========================================================= */
+/* Alur: (1) ekstraksi LLM -> (2) normalisasi -> (3) konfirmasi teknisi
+   -> (4) lookup knowledge base -> diagnosis. Langkah 1-2 di sini;
+   langkah 3 lewat panel konfirmasi; langkah 4 di confirmExtraction(). */
+let extractState = null;
+
+/* Hasil ekstraksi disimpan per case di sessionStorage, supaya Back / View /
+   refresh tidak perlu mengekstrak ulang (ekstraksi bisa makan waktu ~2 menit). */
+function extractCacheKey(id) {
+    return `atm-extract-${id}`;
+}
+
+function loadExtraction(id) {
+    if (extractState?.id === id) return extractState;
+    try {
+        const raw = sessionStorage.getItem(extractCacheKey(id));
+        const state = raw ? JSON.parse(raw) : null;
+        if (state?.id === id && Array.isArray(state.entries)) {
+            extractState = state;
+            return state;
+        }
+    } catch {}
+    return null;
+}
+
+function saveExtraction(state) {
+    extractState = state;
+    try { sessionStorage.setItem(extractCacheKey(state.id), JSON.stringify(state)); } catch {}
+}
+
+function clearExtraction(id) {
+    if (extractState?.id === id) extractState = null;
+    try { sessionStorage.removeItem(extractCacheKey(id)); } catch {}
+}
+
+/* Ganti URL tanpa menambah riwayat, lalu tampilkan halamannya. */
+function redirect(path) {
+    history.replaceState(null, '', '#' + path);
+    lastRouted = null;
+    route();
+}
+
+/* Nilai device / M-Status terkini (hasil AI atau koreksi teknisi). */
+function extractValue(state, i) {
+    const e = state.entries[i] || {};
+    const edit = state.edits?.[i] || {};
+    return {
+        device: edit.device ?? e.device ?? '',
+        m_status: edit.m_status ?? e.m_status ?? ''
+    };
+}
+
+function onExtractEdit(i, field, value) {
+    if (!extractState) return;
+    extractState.edits = extractState.edits || {};
+    extractState.edits[i] = { ...extractValue(extractState, i), [field]: value };
+    saveExtraction(extractState);
+}
+
+function onExtractPick(i) {
+    if (!extractState) return;
+    extractState.selected = i;
+    saveExtraction(extractState);
+}
+
+const LOOKUP_BADGE = {
+    FOUND: ['badge-closed', '✓ Ada di KB'],
+    CODE_NOT_IN_KB: ['badge-open', 'Kode belum ada di KB'],
+    DEVICE_UNMAPPED: ['badge-escalated', 'Belum dipetakan'],
+    INVALID: ['badge-escalated', 'Perlu koreksi']
+};
+
+function lookupBadge(e) {
+    const [cls, label] = LOOKUP_BADGE[e.lookup?.status] || ['badge-open', e.lookup?.status || '-'];
+    return `<span class="badge ${cls}">${escapeHtml(label)}</span>`;
+}
+
+function placeExtractCard(html) {
+    const old = document.getElementById('extractPanel') || document.querySelector('.analyze-panel');
+    if (old) {
+        old.outerHTML = html;
+    } else {
+        document.getElementById('content').insertAdjacentHTML('afterbegin', html);
+    }
+    document.getElementById('extractPanel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+
 async function analyzeCase(id) {
 
-    const confirmed = await appConfirm('Jalankan analisis AI pada error log ini?');
+    const confirmed = await appConfirm('Ekstrak informasi error log dengan AI? Hasilnya ditampilkan untuk Anda periksa sebelum diagnosis.');
 
     if (!confirmed) return;
 
@@ -1831,14 +3019,25 @@ async function analyzeCase(id) {
         button.disabled = true;
         button.style.opacity = '0.75';
         button.style.cursor = 'wait';
-        button.innerHTML = '⟳ Menganalisis...';
+        button.innerHTML = '⟳ Mengekstrak...';
     }
 
     try {
 
-        await api(`cases/${id}/analyze`, 'POST');
+        const result = await api(`cases/${id}/extract`, 'POST');
+        const entries = result.entries || [];
+        const firstFound = entries.findIndex(e => e.lookup?.status === 'FOUND');
 
-        openCase(id);
+        saveExtraction({
+            id,
+            entries,
+            total: result.total,
+            devlog: result.devlog,
+            selected: firstFound >= 0 ? firstFound : 0,
+            edits: {}
+        });
+
+        go(`/cases/${id}/extract`);
 
     } catch (error) {
 
@@ -1852,9 +3051,215 @@ async function analyzeCase(id) {
             button.disabled = false;
             button.style.opacity = '';
             button.style.cursor = '';
-            button.innerHTML = '✦ Analyze with AI';
+            button.innerHTML = button.dataset.analyzeLabel || '✦ Analyze with AI';
         }
 
+    }
+}
+
+
+/* Halaman #/cases/:id/extract (daftar) dan #/cases/:id/extract/:i (detail). */
+async function openExtraction(id, index = null) {
+
+    const state = loadExtraction(id);
+    if (!state) return redirect(`/cases/${id}`);
+
+    /* Case sudah tampil (pindah daftar <-> View): tidak perlu ambil ulang. */
+    let c = currentCase?.id === id && document.querySelector('#extractPanel, .analyze-panel') ? currentCase : null;
+    if (!c) {
+        const path = currentPath();
+        c = await openCase(id, { keepRoute: true });
+        if (!c || currentPath() !== path) return;
+    }
+
+    if (c.status === 'CLOSED') {
+        clearExtraction(id);
+        return redirect(`/cases/${id}`);
+    }
+
+    if (index !== null) {
+        if (!state.entries[index]) return redirect(`/cases/${id}/extract`);
+        showExtractionDetail(state, index);
+    } else {
+        showExtractionPanel(state);
+    }
+}
+
+
+/* =========================================================
+   KONFIRMASI HASIL EKSTRAKSI
+========================================================= */
+function showExtractionPanel(state) {
+
+    const { id, entries } = state;
+    const selected = state.selected ?? 0;
+    const warn = 'style="border-color: var(--red-dark)"';
+
+    const rows = entries.map((e, i) => {
+        const review = e.needs_review || [];
+        const n = e.normalized || {};
+        const v = extractValue(state, i);
+        const changed = v.device !== (e.device || '') || v.m_status !== (e.m_status || '');
+        return `
+            <tr>
+                <td><input type="radio" name="exPick" value="${i}" ${i === selected ? 'checked' : ''} style="width:auto" onchange="onExtractPick(${i})"></td>
+                <td>${escapeHtml(e.waktu || '-')}</td>
+                <td>
+                    <input id="ex-dev-${i}" value="${escapeHtml(v.device)}" ${review.includes('device') ? warn : ''} style="min-width:190px" oninput="onExtractEdit(${i}, 'device', this.value)">
+                    <div class="muted small">→ ${escapeHtml(n.device || '(tidak dipetakan)')}</div>
+                </td>
+                <td>
+                    <input id="ex-ms-${i}" value="${escapeHtml(v.m_status)}" ${review.includes('m_status') ? warn : ''} style="width:70px" oninput="onExtractEdit(${i}, 'm_status', this.value)">
+                    <div class="muted small">→ ${escapeHtml(n.m_status || '?')}</div>
+                </td>
+                <td>${escapeHtml(e.t_code || '-')}</td>
+                <td>${escapeHtml(e.m_data || '-')}</td>
+                <td>
+                    ${lookupBadge(e)}
+                    ${changed
+                        ? '<div class="muted small" style="white-space:normal;max-width:260px">Dikoreksi teknisi — dicek ulang saat konfirmasi.</div>'
+                        : (e.lookup?.message ? `<div class="muted small" style="white-space:normal;max-width:260px">${escapeHtml(e.lookup.message)}</div>` : '')}
+                </td>
+                <td>
+                    <button type="button" class="btn btn-secondary" style="padding:6px 12px; font-size:11px;" onclick="go('/cases/${id}/extract/${i}')">View</button>
+                </td>
+            </tr>`;
+    }).join('');
+
+    placeExtractCard(`
+        <div class="card section-gap" id="extractPanel">
+            <div class="card-header">
+                <div>
+                    <h2 class="card-title">Konfirmasi Hasil Ekstraksi</h2>
+                    <p class="card-subtitle">
+                        Diekstrak AI dari ${entries.length} baris entri ${state.devlog ? `terbaru (total ${state.total} baris di log)` : ''}.
+                        Periksa dan koreksi Device &amp; M-Status (kotak merah = perlu diperiksa), pilih satu baris,
+                        lalu klik Konfirmasi &amp; Diagnosis. Klik View untuk melihat detail dan teks log asli.
+                    </p>
+                </div>
+            </div>
+            <div id="extractAlert"></div>
+            ${entries.length ? `
+                <div class="table-wrapper">
+                    <table>
+                        <thead><tr><th></th><th>Waktu</th><th>Device</th><th>M-Status</th><th>T-Code</th><th>M-Data</th><th>Knowledge base</th><th></th></tr></thead>
+                        <tbody>${rows}</tbody>
+                    </table>
+                </div>`
+                : '<div class="empty-info">AI tidak menemukan entri pada error log ini.</div>'}
+            <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:15px">
+                <button class="btn btn-secondary" onclick="go('/cases/${id}')">← Back</button>
+                ${entries.length ? `<button class="btn btn-orange" id="btnConfirmExtract" onclick="confirmExtraction()">Konfirmasi &amp; Diagnosis</button>` : ''}
+            </div>
+        </div>
+    `);
+}
+
+
+/* Detail satu baris hasil ekstraksi (#/cases/:id/extract/:i). */
+function showExtractionDetail(state, i) {
+
+    const { id, entries } = state;
+    const e = entries[i];
+    const n = e.normalized || {};
+    const v = extractValue(state, i);
+    const review = e.needs_review || [];
+    const isSelected = (state.selected ?? 0) === i;
+
+    const item = (label, value) => `
+        <div class="info-item">
+            <label>${label}</label>
+            <strong>${value}</strong>
+        </div>`;
+
+    const navBtn = (j, label) => entries[j]
+        ? `<button class="btn btn-secondary" onclick="go('/cases/${id}/extract/${j}')">${label}</button>`
+        : '';
+
+    placeExtractCard(`
+        <div class="card section-gap" id="extractPanel">
+            <div class="card-header">
+                <div>
+                    <h2 class="card-title">Detail Hasil Ekstraksi &mdash; Baris ${i + 1} dari ${entries.length}</h2>
+                    <p class="card-subtitle">
+                        ${isSelected ? '<span class="badge badge-closed">Baris terpilih</span> ' : ''}
+                        Bandingkan hasil ekstraksi AI dengan teks log asli di bawah.
+                    </p>
+                </div>
+            </div>
+
+            <div class="info-grid">
+                ${item('Waktu', escapeHtml(e.waktu || '-'))}
+                ${item('Device (hasil AI)', escapeHtml(v.device || '-') + (review.includes('device') ? ' <span class="badge badge-escalated">perlu dicek</span>' : ''))}
+                ${item('Device di knowledge base', escapeHtml(n.device || '(tidak dipetakan)'))}
+                ${item('M-Status', escapeHtml(v.m_status || '-') + ' → ' + escapeHtml(n.m_status || '?') + (review.includes('m_status') ? ' <span class="badge badge-escalated">perlu dicek</span>' : ''))}
+                ${item('T-Code', escapeHtml(e.t_code || '-'))}
+                ${item('M-Data', escapeHtml(e.m_data || '-'))}
+                ${item('Knowledge base', lookupBadge(e) + (e.lookup?.entry_id ? ' ' + escapeHtml(e.lookup.entry_id) : ''))}
+                ${item('Keterangan', escapeHtml(e.lookup?.message || '-'))}
+            </div>
+
+            <div class="log-viewer" style="margin-top:15px; white-space:pre-wrap; word-break:break-all;">
+                <div class="log-header">
+                    <span class="log-dot red"></span>
+                    <span class="log-dot yellow"></span>
+                    <span class="log-dot green"></span>
+                    <span style="margin-left:5px;">TEKS LOG ASLI</span>
+                </div>
+                ${escapeHtml(e.line || '(teks baris tidak tersedia)')}
+            </div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:space-between; margin-top:15px">
+                <div style="display:flex; gap:10px">
+                    <button class="btn btn-secondary" onclick="go('/cases/${id}/extract')">← Back</button>
+                    ${navBtn(i - 1, '‹ Sebelumnya')}
+                    ${navBtn(i + 1, 'Berikutnya ›')}
+                </div>
+                <button class="btn btn-orange" onclick="onExtractPick(${i}); go('/cases/${id}/extract')">Pilih Baris Ini</button>
+            </div>
+        </div>
+    `);
+}
+
+
+async function confirmExtraction() {
+
+    if (!extractState) return;
+
+    const state = extractState;
+    const { id, entries } = state;
+    const alertBox = document.getElementById('extractAlert');
+    const showError = (msg) => { alertBox.innerHTML = `<div class="alert alert-error">${escapeHtml(msg)}</div>`; };
+
+    const i = Number(document.querySelector('input[name="exPick"]:checked')?.value ?? -1);
+    if (i < 0) return showError('Pilih satu baris yang akan didiagnosis.');
+
+    const e = entries[i];
+    const v = extractValue(state, i);
+    const extraction = {
+        device: v.device.trim(),
+        m_status: v.m_status.trim(),
+        t_code: e.t_code || '',
+        m_data: e.m_data || '',
+        waktu: e.waktu || ''
+    };
+
+    if (!extraction.device) return showError('Device wajib diisi.');
+    if (!/^\d{1,3}$/.test(extraction.m_status.replace(/\s+/g, ''))) {
+        return showError('M-Status harus berupa angka (1-3 digit).');
+    }
+
+    const button = document.getElementById('btnConfirmExtract');
+    if (button) { button.disabled = true; button.innerHTML = '⟳ Mendiagnosis...'; }
+    alertBox.innerHTML = '';
+
+    try {
+        await api(`cases/${id}/analyze`, 'POST', { extraction });
+        clearExtraction(id);
+        redirect(`/cases/${id}`);
+    } catch (error) {
+        showError(error.message);
+        if (button) { button.disabled = false; button.innerHTML = 'Konfirmasi &amp; Diagnosis'; }
     }
 }
 
@@ -1892,6 +3297,16 @@ function renderDiagnosis(a) {
             </div>
 
 
+            ${
+                a.kode_dikenali === false
+                    ? `<div class="alert alert-warning">
+                           Kode error pada log ini tidak dikenali oleh knowledge base, sehingga AI
+                           <strong>tidak</strong> dipakai untuk menebak diagnosis. Gunakan bagian
+                           <strong>Riwayat Case Serupa</strong> dan SOP perusahaan.
+                       </div>`
+                    : ''
+            }
+
             <!-- ERROR -->
             <div class="diagnosis-error">
                 <div class="diagnosis-error-label">Error Terdeteksi</div>
@@ -1921,7 +3336,7 @@ function renderDiagnosis(a) {
                 ${
                     causes.length
                         ? `<ul class="diagnosis-list">${causes.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul>`
-                        : `<div class="empty-info">Knowledge base tidak memberikan penyebab secara eksplisit untuk error ini.</div>`
+                        : `<div class="empty-info">Knowledge base tidak memberikan penyebab secara eksplisit untuk error ini. Lihat penyebab aktual dari case sebelumnya di bagian <strong>Riwayat Case Serupa</strong>.</div>`
                 }
             </div>
 
@@ -2010,9 +3425,163 @@ function renderDiagnosis(a) {
 
 
 /* =========================================================
-   TROUBLESHOOTING
+   RIWAYAT CASE SERUPA
 ========================================================= */
+function renderSimilarCases(list) {
+
+    const resultPill = r =>
+        r === 'Resolved' ? '<span class="st-pill st-resolved">RESOLVED</span>'
+        : r === 'Escalated' ? '<span class="st-pill st-escalated">ESCALATED</span>'
+        : r === 'Unresolved' ? '<span class="st-pill st-unresolved">UNRESOLVED</span>'
+        : `<span class="st-pill">${escapeHtml(r || '-')}</span>`;
+
+    const field = (label, value) => value
+        ? `<div class="result-item"><label>${label}</label><p>${escapeHtml(value)}</p></div>`
+        : '';
+
+    return `
+        <details class="card section-gap similar-details">
+
+            <summary class="card-header">
+                <div>
+                    <h2 class="card-title">Riwayat Case Serupa (${list.length})</h2>
+                    <p class="card-subtitle">
+                        Penanganan nyata oleh teknisi pada case yang sudah ditutup.
+                        Bukan hasil AI &mdash; gunakan sebagai referensi dan verifikasi di lapangan.
+                    </p>
+                </div>
+                <span class="similar-toggle"></span>
+            </summary>
+
+            <div class="similar-scroll">
+            ${
+                list.length
+                    ? list.map(s => `
+                        <div class="similar-case">
+                            <div class="similar-head">
+                                <strong>${escapeHtml(s.case_no || '-')}</strong>
+                                ${resultPill(s.result)}
+                                <span class="muted small">${escapeHtml(s.model || '')} &middot; ditutup ${escapeHtml(formatDateTime(s.closed_at))}</span>
+                            </div>
+                            <ul class="similar-reasons">
+                                ${(s.reasons || []).map(r => `<li>${escapeHtml(r)}</li>`).join('')}
+                            </ul>
+                            <div class="result-grid">
+                                ${field('Penyebab Aktual', s.actual_cause)}
+                                ${field('Tindakan', s.action)}
+                                ${field('Komponen', s.component)}
+                                ${field('Part', s.part)}
+                            </div>
+                        </div>
+                    `).join('')
+                    : `<div class="empty-info">
+                           Belum ada case tertutup yang mirip dengan case ini.
+                           Riwayat akan bertambah setiap kali teknisi menutup case beserta penyebab aktual dan tindakannya.
+                       </div>`
+            }
+            </div>
+
+        </details>
+    `;
+}
+
+
+/* =========================================================
+   TROUBLESHOOTING
+   Mengikuti template lapangan:
+   #PROBLEM #ROOTCAUSE #ACTION #CONDITION #TRANSACTION (mandatory),
+   NOTE (Adjust / Switch / Clean / Replaced), dan checklist pengecekan.
+   Pilihan diisi dari hasil diagnosis + daftar template.
+========================================================= */
+const TS_TEMPLATE = {
+    problem: ['Dispenser', 'Host no respon', 'Pentol korek'],
+    rootcause: ['D-wheel patah', 'Software corrupt', 'Kartel', 'Error status detail'],
+    action: ['Ganti part', 'Install ulang', 'Lepas pentol korek', 'Tes module'],
+    condition: ['Pekerjaan', 'Pending', 'Pengetesan all good'],
+    transaction: ['Tes TRX', 'CE', 'Nasabah'],
+    note: [
+        ['Adjust', 'posisi tidak sesuai'],
+        ['Switch', 'menukar / memindahkan'],
+        ['Clean', 'pembersihan'],
+        ['Replaced', 'penggantian']
+    ],
+    component: ['Pick module', 'Control board', 'Presenter', 'Cassette', 'Battery backup card reader'],
+    checks: [
+        { title: 'E2-M18', match: null,
+          items: ['Posisi uang', 'M-Data (dump trace)', 'Software (patch / now)', 'EJ → jumlah reject'] },
+        { title: 'MCRW / Kartel — mesin restart / off', match: /MCR/i,
+          items: ['Battery backup card reader', 'Cek daya (20 VDC)', 'Posisi FDI / shutter'] },
+        { title: 'Error kombinasi', match: null,
+          items: ['Cek EJ', 'Host TX timeout'] },
+        { title: 'Cassette faulty', match: /DISPENSER/i,
+          items: ['Hardware: pick module', 'Hardware: control board', 'Hardware: presenter', 'Hardware: cassette', 'Software: FRM (052)'] }
+    ]
+};
+
+const TS_OTHER = '__other';
+
+/* Rekomendasi tindakan dari diagnosis (satu teks) -> beberapa langkah. */
+function splitSteps(text) {
+    return String(text || '')
+        .split(/\r?\n|;|(?<=\.)\s+(?=[A-Z0-9])/)
+        .map(s => s.replace(/^\s*(\d+[.)]|[-•*])\s*/, '').trim())
+        .filter(s => s.length > 3)
+        .slice(0, 8);
+}
+
+function uniq(list) {
+    const seen = new Set();
+    return list.filter(v => {
+        const key = String(v).trim().toLowerCase();
+        if (!key || seen.has(key)) return false;
+        seen.add(key);
+        return true;
+    });
+}
+
+function tsOptions(groups, selected) {
+    return groups
+        .filter(g => g.items.length)
+        .map(g => `<optgroup label="${escapeHtml(g.label)}">${
+            g.items.map(v => `<option value="${escapeHtml(v)}" ${v === selected ? 'selected' : ''}>${escapeHtml(v)}</option>`).join('')
+        }</optgroup>`)
+        .join('');
+}
+
+function tsChecks(name, items, labelOf = v => v) {
+    return items.map(v => `
+        <label class="ts-check">
+            <input type="checkbox" name="${name}" value="${escapeHtml(v)}">
+            <span>${labelOf(v)}</span>
+        </label>`).join('');
+}
+
+function tsSelect(id, placeholder, groups, selected) {
+    return `
+        <select id="${id}">
+            <option value="">${escapeHtml(placeholder)}</option>
+            ${tsOptions(groups, selected)}
+            <option value="${TS_OTHER}">Lainnya (isi manual)…</option>
+        </select>
+        <input id="${id}Other" class="hidden" style="margin-top:8px" placeholder="Tulis sendiri...">`;
+}
+
 function renderTroubleshooting(c) {
+
+    const a = parseAnalysis(c) || {};
+    const device = a.ekstraksi?.device_kb || '';
+    const fromDiag = 'Sesuai hasil diagnosis';
+
+    const problemDiag = uniq([device].filter(Boolean));
+    const causeDiag = uniq(Array.isArray(a.penyebab) ? a.penyebab : []);
+    const actionDiag = uniq(splitSteps(a.tindakan));
+    const checkDiag = uniq(Array.isArray(a.pengecekan) ? a.pengecekan : []);
+    const componentDiag = uniq(Array.isArray(a.komponen) ? a.komponen : []);
+
+    const checkGroups = [
+        ...(checkDiag.length ? [{ title: fromDiag, items: checkDiag, open: true }] : []),
+        ...TS_TEMPLATE.checks.map(g => ({ ...g, open: Boolean(g.match && device && g.match.test(device)) }))
+    ];
 
     return `
 
@@ -2021,53 +3590,107 @@ function renderTroubleshooting(c) {
             <div class="card-header">
                 <div>
                     <h2 class="card-title">Temuan &amp; Troubleshooting</h2>
-                    <p class="card-subtitle">Catat hasil pemeriksaan aktual yang dilakukan teknisi.</p>
+                    <p class="card-subtitle">
+                        Isi sesuai template: #PROBLEM #ROOTCAUSE #ACTION #CONDITION #TRANSACTION (wajib).
+                        Pilihan bertanda “${fromDiag}” diambil dari hasil diagnosis case ini.
+                    </p>
                 </div>
             </div>
-
 
             <div id="troubleshootingAlert"></div>
 
+            <div class="ts-form" oninput="updateTsTemplate()" onchange="onTsChange(event)">
 
-            <div class="troubleshooting-grid">
+                <div class="troubleshooting-grid">
 
-                <div class="form-group">
-                    <label class="form-label">Actual Cause <span>*</span></label>
-                    <textarea id="actualCause" placeholder="Masukkan penyebab aktual setelah pemeriksaan..."></textarea>
-                </div>
+                    <div class="form-group">
+                        <label class="form-label">#PROBLEM <span>*</span></label>
+                        ${tsSelect('tsProblem', 'Pilih problem', [
+                            { label: fromDiag, items: problemDiag },
+                            { label: 'Template', items: TS_TEMPLATE.problem }
+                        ], problemDiag[0])}
+                    </div>
 
-                <div class="form-group">
-                    <label class="form-label">Component</label>
-                    <textarea id="component" placeholder="Komponen yang ditemukan bermasalah..."></textarea>
-                </div>
+                    <div class="form-group">
+                        <label class="form-label">#ROOTCAUSE <span>*</span></label>
+                        ${tsSelect('tsRoot', 'Pilih root cause', [
+                            { label: fromDiag, items: causeDiag },
+                            { label: 'Template', items: TS_TEMPLATE.rootcause }
+                        ])}
+                    </div>
 
-                <div class="form-group">
-                    <label class="form-label">Action</label>
-                    <textarea id="action" placeholder="Tindakan yang dilakukan teknisi..."></textarea>
-                </div>
+                    <div class="form-group full">
+                        <label class="form-label">#ACTION <span>*</span> <small class="muted">(boleh lebih dari satu)</small></label>
+                        ${actionDiag.length ? `<div class="ts-group-label">${fromDiag}</div><div class="ts-checks">${tsChecks('tsAction', actionDiag, escapeHtml)}</div>` : ''}
+                        <div class="ts-group-label">Template</div>
+                        <div class="ts-checks">${tsChecks('tsAction', TS_TEMPLATE.action, escapeHtml)}</div>
+                        <input id="tsActionOther" style="margin-top:8px" placeholder="Tindakan lain (opsional)...">
+                    </div>
 
-                <div class="form-group">
-                    <label class="form-label">Part</label>
-                    <textarea id="part" placeholder="Part yang diganti/digunakan jika ada..."></textarea>
-                </div>
+                    <div class="form-group full">
+                        <label class="form-label">NOTE &mdash; jenis tindakan</label>
+                        <div class="ts-checks">${tsChecks('tsNote', TS_TEMPLATE.note.map(n => n[0]),
+                            v => `<strong>${escapeHtml(v)}</strong> &mdash; ${escapeHtml(TS_TEMPLATE.note.find(n => n[0] === v)[1])}`)}</div>
+                    </div>
 
-                <div class="form-group full">
-                    <label class="form-label">Notes</label>
-                    <textarea id="notes" placeholder="Catatan tambahan..."></textarea>
-                </div>
+                    <div class="form-group full">
+                        <label class="form-label">Checklist Pengecekan</label>
+                        ${checkGroups.map(g => `
+                            <details class="ts-check-group" ${g.open ? 'open' : ''}>
+                                <summary>${escapeHtml(g.title)} <span class="muted small">(${g.items.length})</span></summary>
+                                <div class="ts-checks">${tsChecks('tsCheck', g.items, escapeHtml)}</div>
+                            </details>`).join('')}
+                    </div>
 
-                <div class="form-group">
-                    <label class="form-label">Result <span>*</span></label>
-                    <select id="result">
-                        <option value="">Pilih hasil</option>
-                        <option value="Resolved">Resolved</option>
-                        <option value="Unresolved">Unresolved</option>
-                        <option value="Escalated">Escalated</option>
-                    </select>
+                    <div class="form-group">
+                        <label class="form-label">Component</label>
+                        ${tsSelect('tsComponent', 'Pilih komponen (opsional)', [
+                            { label: fromDiag, items: componentDiag },
+                            { label: 'Template', items: TS_TEMPLATE.component }
+                        ])}
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Part</label>
+                        <input id="part" placeholder="Part yang diganti / digunakan (jika ada)">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">#CONDITION <span>*</span></label>
+                        <select id="tsCondition">
+                            <option value="">Pilih kondisi</option>
+                            ${TS_TEMPLATE.condition.map(v => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join('')}
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">#TRANSACTION <span>*</span></label>
+                        <div class="ts-checks">${tsChecks('tsTrx', TS_TEMPLATE.transaction, escapeHtml)}</div>
+                    </div>
+
+                    <div class="form-group full">
+                        <label class="form-label">Catatan tambahan</label>
+                        <textarea id="notes" placeholder="Catatan tambahan (opsional)..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Result <span>*</span></label>
+                        <select id="result">
+                            <option value="">Pilih hasil</option>
+                            <option value="Resolved">Resolved</option>
+                            <option value="Unresolved">Unresolved</option>
+                            <option value="Escalated">Escalated</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full">
+                        <label class="form-label">Hasil template (otomatis)</label>
+                        <textarea id="tsPreview" readonly class="ts-preview"></textarea>
+                    </div>
+
                 </div>
 
             </div>
-
 
             <div class="button-row">
                 <button class="btn btn-success" onclick="closeCase(${c.id})">
@@ -2080,26 +3703,98 @@ function renderTroubleshooting(c) {
     `;
 }
 
+/* Nilai dropdown; "Lainnya" memakai isian manual. */
+function tsValue(id) {
+    const select = document.getElementById(id);
+    if (!select) return '';
+    if (select.value === TS_OTHER) return (document.getElementById(id + 'Other')?.value || '').trim();
+    return select.value.trim();
+}
+
+function tsChecked(name) {
+    return [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(el => el.value);
+}
+
+function tsData() {
+    const actions = tsChecked('tsAction');
+    const otherAction = (document.getElementById('tsActionOther')?.value || '').trim();
+    if (otherAction) actions.push(otherAction);
+    return {
+        problem: tsValue('tsProblem'),
+        rootcause: tsValue('tsRoot'),
+        actions,
+        notes: tsChecked('tsNote'),
+        checks: tsChecked('tsCheck'),
+        component: tsValue('tsComponent'),
+        part: (document.getElementById('part')?.value || '').trim(),
+        condition: document.getElementById('tsCondition')?.value || '',
+        transactions: tsChecked('tsTrx'),
+        extra: (document.getElementById('notes')?.value || '').trim()
+    };
+}
+
+function tsTemplateText(d) {
+    const noteLabel = v => `${v} (${TS_TEMPLATE.note.find(n => n[0] === v)?.[1] || ''})`;
+    const lines = [
+        `#PROBLEM ${d.problem || '-'}`,
+        `#ROOTCAUSE ${d.rootcause || '-'}`,
+        `#ACTION ${d.actions.join(', ') || '-'}`,
+        `#CONDITION ${d.condition || '-'}`,
+        `#TRANSACTION ${d.transactions.join(', ') || '-'}`
+    ];
+    if (d.notes.length) lines.push(`NOTE: ${d.notes.map(noteLabel).join(', ')}`);
+    if (d.checks.length) lines.push(`Pengecekan: ${d.checks.join('; ')}`);
+    if (d.component) lines.push(`Component: ${d.component}`);
+    if (d.part) lines.push(`Part: ${d.part}`);
+    if (d.extra) lines.push(`Catatan: ${d.extra}`);
+    return lines.join('\n');
+}
+
+function updateTsTemplate() {
+    const preview = document.getElementById('tsPreview');
+    if (preview) preview.value = tsTemplateText(tsData());
+}
+
+function onTsChange(event) {
+    const el = event.target;
+    /* Tampilkan isian manual saat memilih "Lainnya". */
+    if (el.tagName === 'SELECT' && document.getElementById(el.id + 'Other')) {
+        document.getElementById(el.id + 'Other').classList.toggle('hidden', el.value !== TS_OTHER);
+    }
+    /* Saran Result dari #CONDITION (hanya jika Result belum dipilih). */
+    if (el.id === 'tsCondition') {
+        const result = document.getElementById('result');
+        const suggest = { 'Pengetesan all good': 'Resolved', 'Pending': 'Unresolved' }[el.value];
+        if (result && !result.value && suggest) result.value = suggest;
+    }
+    updateTsTemplate();
+}
+
 
 /* =========================================================
    CLOSE CASE
 ========================================================= */
 async function closeCase(id) {
 
-    const actualCause = document.getElementById('actualCause').value.trim();
-    const component = document.getElementById('component').value.trim();
-    const action = document.getElementById('action').value.trim();
-    const part = document.getElementById('part').value.trim();
-    const notes = document.getElementById('notes').value.trim();
-    const result = document.getElementById('result').value;
+    const d = tsData();
     const alertBox = document.getElementById('troubleshootingAlert');
+    const result = document.getElementById('result').value;
 
     alertBox.innerHTML = '';
 
-    if (!actualCause || !result) {
+    const missing = [];
+    if (!d.problem) missing.push('#PROBLEM');
+    if (!d.rootcause) missing.push('#ROOTCAUSE');
+    if (!d.actions.length) missing.push('#ACTION');
+    if (!d.condition) missing.push('#CONDITION');
+    if (!d.transactions.length) missing.push('#TRANSACTION');
+    if (!result) missing.push('Result');
+
+    if (missing.length) {
         alertBox.innerHTML = `
-            <div class="alert alert-error">Actual Cause dan Result wajib diisi.</div>
+            <div class="alert alert-error">Wajib diisi: ${escapeHtml(missing.join(', '))}.</div>
         `;
+        alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
         return;
     }
 
@@ -2110,11 +3805,11 @@ async function closeCase(id) {
     try {
 
         await api(`cases/${id}/close`, 'POST', {
-            actual_cause: actualCause,
-            component,
-            action,
-            part,
-            notes,
+            actual_cause: d.rootcause,
+            component: d.component,
+            action: d.actions.join(', '),
+            part: d.part,
+            notes: tsTemplateText(d),
             result
         });
 
@@ -2187,7 +3882,7 @@ function renderClosedResult(c) {
 
                     <div class="result-item">
                         <label>Closed At</label>
-                        <p>${escapeHtml(c.closed_at || '-')}</p>
+                        <p>${escapeHtml(formatDateTime(c.closed_at))}</p>
                     </div>
 
                 </div>
@@ -2199,7 +3894,7 @@ function renderClosedResult(c) {
                             <div style="margin-top:15px;">
                                 <div class="result-item">
                                     <label>Notes</label>
-                                    <p>${escapeHtml(c.notes)}</p>
+                                    <p style="white-space:pre-line">${escapeHtml(c.notes)}</p>
                                 </div>
                             </div>
                         `
@@ -2219,9 +3914,13 @@ function renderClosedResult(c) {
 ========================================================= */
 async function showHistory() {
 
+    syncRoute('/history');
     setActiveNav('navHistory');
 
-    setPageTitle('Riwayat Diagnostic Case', 'Histori diagnosis dan troubleshooting ATM');
+    setPageTitle(
+        isTeknisi() ? 'Riwayat Saya' : 'Riwayat Diagnostic Case',
+        isTeknisi() ? 'Case diagnosis yang Anda buat' : 'Histori diagnosis dan troubleshooting ATM'
+    );
 
     const content = document.getElementById('content');
 
@@ -2244,10 +3943,10 @@ async function showHistory() {
                 <div class="card-header">
                     <div>
                         <h2 class="card-title">Diagnostic History</h2>
-                        <p class="card-subtitle">Semua case yang telah dibuat dalam sistem.</p>
+                        <p class="card-subtitle">${isTeknisi() ? 'Hanya case yang Anda buat.' : 'Semua case yang telah dibuat dalam sistem.'}</p>
                     </div>
 
-                    <button class="btn btn-navy" onclick="showNewCase()">
+                    <button class="btn btn-navy" onclick="go('/new-case')">
                         ${icon('plus')} Buat Diagnostic Case
                     </button>
                 </div>
@@ -2311,7 +4010,7 @@ function renderCasesTable(cases) {
                         const err = errorCodeOf(c);
 
                         return `
-                            <tr onclick="openCase(${c.id})">
+                            <tr onclick="go('/cases/${c.id}')">
 
                                 <td><span class="case-number">${escapeHtml(c.case_no || '-')}</span></td>
 

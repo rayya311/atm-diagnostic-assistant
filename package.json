@@ -5,11 +5,14 @@
   "scripts": {
     "start": "node --env-file=.env server.js",
     "dev": "node --watch --env-file=.env server.js",
-    "set-password": "node --env-file=.env scripts/set-password.js"
+    "set-password": "node --env-file=.env scripts/set-password.js",
+    "migrate:supabase": "node --env-file=.env scripts/migrate-sqlite-to-supabase.js",
+    "test": "node --test --test-reporter=spec \"test/*.test.js\"",
+    "test:supabase": "node --env-file=.env --test --test-reporter=spec test/store.test.js"
   },
   "dependencies": {
-    "express": "^4.21.0",
-    "tesseract.js": "^7.0.0"
+    "@supabase/supabase-js": "2.118.0",
+    "express": "^4.21.0"
   },
   "engines": {
     "node": ">=22.13"

@@ -1,0 +1,6140 @@
+[
+  {
+    "id": "KB-ALM-03",
+    "device": "ALARMS",
+    "m_status": "03",
+    "description": "Turnaround test",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 3",
+    "is_active": true
+  },
+  {
+    "id": "KB-ALM-146",
+    "device": "ALARMS",
+    "m_status": "146",
+    "description": "SDC link failed",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 3",
+    "is_active": true
+  },
+  {
+    "id": "KB-CK-06",
+    "device": "CARDHOLDER KEYBOARD",
+    "m_status": "06",
+    "description": "Security Module (SM) required a reset and the reset was successful (EKC only).",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 6",
+    "is_active": true
+  },
+  {
+    "id": "KB-CK-07",
+    "device": "CARDHOLDER KEYBOARD",
+    "m_status": "07",
+    "description": "SM required a reset and the reset was unsuccessful (EKC only).",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 6",
+    "is_active": true
+  },
+  {
+    "id": "KB-CK-146",
+    "device": "CARDHOLDER KEYBOARD",
+    "m_status": "146",
+    "description": "SDC link failure.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 6",
+    "is_active": true
+  },
+  {
+    "id": "KB-COIN-02",
+    "device": "COIN DISPENSER MODULE",
+    "m_status": "02",
+    "description": "MEDIA_LOW one or more of the hoppers indicating low coin",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 8",
+    "is_active": true
+  },
+  {
+    "id": "KB-COIN-03",
+    "device": "COIN DISPENSER MODULE",
+    "m_status": "03",
+    "description": "MEDIA_EMPTY  one or more hoppers empty",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 8",
+    "is_active": true
+  },
+  {
+    "id": "KB-COIN-04",
+    "device": "COIN DISPENSER MODULE",
+    "m_status": "04",
+    "description": "HOPPER_JAM a coin appears jammed in a hopper",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 8",
+    "is_active": true
+  },
+  {
+    "id": "KB-COIN-05",
+    "device": "COIN DISPENSER MODULE",
+    "m_status": "05",
+    "description": "TRANSPORT_JAM a coin has not appeared in transport and is assumed jammed",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 8",
+    "is_active": true
+  },
+  {
+    "id": "KB-COIN-06",
+    "device": "COIN DISPENSER MODULE",
+    "m_status": "06",
+    "description": "TRANSPORT_BLOCKED transport sensor was blocked when the dispense command was received. Tampering suspected.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 8",
+    "is_active": true
+  },
+  {
+    "id": "KB-COIN-07",
+    "device": "COIN DISPENSER MODULE",
+    "m_status": "07",
+    "description": "SENSOR_FAIL a hopper appears to have failed",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 8",
+    "is_active": true
+  },
+  {
+    "id": "KB-COIN-08",
+    "device": "COIN DISPENSER MODULE",
+    "m_status": "08",
+    "description": "HOPPER_FUSED a hopper fuse has blown",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 8",
+    "is_active": true
+  },
+  {
+    "id": "KB-COIN-10",
+    "device": "COIN DISPENSER MODULE",
+    "m_status": "10",
+    "description": "NOT_INITIALIZED  coin low threshold not set up",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 8",
+    "is_active": true
+  },
+  {
+    "id": "KB-COIN-11",
+    "device": "COIN DISPENSER MODULE",
+    "m_status": "11",
+    "description": "TAMPER_DETECTED command sent while tamper switch active",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 8",
+    "is_active": true
+  },
+  {
+    "id": "KB-COIN-12",
+    "device": "COIN DISPENSER MODULE",
+    "m_status": "12",
+    "description": "NOT_CLEARED command sent when clear required",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 8",
+    "is_active": true
+  },
+  {
+    "id": "KB-COIN-13",
+    "device": "COIN DISPENSER MODULE",
+    "m_status": "13",
+    "description": "HOPPER_MISSING coins specified from a removed hopper",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 8",
+    "is_active": true
+  },
+  {
+    "id": "KB-COIN-14",
+    "device": "COIN DISPENSER MODULE",
+    "m_status": "14",
+    "description": "DIAG_DISPENSE_ERROR dispenser not racked out during diagnostic dispense.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 8",
+    "is_active": true
+  },
+  {
+    "id": "KB-CD-01",
+    "device": "CURRENCY DISPENSER",
+    "m_status": "01",
+    "description": "Dispense requested from a cassette which is not installed or no cassettes installed during self-test.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 11",
+    "is_active": true
+  },
+  {
+    "id": "KB-CD-02",
+    "device": "CURRENCY DISPENSER",
+    "m_status": "02",
+    "description": "Too many bills being rejected, for example, undersize, oversize, multiple or extra bills.",
+    "action": [
+      {
+        "part": "PICKMODULE",
+        "item": "SELENOID",
+        "check": "CEK MEMASTIKAN SELENOID BERGERAK BUKA TUTUP"
+      },
+      {
+        "part": "PICKMODULE",
+        "item": "ROLLTENSION",
+        "check": "CEK KONDISI APAKAH GETAS ATAU TIDAK"
+      },
+      {
+        "part": "PICKMODULE",
+        "item": "D-WHEEL",
+        "check": "CEK SETTINGAN (HARUS SESUAI SELEMBAR UKURAN LEMBAR UANG)"
+      },
+      {
+        "part": "CONTROLBOARD",
+        "item": "CONTROLBOARD",
+        "check": "CEK KONDISI KABEL APAKAH ADA YANG PUTUS ATAU TERKUPAS"
+      },
+      {
+        "part": "CONTROLBOARD",
+        "item": "CONTROLBOARD / CABLE",
+        "check": "CEK KONDISI KABEL LVDT APAKAH ADA YANG PUTUS ATAU TERKUPAS"
+      },
+      {
+        "part": "CONTROLBOARD",
+        "item": "CONTROLBOARD",
+        "check": "NVRAM / ROM"
+      },
+      {
+        "part": "PRESENTER",
+        "item": "SENSOR TSEN 3 & 3A",
+        "check": "CEK KEBERSIHAN SENSOR"
+      },
+      {
+        "part": "PRESENTER",
+        "item": "LVDT",
+        "check": "CEK KEBERSIHAN DEVICE"
+      },
+      {
+        "part": "CASSETTE",
+        "item": "UANG",
+        "check": "CHECK KONDISI LEMBAR UANG (APAKAH ADA YANG TERLIPAT/MIRING)"
+      }
+    ],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 11",
+    "is_active": true
+  },
+  {
+    "id": "KB-CD-03",
+    "device": "CURRENCY DISPENSER",
+    "m_status": "03",
+    "description": "Pick failure.",
+    "action": [
+      {
+        "part": "PICKMODULE",
+        "item": "SECTION CUP",
+        "check": "CEK KONDISI APAKAH GETAS ATAU TIDAK"
+      },
+      {
+        "part": "PICKMODULE",
+        "item": "PICKARMS",
+        "check": "CEK KONDISI APAKAH BENGKOK (TIDAK PRESISI)"
+      },
+      {
+        "part": "PICKMODULE",
+        "item": "ROLLTENSION",
+        "check": "CEK KONDISI APAKAH GETAS ATAU TIDAK"
+      },
+      {
+        "part": "PICKMODULE",
+        "item": "D-WHEEL",
+        "check": "CEK SETTINGAN (HARUS SESUAI KETEBALAN LEMBAR UANG)"
+      },
+      {
+        "part": "PICKMODULE",
+        "item": "SENSOR PICK",
+        "check": "CEK KEBERSIHAN DEVICE"
+      },
+      {
+        "part": "PICKMODULE",
+        "item": "SENSOR LOWLED",
+        "check": "CEK DAYA MAGNET (MENGGUNAKAN CASSETTE KOSONG) WAJIB ADA MAGNET"
+      },
+      {
+        "part": "PICKMODULE",
+        "item": "SEGMENT DRIVE / DRIVE CLUSTER",
+        "check": "CEK SETTINGAN (HARUS SESUAI KETENTUAN GEAR SAMA POSISI LEBIH 1 GIGI)"
+      },
+      {
+        "part": "PICKMODULE",
+        "item": "PICKVALVE",
+        "check": "CEK KONDISI SENSOR \"U\" TERANG ATAU TIDAK"
+      },
+      {
+        "part": "PICKMODULE",
+        "item": "SELENOID",
+        "check": "CEK MEMASTIKAN SELENOID BERGERAK BUKA TUTUP"
+      },
+      {
+        "part": "PICKMODULE",
+        "item": "SELANG",
+        "check": "CEK RAPAT ATAU TIDAK (TIDAK ADA KEBOCORAN)"
+      },
+      {
+        "part": "PICKMODULE",
+        "item": "T-EQUAL",
+        "check": "CEK TIDAK ADA KEBOCORAN ANGIN"
+      },
+      {
+        "part": "PICKMODULE",
+        "item": "AIRFILTER",
+        "check": "CEK APAKAH BANYAK KOTORAN YANG MEMBUAT ANGIN TIDAK LANCAR"
+      },
+      {
+        "part": "PRESENTER",
+        "item": "VACUMPUMP",
+        "check": "CEK APAKAH ADA KERETAKAN YANG MEMBUAT HILANG TEKANAN"
+      },
+      {
+        "part": "BOARD INTERFACE",
+        "item": "INTERFACE",
+        "check": "CEK APAKAH ADA JALUR FUSE 1 YANG PUTUS (MENGATUR BUKA/TUTUP SELENOID)"
+      },
+      {
+        "part": "CONTROLBOARD",
+        "item": "CONTROLBOARD",
+        "check": "CEK APAKAH ADA JALUR FUSE 1 YANG PUTUS (MENGATUR BUKA/TUTUP SELENOID)"
+      },
+      {
+        "part": "CASSETTE",
+        "item": "CASSETTE",
+        "check": "CEK KONDISI LEMBAR UANG (BERANTAKAN / TIDAK )"
+      },
+      {
+        "part": "CASSETTE",
+        "item": "CASSETTE",
+        "check": "CEK KONDISI TAMBUR (TERBUKA FULL / TIDAK)"
+      },
+      {
+        "part": "CASSETTE",
+        "item": "CASSETTE",
+        "check": "CEK KONDISI SPACER (SESUAI / TIDAK )"
+      }
+    ],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 11",
+    "is_active": true
+  },
+  {
+    "id": "KB-CD-04",
+    "device": "CURRENCY DISPENSER",
+    "m_status": "04",
+    "description": "Pick failure plus low (out of bills).",
+    "action": [
+      {
+        "part": "PICKMODULE",
+        "item": "PICK MODULE (SENSOR LOW)",
+        "check": "PENGECEKAN SENSOR LOW BERFUNGSI DENGAN BAIK ATAU TIDAK (KALAU MASIH ADA UANGNYA )"
+      },
+      {
+        "part": "CASSETTE",
+        "item": "CASSETTE",
+        "check": "CHECK FISIK DARI ARAH TAMBUR UNTUK MEMASTIKAN APAKAH UANG MASIH ADA ATAU TIDAK ADA"
+      }
+    ],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 11",
+    "is_active": true
+  },
+  {
+    "id": "KB-CD-05",
+    "device": "CURRENCY DISPENSER",
+    "m_status": "05",
+    "description": "Sensor failure or currency jam in main transport.",
+    "action": [
+      {
+        "part": "PICKMODULE",
+        "item": "BELT VERTICAL PICKMODULE",
+        "check": "CEK APAKAH SALAH SATU KONDISI BELT ADA YANG KENDUR"
+      },
+      {
+        "part": "PICKMODULE",
+        "item": "ROLLTENSION",
+        "check": "CEK KONDISI APAKAH GETAS ATAU TIDAK"
+      },
+      {
+        "part": "PICKMODULE",
+        "item": "DWHEEL",
+        "check": "CEK SETTINGAN (HARUS SESUAI SELEMBAR UKURAN LEMBAR UANG)"
+      },
+      {
+        "part": "PRESENTER",
+        "item": "BELT INNER PRESENTER",
+        "check": "CEK APAKAH SALAH SATU KONDISI BELT ADA YANG KENDUR"
+      },
+      {
+        "part": "PRESENTER",
+        "item": "LVDT",
+        "check": "CEK KEBERSIHAN DEVICE"
+      },
+      {
+        "part": "PRESENTER",
+        "item": "FLICKER / PERAPIH UANG",
+        "check": "CEK APAKAH KONDISINYA GETAS ATAU TIDAK ADA"
+      },
+      {
+        "part": "CONTROLBOARD",
+        "item": "CONTROLBOARD / CABLE",
+        "check": "CEK KONDISI KABEL APAKAH ADA YANG PUTUS ATAU TERKUPAS"
+      },
+      {
+        "part": "CONTROLBOARD",
+        "item": "CONTROLBOARD",
+        "check": "NVRAM / ROM"
+      }
+    ],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 11",
+    "is_active": true
+  },
+  {
+    "id": "KB-CD-07",
+    "device": "CURRENCY DISPENSER",
+    "m_status": "07",
+    "description": "Purge bin not present.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 11",
+    "is_active": true
+  },
+  {
+    "id": "KB-CD-08",
+    "device": "CURRENCY DISPENSER",
+    "m_status": "08",
+    "description": "Purge bin overfill sensor blocked.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 11",
+    "is_active": true
+  },
+  {
+    "id": "KB-CD-09",
+    "device": "CURRENCY DISPENSER",
+    "m_status": "09",
+    "description": "Communications failure between Command and Execution firmware. Current replenishment information may not have been determined.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 11",
+    "is_active": true
+  },
+  {
+    "id": "KB-CD-10",
+    "device": "CURRENCY DISPENSER",
+    "m_status": "10",
+    "description": "Operation not attempted because the device or a cassette type is FATAL from a previous operation. (A reset of SOH to HEALTHY must be performed to clear this condition).",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 11",
+    "is_active": true
+  },
+  {
+    "id": "KB-CD-11",
+    "device": "CURRENCY DISPENSER",
+    "m_status": "11",
+    "description": "Operation not attempted due to one of the following: • Bills are still stacked in the transport from a previous operation. • Bills may not have been cleared from the transport due to an unrecovered error during a previous operation. • The dispenser has been powered up and no CLEAR/CLEAR-DIAG has been issued. A CLEAR must be performed to clear this condition.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 11",
+    "is_active": true
+  },
+  {
+    "id": "KB-CD-12",
+    "device": "CURRENCY DISPENSER",
+    "m_status": "12",
+    "description": "Presenter clamping mechanism failed or jammed.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 11",
+    "is_active": true
+  },
+  {
+    "id": "KB-CD-13",
+    "device": "CURRENCY DISPENSER",
+    "m_status": "13",
+    "description": "Exit shutter jammed open.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 11",
+    "is_active": true
+  },
+  {
+    "id": "KB-CD-14",
+    "device": "CURRENCY DISPENSER",
+    "m_status": "14",
+    "description": "Exit shutter jammed closed.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 11",
+    "is_active": true
+  },
+  {
+    "id": "KB-CD-16",
+    "device": "CURRENCY DISPENSER",
+    "m_status": "16",
+    "description": "Main transport timing disk did not operate correctly or the main ac motor failed.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 11",
+    "is_active": true
+  },
+  {
+    "id": "KB-CD-18",
+    "device": "CURRENCY DISPENSER",
+    "m_status": "18",
+    "description": "Currency jam in presenter transport or transport sensor failure.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 12",
+    "is_active": true
+  },
+  {
+    "id": "KB-CD-19",
+    "device": "CURRENCY DISPENSER",
+    "m_status": "19",
+    "description": "Exit sensor blocked on next operation after a good present. (Bills may not have been removed from exit slot).",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 12",
+    "is_active": true
+  },
+  {
+    "id": "KB-CD-28",
+    "device": "CURRENCY DISPENSER",
+    "m_status": "28",
+    "description": "An area of NVRAM cannot be accessed (SOH cannot be updated).",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 12",
+    "is_active": true
+  },
+  {
+    "id": "KB-CD-29",
+    "device": "CURRENCY DISPENSER",
+    "m_status": "29",
+    "description": "Presenter transport timing disk did not operate correctly or motor failed.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 12",
+    "is_active": true
+  },
+  {
+    "id": "KB-CD-30",
+    "device": "CURRENCY DISPENSER",
+    "m_status": "30",
+    "description": "One of the presenter transport sensors failed clear or blocked.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 12",
+    "is_active": true
+  },
+  {
+    "id": "KB-CD-32",
+    "device": "CURRENCY DISPENSER",
+    "m_status": "32",
+    "description": "Heartbeat on execution processor failed (80652).",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 12",
+    "is_active": true
+  },
+  {
+    "id": "KB-CD-33",
+    "device": "CURRENCY DISPENSER",
+    "m_status": "33",
+    "description": "Communications failure on the I2C bus of the execution processor (80652).",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 12",
+    "is_active": true
+  },
+  {
+    "id": "KB-CD-34",
+    "device": "CURRENCY DISPENSER",
+    "m_status": "34",
+    "description": "A present bills operation has been attempted without any bills being stacked or a retract operation has been attempted with no bills presented.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 12",
+    "is_active": true
+  },
+  {
+    "id": "KB-CD-35",
+    "device": "CURRENCY DISPENSER",
+    "m_status": "35",
+    "description": "Operation incomplete due to ac and 24V dc power disconnection through interlock.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 12",
+    "is_active": true
+  },
+  {
+    "id": "KB-CD-36",
+    "device": "CURRENCY DISPENSER",
+    "m_status": "36",
+    "description": "Pick valve test not attempted because cassettes were installed.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 12",
+    "is_active": true
+  },
+  {
+    "id": "KB-CD-37",
+    "device": "CURRENCY DISPENSER",
+    "m_status": "37",
+    "description": "TI service switched ON.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 12",
+    "is_active": true
+  },
+  {
+    "id": "KB-CD-38",
+    "device": "CURRENCY DISPENSER",
+    "m_status": "38",
+    "description": "TI service switched OFF.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 12",
+    "is_active": true
+  },
+  {
+    "id": "KB-CD-39",
+    "device": "CURRENCY DISPENSER",
+    "m_status": "39",
+    "description": "LVDT or associated circuitry malfunctioning.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 12",
+    "is_active": true
+  },
+  {
+    "id": "KB-CD-40",
+    "device": "CURRENCY DISPENSER",
+    "m_status": "40",
+    "description": "Bill parameters not configured.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 12",
+    "is_active": true
+  },
+  {
+    "id": "KB-CD-41",
+    "device": "CURRENCY DISPENSER",
+    "m_status": "41",
+    "description": "An attempt to pick from a cassette which has been disabled for In Service Replenishment.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 12",
+    "is_active": true
+  },
+  {
+    "id": "KB-CD-146",
+    "device": "CURRENCY DISPENSER",
+    "m_status": "146",
+    "description": "SDC link failure.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 12",
+    "is_active": true
+  },
+  {
+    "id": "KB-AUD-02",
+    "device": "DIGITAL AUDIO",
+    "m_status": "02",
+    "description": "File not found.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 29",
+    "is_active": true
+  },
+  {
+    "id": "KB-AUD-03",
+    "device": "DIGITAL AUDIO",
+    "m_status": "03",
+    "description": "Path not found.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 29",
+    "is_active": true
+  },
+  {
+    "id": "KB-AUD-04",
+    "device": "DIGITAL AUDIO",
+    "m_status": "04",
+    "description": "Too many open files.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 29",
+    "is_active": true
+  },
+  {
+    "id": "KB-AUD-05",
+    "device": "DIGITAL AUDIO",
+    "m_status": "05",
+    "description": "Access denied.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 29",
+    "is_active": true
+  },
+  {
+    "id": "KB-AUD-06",
+    "device": "DIGITAL AUDIO",
+    "m_status": "06",
+    "description": "Invalid file handle.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 29",
+    "is_active": true
+  },
+  {
+    "id": "KB-AUD-08",
+    "device": "DIGITAL AUDIO",
+    "m_status": "08",
+    "description": "Insufficient memory.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 29",
+    "is_active": true
+  },
+  {
+    "id": "KB-AUD-11",
+    "device": "DIGITAL AUDIO",
+    "m_status": "11",
+    "description": "Invalid format.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 29",
+    "is_active": true
+  },
+  {
+    "id": "KB-AUD-15",
+    "device": "DIGITAL AUDIO",
+    "m_status": "15",
+    "description": "Invalid drive.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 29",
+    "is_active": true
+  },
+  {
+    "id": "KB-AUD-18",
+    "device": "DIGITAL AUDIO",
+    "m_status": "18",
+    "description": "No more files.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 29",
+    "is_active": true
+  },
+  {
+    "id": "KB-AUD-50",
+    "device": "DIGITAL AUDIO",
+    "m_status": "50",
+    "description": "Restart failed.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 29",
+    "is_active": true
+  },
+  {
+    "id": "KB-AUD-51",
+    "device": "DIGITAL AUDIO",
+    "m_status": "51",
+    "description": "Software not found.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 29",
+    "is_active": true
+  },
+  {
+    "id": "KB-AUD-52",
+    "device": "DIGITAL AUDIO",
+    "m_status": "52",
+    "description": "Hardware not found.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 29",
+    "is_active": true
+  },
+  {
+    "id": "KB-AUD-53",
+    "device": "DIGITAL AUDIO",
+    "m_status": "53",
+    "description": "Play did not start, but no error was returned.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 29",
+    "is_active": true
+  },
+  {
+    "id": "KB-AUD-97",
+    "device": "DIGITAL AUDIO",
+    "m_status": "97",
+    "description": "Hardware failure.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 29",
+    "is_active": true
+  },
+  {
+    "id": "KB-DSK-01",
+    "device": "DISK DRIVES",
+    "m_status": "01",
+    "description": "Write failure.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 30",
+    "is_active": true
+  },
+  {
+    "id": "KB-DSK-02",
+    "device": "DISK DRIVES",
+    "m_status": "02",
+    "description": "Read failure.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 30",
+    "is_active": true
+  },
+  {
+    "id": "KB-DSK-03",
+    "device": "DISK DRIVES",
+    "m_status": "03",
+    "description": "Drive not configured.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 30",
+    "is_active": true
+  },
+  {
+    "id": "KB-DSK-04",
+    "device": "DISK DRIVES",
+    "m_status": "04",
+    "description": "Random read error.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 30",
+    "is_active": true
+  },
+  {
+    "id": "KB-DSK-05",
+    "device": "DISK DRIVES",
+    "m_status": "05",
+    "description": "Seek error.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 30",
+    "is_active": true
+  },
+  {
+    "id": "KB-DPM-01",
+    "device": "DOCUMENT PROCESSING MODULE",
+    "m_status": "01",
+    "description": "Transport jam",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 32",
+    "is_active": true
+  },
+  {
+    "id": "KB-DPM-02",
+    "device": "DOCUMENT PROCESSING MODULE",
+    "m_status": "02",
+    "description": "Transport jam, shutter open",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 32",
+    "is_active": true
+  },
+  {
+    "id": "KB-DPM-03",
+    "device": "DOCUMENT PROCESSING MODULE",
+    "m_status": "03",
+    "description": "Transport jam, shutter closed",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 32",
+    "is_active": true
+  },
+  {
+    "id": "KB-DPM-04",
+    "device": "DOCUMENT PROCESSING MODULE",
+    "m_status": "04",
+    "description": "Shutter jam open",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 32",
+    "is_active": true
+  },
+  {
+    "id": "KB-DPM-05",
+    "device": "DOCUMENT PROCESSING MODULE",
+    "m_status": "05",
+    "description": "Shutter jam closed",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 32",
+    "is_active": true
+  },
+  {
+    "id": "KB-DPM-06",
+    "device": "DOCUMENT PROCESSING MODULE",
+    "m_status": "06",
+    "description": "Transport sensor fail",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 32",
+    "is_active": true
+  },
+  {
+    "id": "KB-DPM-14",
+    "device": "DOCUMENT PROCESSING MODULE",
+    "m_status": "14",
+    "description": "Envelope gate jam",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 32",
+    "is_active": true
+  },
+  {
+    "id": "KB-DPM-15",
+    "device": "DOCUMENT PROCESSING MODULE",
+    "m_status": "15",
+    "description": "Main motor failure",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 32",
+    "is_active": true
+  },
+  {
+    "id": "KB-DPM-18",
+    "device": "DOCUMENT PROCESSING MODULE",
+    "m_status": "18",
+    "description": "Cheque gate jam",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 32",
+    "is_active": true
+  },
+  {
+    "id": "KB-DPM-26",
+    "device": "DOCUMENT PROCESSING MODULE",
+    "m_status": "26",
+    "description": "No document present",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 32",
+    "is_active": true
+  },
+  {
+    "id": "KB-DPM-30",
+    "device": "DOCUMENT PROCESSING MODULE",
+    "m_status": "30",
+    "description": "No magnetic ink",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 32",
+    "is_active": true
+  },
+  {
+    "id": "KB-DPM-34",
+    "device": "DOCUMENT PROCESSING MODULE",
+    "m_status": "34",
+    "description": "OCR failure",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 32",
+    "is_active": true
+  },
+  {
+    "id": "KB-DPM-38",
+    "device": "DOCUMENT PROCESSING MODULE",
+    "m_status": "38",
+    "description": "Document size change",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 32",
+    "is_active": true
+  },
+  {
+    "id": "KB-DPM-39",
+    "device": "DOCUMENT PROCESSING MODULE",
+    "m_status": "39",
+    "description": "Document too long",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 32",
+    "is_active": true
+  },
+  {
+    "id": "KB-DPM-40",
+    "device": "DOCUMENT PROCESSING MODULE",
+    "m_status": "40",
+    "description": "Document too short",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 32",
+    "is_active": true
+  },
+  {
+    "id": "KB-DPM-41",
+    "device": "DOCUMENT PROCESSING MODULE",
+    "m_status": "41",
+    "description": "Envelope bin nearly full",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 32",
+    "is_active": true
+  },
+  {
+    "id": "KB-DPM-42",
+    "device": "DOCUMENT PROCESSING MODULE",
+    "m_status": "42",
+    "description": "Envelope bin full",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 32",
+    "is_active": true
+  },
+  {
+    "id": "KB-DPM-43",
+    "device": "DOCUMENT PROCESSING MODULE",
+    "m_status": "43",
+    "description": "7732 pocket A nearly full",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 32",
+    "is_active": true
+  },
+  {
+    "id": "KB-DPM-44",
+    "device": "DOCUMENT PROCESSING MODULE",
+    "m_status": "44",
+    "description": "7732 pocket A full",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 32",
+    "is_active": true
+  },
+  {
+    "id": "KB-DPM-45",
+    "device": "DOCUMENT PROCESSING MODULE",
+    "m_status": "45",
+    "description": "7732 pocket B nearly full",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 32",
+    "is_active": true
+  },
+  {
+    "id": "KB-DPM-46",
+    "device": "DOCUMENT PROCESSING MODULE",
+    "m_status": "46",
+    "description": "7732 pocket B full",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 32",
+    "is_active": true
+  },
+  {
+    "id": "KB-DPM-50",
+    "device": "DOCUMENT PROCESSING MODULE",
+    "m_status": "50",
+    "description": "Document present",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 32",
+    "is_active": true
+  },
+  {
+    "id": "KB-DPM-53",
+    "device": "DOCUMENT PROCESSING MODULE",
+    "m_status": "53",
+    "description": "Dog-ear document",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 32",
+    "is_active": true
+  },
+  {
+    "id": "KB-DPM-54",
+    "device": "DOCUMENT PROCESSING MODULE",
+    "m_status": "54",
+    "description": "Skew document",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 32",
+    "is_active": true
+  },
+  {
+    "id": "KB-DPM-55",
+    "device": "DOCUMENT PROCESSING MODULE",
+    "m_status": "55",
+    "description": "Interlock voltage not present",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 32",
+    "is_active": true
+  },
+  {
+    "id": "KB-DPM-56",
+    "device": "DOCUMENT PROCESSING MODULE",
+    "m_status": "56",
+    "description": "Unprintable character in write data",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 32",
+    "is_active": true
+  },
+  {
+    "id": "KB-DPM-57",
+    "device": "DOCUMENT PROCESSING MODULE",
+    "m_status": "57",
+    "description": "Bad DDF zone definition",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 32",
+    "is_active": true
+  },
+  {
+    "id": "KB-DPM-58",
+    "device": "DOCUMENT PROCESSING MODULE",
+    "m_status": "58",
+    "description": "DDF file manipulation error",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 32",
+    "is_active": true
+  },
+  {
+    "id": "KB-DPM-59",
+    "device": "DOCUMENT PROCESSING MODULE",
+    "m_status": "59",
+    "description": "IFF file manipulation error",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 32",
+    "is_active": true
+  },
+  {
+    "id": "KB-DPM-63",
+    "device": "DOCUMENT PROCESSING MODULE",
+    "m_status": "63",
+    "description": "SCSI failure",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 33",
+    "is_active": true
+  },
+  {
+    "id": "KB-DPM-64",
+    "device": "DOCUMENT PROCESSING MODULE",
+    "m_status": "64",
+    "description": "Recognition board failure",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 33",
+    "is_active": true
+  },
+  {
+    "id": "KB-DPM-66",
+    "device": "DOCUMENT PROCESSING MODULE",
+    "m_status": "66",
+    "description": "In use by shared device",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 33",
+    "is_active": true
+  },
+  {
+    "id": "KB-DPM-68",
+    "device": "DOCUMENT PROCESSING MODULE",
+    "m_status": "68",
+    "description": "Parameter error",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 33",
+    "is_active": true
+  },
+  {
+    "id": "KB-DPM-69",
+    "device": "DOCUMENT PROCESSING MODULE",
+    "m_status": "69",
+    "description": "File access error",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 33",
+    "is_active": true
+  },
+  {
+    "id": "KB-DPM-70",
+    "device": "DOCUMENT PROCESSING MODULE",
+    "m_status": "70",
+    "description": "7732 media jam",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 33",
+    "is_active": true
+  },
+  {
+    "id": "KB-DPM-71",
+    "device": "DOCUMENT PROCESSING MODULE",
+    "m_status": "71",
+    "description": "Front print head nearly empty",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 33",
+    "is_active": true
+  },
+  {
+    "id": "KB-DPM-72",
+    "device": "DOCUMENT PROCESSING MODULE",
+    "m_status": "72",
+    "description": "Front print head empty",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 33",
+    "is_active": true
+  },
+  {
+    "id": "KB-DPM-73",
+    "device": "DOCUMENT PROCESSING MODULE",
+    "m_status": "73",
+    "description": "Rear print head nearly empty",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 33",
+    "is_active": true
+  },
+  {
+    "id": "KB-DPM-74",
+    "device": "DOCUMENT PROCESSING MODULE",
+    "m_status": "74",
+    "description": "Rear print head empty",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 33",
+    "is_active": true
+  },
+  {
+    "id": "KB-DPM-75",
+    "device": "DOCUMENT PROCESSING MODULE",
+    "m_status": "75",
+    "description": "Encoder ribbon nearly empty",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 33",
+    "is_active": true
+  },
+  {
+    "id": "KB-DPM-76",
+    "device": "DOCUMENT PROCESSING MODULE",
+    "m_status": "76",
+    "description": "Encoder ribbon empty",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 33",
+    "is_active": true
+  },
+  {
+    "id": "KB-DPM-80",
+    "device": "DOCUMENT PROCESSING MODULE",
+    "m_status": "80",
+    "description": "DPM subdevice warning error",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 33",
+    "is_active": true
+  },
+  {
+    "id": "KB-DPM-81",
+    "device": "DOCUMENT PROCESSING MODULE",
+    "m_status": "81",
+    "description": "DPM subdevice fatal error",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 33",
+    "is_active": true
+  },
+  {
+    "id": "KB-DPM-82",
+    "device": "DOCUMENT PROCESSING MODULE",
+    "m_status": "82",
+    "description": "Solenoid failure",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 33",
+    "is_active": true
+  },
+  {
+    "id": "KB-DPM-83",
+    "device": "DOCUMENT PROCESSING MODULE",
+    "m_status": "83",
+    "description": "Alignment motor failure",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 33",
+    "is_active": true
+  },
+  {
+    "id": "KB-DPM-84",
+    "device": "DOCUMENT PROCESSING MODULE",
+    "m_status": "84",
+    "description": "Document too thick",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 33",
+    "is_active": true
+  },
+  {
+    "id": "KB-DPM-85",
+    "device": "DOCUMENT PROCESSING MODULE",
+    "m_status": "85",
+    "description": "Entry motor failure (5675 only)",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 33",
+    "is_active": true
+  },
+  {
+    "id": "KB-DPM-86",
+    "device": "DOCUMENT PROCESSING MODULE",
+    "m_status": "86",
+    "description": "Communications error",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 33",
+    "is_active": true
+  },
+  {
+    "id": "KB-DPM-87",
+    "device": "DOCUMENT PROCESSING MODULE",
+    "m_status": "87",
+    "description": "Document with holes",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 33",
+    "is_active": true
+  },
+  {
+    "id": "KB-DPM-88",
+    "device": "DOCUMENT PROCESSING MODULE",
+    "m_status": "88",
+    "description": "Interlock voltage missing.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 33",
+    "is_active": true
+  },
+  {
+    "id": "KB-BAPE-01",
+    "device": "ENCRYPTOR (BAPE)",
+    "m_status": "01",
+    "description": "Parity error (NBS only).",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 57",
+    "is_active": true
+  },
+  {
+    "id": "KB-BAPE-02",
+    "device": "ENCRYPTOR (BAPE)",
+    "m_status": "02",
+    "description": "Hardware error.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 57",
+    "is_active": true
+  },
+  {
+    "id": "KB-BAPE-146",
+    "device": "ENCRYPTOR (BAPE)",
+    "m_status": "146",
+    "description": "SDC link failure.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 57",
+    "is_active": true
+  },
+  {
+    "id": "KB-EKC-01",
+    "device": "ENCRYPTOR (EKC)",
+    "m_status": "01",
+    "description": "Parity error.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 58",
+    "is_active": true
+  },
+  {
+    "id": "KB-EKC-02",
+    "device": "ENCRYPTOR (EKC)",
+    "m_status": "02",
+    "description": "Hardware error detected during a key or data transmission or during an encryptor operation.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 58",
+    "is_active": true
+  },
+  {
+    "id": "KB-EKC-03",
+    "device": "ENCRYPTOR (EKC)",
+    "m_status": "03",
+    "description": "Invalid command, not all keyspaces are closed.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 58",
+    "is_active": true
+  },
+  {
+    "id": "KB-EKC-04",
+    "device": "ENCRYPTOR (EKC)",
+    "m_status": "04",
+    "description": "Invalid command, no keyspace open.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 58",
+    "is_active": true
+  },
+  {
+    "id": "KB-EKC-05",
+    "device": "ENCRYPTOR (EKC)",
+    "m_status": "05",
+    "description": "Invalid command as keyboard is currently enabled.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 58",
+    "is_active": true
+  },
+  {
+    "id": "KB-EKC-07",
+    "device": "ENCRYPTOR (EKC)",
+    "m_status": "07",
+    "description": "Communications failure.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 58",
+    "is_active": true
+  },
+  {
+    "id": "KB-EKC-08",
+    "device": "ENCRYPTOR (EKC)",
+    "m_status": "08",
+    "description": "Security Module reset was successful.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 58",
+    "is_active": true
+  },
+  {
+    "id": "KB-EKC-11",
+    "device": "ENCRYPTOR (EKC)",
+    "m_status": "11",
+    "description": "Invalid command data.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 58",
+    "is_active": true
+  },
+  {
+    "id": "KB-EKC-12",
+    "device": "ENCRYPTOR (EKC)",
+    "m_status": "12",
+    "description": "Data mismatch.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 58",
+    "is_active": true
+  },
+  {
+    "id": "KB-EKC-13",
+    "device": "ENCRYPTOR (EKC)",
+    "m_status": "13",
+    "description": "No key loaded in DEU prior to requesting an encryption or decryption operation.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 58",
+    "is_active": true
+  },
+  {
+    "id": "KB-EKC-15",
+    "device": "ENCRYPTOR (EKC)",
+    "m_status": "15",
+    "description": "Set up failure - key space ID1 already exists and is not a programmer parent with E/D attribute and 17 keys.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 58",
+    "is_active": true
+  },
+  {
+    "id": "KB-EKC-16",
+    "device": "ENCRYPTOR (EKC)",
+    "m_status": "16",
+    "description": "Invalid keyspace ID format, outside range 0 to 15.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 58",
+    "is_active": true
+  },
+  {
+    "id": "KB-EKC-17",
+    "device": "ENCRYPTOR (EKC)",
+    "m_status": "17",
+    "description": "Keyspace already exists.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 58",
+    "is_active": true
+  },
+  {
+    "id": "KB-EKC-18",
+    "device": "ENCRYPTOR (EKC)",
+    "m_status": "18",
+    "description": "Keyspace does not exist.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 58",
+    "is_active": true
+  },
+  {
+    "id": "KB-EKC-19",
+    "device": "ENCRYPTOR (EKC)",
+    "m_status": "19",
+    "description": "Keyspace ID1 has wrong attribute or class.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 58",
+    "is_active": true
+  },
+  {
+    "id": "KB-EKC-20",
+    "device": "ENCRYPTOR (EKC)",
+    "m_status": "20",
+    "description": "Keyspace ID2 has wrong attribute or class.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 58",
+    "is_active": true
+  },
+  {
+    "id": "KB-EKC-22",
+    "device": "ENCRYPTOR (EKC)",
+    "m_status": "22",
+    "description": "Invalid keyspace, wrong access right.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 58",
+    "is_active": true
+  },
+  {
+    "id": "KB-EKC-23",
+    "device": "ENCRYPTOR (EKC)",
+    "m_status": "23",
+    "description": "Only two RAR access spaces allowed, keyspace not created.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 58",
+    "is_active": true
+  },
+  {
+    "id": "KB-EKC-24",
+    "device": "ENCRYPTOR (EKC)",
+    "m_status": "24",
+    "description": "Secret keyspace creation disabled.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 58",
+    "is_active": true
+  },
+  {
+    "id": "KB-EKC-25",
+    "device": "ENCRYPTOR (EKC)",
+    "m_status": "25",
+    "description": "Keyspace is not a parent.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 58",
+    "is_active": true
+  },
+  {
+    "id": "KB-EKC-26",
+    "device": "ENCRYPTOR (EKC)",
+    "m_status": "26",
+    "description": "Key ID2 not a keyspace specified or keyspace specified not a child of key ID2 keyspace.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 58",
+    "is_active": true
+  },
+  {
+    "id": "KB-EKC-27",
+    "device": "ENCRYPTOR (EKC)",
+    "m_status": "27",
+    "description": "Invalid parent format.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 59",
+    "is_active": true
+  },
+  {
+    "id": "KB-EKC-28",
+    "device": "ENCRYPTOR (EKC)",
+    "m_status": "28",
+    "description": "Invalid parent ID, keyspace not a parent or keyspace does not exist.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 59",
+    "is_active": true
+  },
+  {
+    "id": "KB-EKC-29",
+    "device": "ENCRYPTOR (EKC)",
+    "m_status": "29",
+    "description": "Parent keyspace is a programmer, can not have secret child.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 59",
+    "is_active": true
+  },
+  {
+    "id": "KB-EKC-30",
+    "device": "ENCRYPTOR (EKC)",
+    "m_status": "30",
+    "description": "Key spaces do not match.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 59",
+    "is_active": true
+  },
+  {
+    "id": "KB-EKC-32",
+    "device": "ENCRYPTOR (EKC)",
+    "m_status": "32",
+    "description": "Key ID outside maximum range of keys.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 59",
+    "is_active": true
+  },
+  {
+    "id": "KB-EKC-33",
+    "device": "ENCRYPTOR (EKC)",
+    "m_status": "33",
+    "description": "Key ID1 has wrong attribute.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 59",
+    "is_active": true
+  },
+  {
+    "id": "KB-EKC-34",
+    "device": "ENCRYPTOR (EKC)",
+    "m_status": "34",
+    "description": "Key ID2 has wrong attribute.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 59",
+    "is_active": true
+  },
+  {
+    "id": "KB-EKC-37",
+    "device": "ENCRYPTOR (EKC)",
+    "m_status": "37",
+    "description": "Invalid key ID, no PIN encryption allowed.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 59",
+    "is_active": true
+  },
+  {
+    "id": "KB-EKC-38",
+    "device": "ENCRYPTOR (EKC)",
+    "m_status": "38",
+    "description": "Invalid key, key does not exist.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 59",
+    "is_active": true
+  },
+  {
+    "id": "KB-EKC-39",
+    "device": "ENCRYPTOR (EKC)",
+    "m_status": "39",
+    "description": "Key ID2 does not specify an IV.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 59",
+    "is_active": true
+  },
+  {
+    "id": "KB-EKC-40",
+    "device": "ENCRYPTOR (EKC)",
+    "m_status": "40",
+    "description": "Invalid key ID, no key.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 59",
+    "is_active": true
+  },
+  {
+    "id": "KB-EKC-41",
+    "device": "ENCRYPTOR (EKC)",
+    "m_status": "41",
+    "description": "Invalid key ID, key may not be exclusively ORed with key from a different keyspace.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 59",
+    "is_active": true
+  },
+  {
+    "id": "KB-EKC-48",
+    "device": "ENCRYPTOR (EKC)",
+    "m_status": "48",
+    "description": "Invalid attribute field.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 59",
+    "is_active": true
+  },
+  {
+    "id": "KB-EKC-49",
+    "device": "ENCRYPTOR (EKC)",
+    "m_status": "49",
+    "description": "Attribute already in family.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 59",
+    "is_active": true
+  },
+  {
+    "id": "KB-EKC-50",
+    "device": "ENCRYPTOR (EKC)",
+    "m_status": "50",
+    "description": "Invalid parameter field",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 59",
+    "is_active": true
+  },
+  {
+    "id": "KB-EKC-51",
+    "device": "ENCRYPTOR (EKC)",
+    "m_status": "51",
+    "description": "Undefined parameter for keyspace class.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 59",
+    "is_active": true
+  },
+  {
+    "id": "KB-EKC-52",
+    "device": "ENCRYPTOR (EKC)",
+    "m_status": "52",
+    "description": "Variation index outside range 01 to 7F hex.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 59",
+    "is_active": true
+  },
+  {
+    "id": "KB-EKC-53",
+    "device": "ENCRYPTOR (EKC)",
+    "m_status": "53",
+    "description": "Variation index already in family.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 59",
+    "is_active": true
+  },
+  {
+    "id": "KB-EKC-54",
+    "device": "ENCRYPTOR (EKC)",
+    "m_status": "54",
+    "description": "Invalid mode for this function.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 59",
+    "is_active": true
+  },
+  {
+    "id": "KB-EKC-55",
+    "device": "ENCRYPTOR (EKC)",
+    "m_status": "55",
+    "description": "Invalid left shift, value out of range.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 59",
+    "is_active": true
+  },
+  {
+    "id": "KB-EKC-56",
+    "device": "ENCRYPTOR (EKC)",
+    "m_status": "56",
+    "description": "Invalid length, or length and offset outside range.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 59",
+    "is_active": true
+  },
+  {
+    "id": "KB-EKC-57",
+    "device": "ENCRYPTOR (EKC)",
+    "m_status": "57",
+    "description": "Invalid access right.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 59",
+    "is_active": true
+  },
+  {
+    "id": "KB-EKC-58",
+    "device": "ENCRYPTOR (EKC)",
+    "m_status": "58",
+    "description": "Invalid POST PIN PAD digit (> 0F hex).",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 59",
+    "is_active": true
+  },
+  {
+    "id": "KB-EKC-59",
+    "device": "ENCRYPTOR (EKC)",
+    "m_status": "59",
+    "description": "Invalid PRE PIN PAD data length (> 0C hex).",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 59",
+    "is_active": true
+  },
+  {
+    "id": "KB-EKC-60",
+    "device": "ENCRYPTOR (EKC)",
+    "m_status": "60",
+    "description": "Modulus bit length > 576 or Exponent bit length > 576 or Modulus bit length <=exponent bit length.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 59",
+    "is_active": true
+  },
+  {
+    "id": "KB-EKC-64",
+    "device": "ENCRYPTOR (EKC)",
+    "m_status": "64",
+    "description": "Password does not contain decimal digits.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 59",
+    "is_active": true
+  },
+  {
+    "id": "KB-EKC-65",
+    "device": "ENCRYPTOR (EKC)",
+    "m_status": "65",
+    "description": "Invalid password, no match.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 60",
+    "is_active": true
+  },
+  {
+    "id": "KB-EKC-66",
+    "device": "ENCRYPTOR (EKC)",
+    "m_status": "66",
+    "description": "Keyspace inaccessible, password error count exceeded.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 60",
+    "is_active": true
+  },
+  {
+    "id": "KB-EKC-70",
+    "device": "ENCRYPTOR (EKC)",
+    "m_status": "70",
+    "description": "PIN verification failed.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 60",
+    "is_active": true
+  },
+  {
+    "id": "KB-EKC-74",
+    "device": "ENCRYPTOR (EKC)",
+    "m_status": "74",
+    "description": "Invalid PIN encrypt type function (encryption mode changed).",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 60",
+    "is_active": true
+  },
+  {
+    "id": "KB-EKC-75",
+    "device": "ENCRYPTOR (EKC)",
+    "m_status": "75",
+    "description": "Key integrity error.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 60",
+    "is_active": true
+  },
+  {
+    "id": "KB-EKC-76",
+    "device": "ENCRYPTOR (EKC)",
+    "m_status": "76",
+    "description": "Invalid PIN, no encryption allowed (truncated PIN does not contain decimal digits).",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 60",
+    "is_active": true
+  },
+  {
+    "id": "KB-EKC-97",
+    "device": "ENCRYPTOR (EKC)",
+    "m_status": "97",
+    "description": "Timeout error.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 60",
+    "is_active": true
+  },
+  {
+    "id": "KB-EKC-98",
+    "device": "ENCRYPTOR (EKC)",
+    "m_status": "98",
+    "description": "Communications error.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 60",
+    "is_active": true
+  },
+  {
+    "id": "KB-EKC-99",
+    "device": "ENCRYPTOR (EKC)",
+    "m_status": "99",
+    "description": "TC <> 41, or TRS <> 00 00 00 00, when decrypted.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 60",
+    "is_active": true
+  },
+  {
+    "id": "KB-EKC-146",
+    "device": "ENCRYPTOR (EKC)",
+    "m_status": "146",
+    "description": "SDC link failure.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 60",
+    "is_active": true
+  },
+  {
+    "id": "KB-DEP-01",
+    "device": "ENVELOPE DEPOSITORY",
+    "m_status": "01",
+    "description": "Transport jam.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 62",
+    "is_active": true
+  },
+  {
+    "id": "KB-DEP-02",
+    "device": "ENVELOPE DEPOSITORY",
+    "m_status": "02",
+    "description": "Transport jam and shutter jammed open.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 62",
+    "is_active": true
+  },
+  {
+    "id": "KB-DEP-03",
+    "device": "ENVELOPE DEPOSITORY",
+    "m_status": "03",
+    "description": "Transport jam and shutter jammed closed.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 62",
+    "is_active": true
+  },
+  {
+    "id": "KB-DEP-04",
+    "device": "ENVELOPE DEPOSITORY",
+    "m_status": "04",
+    "description": "Shutter jammed open.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 62",
+    "is_active": true
+  },
+  {
+    "id": "KB-DEP-05",
+    "device": "ENVELOPE DEPOSITORY",
+    "m_status": "05",
+    "description": "Shutter jammed closed.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 62",
+    "is_active": true
+  },
+  {
+    "id": "KB-DEP-06",
+    "device": "ENVELOPE DEPOSITORY",
+    "m_status": "06",
+    "description": "Transport sensor failure.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 62",
+    "is_active": true
+  },
+  {
+    "id": "KB-DEP-07",
+    "device": "ENVELOPE DEPOSITORY",
+    "m_status": "07",
+    "description": "Failure in the inter-processor communications",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 62",
+    "is_active": true
+  },
+  {
+    "id": "KB-DEP-11",
+    "device": "ENVELOPE DEPOSITORY",
+    "m_status": "11",
+    "description": "Depository bin overfill.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 62",
+    "is_active": true
+  },
+  {
+    "id": "KB-DEP-13",
+    "device": "ENVELOPE DEPOSITORY",
+    "m_status": "13",
+    "description": "Timing disk failure.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 62",
+    "is_active": true
+  },
+  {
+    "id": "KB-DEP-15",
+    "device": "ENVELOPE DEPOSITORY",
+    "m_status": "15",
+    "description": "Transport motor failure.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 62",
+    "is_active": true
+  },
+  {
+    "id": "KB-DEP-50",
+    "device": "ENVELOPE DEPOSITORY",
+    "m_status": "50",
+    "description": "Anti fishing sensor not returned.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 62",
+    "is_active": true
+  },
+  {
+    "id": "KB-DEP-51",
+    "device": "ENVELOPE DEPOSITORY",
+    "m_status": "51",
+    "description": "Motor speed too fast",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 62",
+    "is_active": true
+  },
+  {
+    "id": "KB-DEP-52",
+    "device": "ENVELOPE DEPOSITORY",
+    "m_status": "52",
+    "description": "Print head removed.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 62",
+    "is_active": true
+  },
+  {
+    "id": "KB-DEP-55",
+    "device": "ENVELOPE DEPOSITORY",
+    "m_status": "55",
+    "description": "Interlock failed",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 62",
+    "is_active": true
+  },
+  {
+    "id": "KB-DEP-146",
+    "device": "ENVELOPE DEPOSITORY",
+    "m_status": "146",
+    "description": "SDC link failure.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 62",
+    "is_active": true
+  },
+  {
+    "id": "KB-ENVD-01",
+    "device": "ENVELOPE DISPENSER",
+    "m_status": "01",
+    "description": "Transport jam before exit sensor.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 66",
+    "is_active": true
+  },
+  {
+    "id": "KB-ENVD-02",
+    "device": "ENVELOPE DISPENSER",
+    "m_status": "02",
+    "description": "Transport jam at exit sensor.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 66",
+    "is_active": true
+  },
+  {
+    "id": "KB-ENVD-03",
+    "device": "ENVELOPE DISPENSER",
+    "m_status": "03",
+    "description": "Exit sensor failure.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 66",
+    "is_active": true
+  },
+  {
+    "id": "KB-ENVD-04",
+    "device": "ENVELOPE DISPENSER",
+    "m_status": "04",
+    "description": "Bin low sensor failure.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 66",
+    "is_active": true
+  },
+  {
+    "id": "KB-ENVD-05",
+    "device": "ENVELOPE DISPENSER",
+    "m_status": "05",
+    "description": "Timing disk sensor failure.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 66",
+    "is_active": true
+  },
+  {
+    "id": "KB-ENVD-06",
+    "device": "ENVELOPE DISPENSER",
+    "m_status": "06",
+    "description": "Bin is low and failed to present, EMPTY.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 66",
+    "is_active": true
+  },
+  {
+    "id": "KB-GFX-02",
+    "device": "GRAPHICS/VIDEO",
+    "m_status": "02",
+    "description": "Video disk player not ready",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 67",
+    "is_active": true
+  },
+  {
+    "id": "KB-GFX-03",
+    "device": "GRAPHICS/VIDEO",
+    "m_status": "03",
+    "description": "Player not responding to commands",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 67",
+    "is_active": true
+  },
+  {
+    "id": "KB-GFX-04",
+    "device": "GRAPHICS/VIDEO",
+    "m_status": "04",
+    "description": "Video player hardware or interface fault",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 67",
+    "is_active": true
+  },
+  {
+    "id": "KB-GFX-05",
+    "device": "GRAPHICS/VIDEO",
+    "m_status": "05",
+    "description": "Graphics display adapter fault",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 67",
+    "is_active": true
+  },
+  {
+    "id": "KB-GFX-06",
+    "device": "GRAPHICS/VIDEO",
+    "m_status": "06",
+    "description": "Invalid frame number",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 67",
+    "is_active": true
+  },
+  {
+    "id": "KB-GFX-07",
+    "device": "GRAPHICS/VIDEO",
+    "m_status": "07",
+    "description": "Illegal video command",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 67",
+    "is_active": true
+  },
+  {
+    "id": "KB-GFX-08",
+    "device": "GRAPHICS/VIDEO",
+    "m_status": "08",
+    "description": "Invalid command",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 67",
+    "is_active": true
+  },
+  {
+    "id": "KB-GFX-09",
+    "device": "GRAPHICS/VIDEO",
+    "m_status": "09",
+    "description": "End of disc",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 67",
+    "is_active": true
+  },
+  {
+    "id": "KB-GFX-10",
+    "device": "GRAPHICS/VIDEO",
+    "m_status": "10",
+    "description": "Receive error",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 67",
+    "is_active": true
+  },
+  {
+    "id": "KB-GFX-11",
+    "device": "GRAPHICS/VIDEO",
+    "m_status": "11",
+    "description": "Frame cannot be found due to drop-outs",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 67",
+    "is_active": true
+  },
+  {
+    "id": "KB-GFX-12",
+    "device": "GRAPHICS/VIDEO",
+    "m_status": "12",
+    "description": "Firmware does not recognize data sent by player",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 67",
+    "is_active": true
+  },
+  {
+    "id": "KB-GFX-14",
+    "device": "GRAPHICS/VIDEO",
+    "m_status": "14",
+    "description": "Command cannot be performed, player not activated",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 67",
+    "is_active": true
+  },
+  {
+    "id": "KB-GFX-16",
+    "device": "GRAPHICS/VIDEO",
+    "m_status": "16",
+    "description": "Graphics image file not found",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 67",
+    "is_active": true
+  },
+  {
+    "id": "KB-GFX-17",
+    "device": "GRAPHICS/VIDEO",
+    "m_status": "17",
+    "description": "Graphics image file format invalid",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 67",
+    "is_active": true
+  },
+  {
+    "id": "KB-GFX-18",
+    "device": "GRAPHICS/VIDEO",
+    "m_status": "18",
+    "description": "Graphics image file too big",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 67",
+    "is_active": true
+  },
+  {
+    "id": "KB-GFX-19",
+    "device": "GRAPHICS/VIDEO",
+    "m_status": "19",
+    "description": "Video not locked",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 67",
+    "is_active": true
+  },
+  {
+    "id": "KB-GFX-20",
+    "device": "GRAPHICS/VIDEO",
+    "m_status": "20",
+    "description": "No video signal",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 67",
+    "is_active": true
+  },
+  {
+    "id": "KB-GFX-22",
+    "device": "GRAPHICS/VIDEO",
+    "m_status": "22",
+    "description": "Font not loaded",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 67",
+    "is_active": true
+  },
+  {
+    "id": "KB-GFX-23",
+    "device": "GRAPHICS/VIDEO",
+    "m_status": "23",
+    "description": "Font library not found",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 67",
+    "is_active": true
+  },
+  {
+    "id": "KB-GFX-24",
+    "device": "GRAPHICS/VIDEO",
+    "m_status": "24",
+    "description": "Palette file not found",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 67",
+    "is_active": true
+  },
+  {
+    "id": "KB-GFX-25",
+    "device": "GRAPHICS/VIDEO",
+    "m_status": "25",
+    "description": "Palette file format invalid",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 67",
+    "is_active": true
+  },
+  {
+    "id": "KB-GFX-27",
+    "device": "GRAPHICS/VIDEO",
+    "m_status": "27",
+    "description": "Mixer parameters error",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 67",
+    "is_active": true
+  },
+  {
+    "id": "KB-GFX-28",
+    "device": "GRAPHICS/VIDEO",
+    "m_status": "28",
+    "description": "Mixer missing",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 67",
+    "is_active": true
+  },
+  {
+    "id": "KB-GFX-29",
+    "device": "GRAPHICS/VIDEO",
+    "m_status": "29",
+    "description": "Font library invalid",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 68",
+    "is_active": true
+  },
+  {
+    "id": "KB-GFX-30",
+    "device": "GRAPHICS/VIDEO",
+    "m_status": "30",
+    "description": "Mixer parameter file error",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 68",
+    "is_active": true
+  },
+  {
+    "id": "KB-GFX-31",
+    "device": "GRAPHICS/VIDEO",
+    "m_status": "31",
+    "description": "Not enough onboard memory",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 68",
+    "is_active": true
+  },
+  {
+    "id": "KB-GFX-32",
+    "device": "GRAPHICS/VIDEO",
+    "m_status": "32",
+    "description": "Animation file error",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 68",
+    "is_active": true
+  },
+  {
+    "id": "KB-GFX-33",
+    "device": "GRAPHICS/VIDEO",
+    "m_status": "33",
+    "description": "Command not supported",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 68",
+    "is_active": true
+  },
+  {
+    "id": "KB-GFX-34",
+    "device": "GRAPHICS/VIDEO",
+    "m_status": "34",
+    "description": "Too many echo fields",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 68",
+    "is_active": true
+  },
+  {
+    "id": "KB-GFX-35",
+    "device": "GRAPHICS/VIDEO",
+    "m_status": "35",
+    "description": "File write protected",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 68",
+    "is_active": true
+  },
+  {
+    "id": "KB-GFX-64",
+    "device": "GRAPHICS/VIDEO",
+    "m_status": "64",
+    "description": "Section play timeout",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 68",
+    "is_active": true
+  },
+  {
+    "id": "KB-GFX-65",
+    "device": "GRAPHICS/VIDEO",
+    "m_status": "65",
+    "description": "Disk read error on picture download",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 68",
+    "is_active": true
+  },
+  {
+    "id": "KB-GFX-66",
+    "device": "GRAPHICS/VIDEO",
+    "m_status": "66",
+    "description": "Disk write error",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 68",
+    "is_active": true
+  },
+  {
+    "id": "KB-GFX-146",
+    "device": "GRAPHICS/VIDEO",
+    "m_status": "146",
+    "description": "SDC link failure",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 68",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-01",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "01",
+    "description": "Blank track.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 72",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-02",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "02",
+    "description": "Track not supported.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 72",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-03",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "03",
+    "description": "Read error.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 72",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-04",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "04",
+    "description": "Write error.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 72",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-05",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "05",
+    "description": "No card in reader at start of command.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 72",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-06",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "06",
+    "description": "Card removed by user during capture.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 72",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-07",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "07",
+    "description": "Shutter jammed open.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 72",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-08",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "08",
+    "description": "Shutter switch failure detected.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 72",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-09",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "09",
+    "description": "Error recovery successful.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 72",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-10",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "10",
+    "description": "Shutter jammed closed.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 72",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-11",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "11",
+    "description": "Card jam.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 72",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-12",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "12",
+    "description": "Card captured after unsuccessful eject.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 72",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-13",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "13",
+    "description": "Possible customer tampering.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 72",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-14",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "14",
+    "description": "Too many consecutive read errors or blank tracks on any track.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 72",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-15",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "15",
+    "description": "Too many consecutive write errors.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 72",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-16",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "16",
+    "description": "Too many consecutive card jams.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 72",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-17",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "17",
+    "description": "Too many consecutive shutter jammed closed.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 72",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-18",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "18",
+    "description": "Card jam during capture.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 72",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-19",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "19",
+    "description": "Too many invalid cards.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 72",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-20",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "20",
+    "description": "Device still inoperative.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 72",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-21",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "21",
+    "description": "No card entered during cleaning cycle test.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 72",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-22",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "22",
+    "description": "Speed out of specification (fast).",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 72",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-23",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "23",
+    "description": "Speed within +3%.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 72",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-24",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "24",
+    "description": "Speed within +-1%.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 72",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-25",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "25",
+    "description": "Speed within -3%.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 72",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-26",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "26",
+    "description": "Speed out of specification (slow).",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 72",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-27",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "27",
+    "description": "Invalid card detected (Diagnostics only).",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 72",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-33",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "33",
+    "description": "CIM services test failed.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 72",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-35",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "35",
+    "description": "Error in track 3 data.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 73",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-37",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "37",
+    "description": "CROPF feature not supported.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 73",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-38",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "38",
+    "description": "LFCC bin full soon/full",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 73",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-40",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "40",
+    "description": "LFCC bin removed/not configured.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 73",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-41",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "41",
+    "description": "CROPF feature failure.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 73",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-50",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "50",
+    "description": "Card not in SCRW stage position",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 73",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-51",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "51",
+    "description": "Smart card stopper pin or contacts lowered, unable to capture",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 73",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-52",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "52",
+    "description": "Invalid smart card command code error",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 73",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-53",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "53",
+    "description": "Invalid smart card command data error",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 73",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-54",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "54",
+    "description": "SCIF not configured/not responding",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 73",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-55",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "55",
+    "description": "SCIF response timeout exceeded",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 73",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-56",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "56",
+    "description": "Card reader is in SCRW mode (Diagnostics only)",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 73",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-57",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "57",
+    "description": "Invalid smart card response length",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 73",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-64",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "64",
+    "description": "Invalid SCIF command code",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 73",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-65",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "65",
+    "description": "Invalid SCIF command format",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 73",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-66",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "66",
+    "description": "No smart card encryptor response error",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 73",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-67",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "67",
+    "description": "Invalid key ID",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 73",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-68",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "68",
+    "description": "Invalid key type",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 73",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-69",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "69",
+    "description": "Invalid parent key type",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 73",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-70",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "70",
+    "description": "Invalid key - does not exist",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 73",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-71",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "71",
+    "description": "Invalid password - not decimal",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 73",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-72",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "72",
+    "description": "Invalid password - no match",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 73",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-73",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "73",
+    "description": "Key integrity error",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 73",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-74",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "74",
+    "description": "Key parity error",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 73",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-75",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "75",
+    "description": "Invalid data format",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 73",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-76",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "76",
+    "description": "Stopper pin failure",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 73",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-77",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "77",
+    "description": "Contact unit failure",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 73",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-78",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "78",
+    "description": "Card movement failure",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 73",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-79",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "79",
+    "description": "Smart card switch off failure",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 73",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-80",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "80",
+    "description": "Smart card removed error",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 74",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-81",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "81",
+    "description": "No smart card response",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 74",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-82",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "82",
+    "description": "Smart card transmission error",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 74",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-83",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "83",
+    "description": "Smart card switched off",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 74",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-84",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "84",
+    "description": "Illegal card type/parameter",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 74",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-85",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "85",
+    "description": "Power up time exceeded",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 74",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-86",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "86",
+    "description": "ANSI X9.8 pin block error",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 74",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-87",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "87",
+    "description": "CIM self test failed.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 74",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-88",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "88",
+    "description": "CIM security module defective",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 74",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-89",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "89",
+    "description": "CIM security module communication failure.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 74",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-90",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "90",
+    "description": "CIM interface board defective.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 74",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-91",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "91",
+    "description": "CIM interface board communications failure.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 74",
+    "is_active": true
+  },
+  {
+    "id": "KB-MCR-146",
+    "device": "MCR/MCRW/CIM 86/SCRW",
+    "m_status": "146",
+    "description": "SDC link failure",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 74",
+    "is_active": true
+  },
+  {
+    "id": "KB-MSRD-01",
+    "device": "MSR TRACK 1,2/2,3 (DIP)",
+    "m_status": "01",
+    "description": "Blank track.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 79",
+    "is_active": true
+  },
+  {
+    "id": "KB-MSRD-02",
+    "device": "MSR TRACK 1,2/2,3 (DIP)",
+    "m_status": "02",
+    "description": "Track not supported.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 79",
+    "is_active": true
+  },
+  {
+    "id": "KB-MSRD-03",
+    "device": "MSR TRACK 1,2/2,3 (DIP)",
+    "m_status": "03",
+    "description": "Read error (Parity, LRC, no end sentinel).",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 79",
+    "is_active": true
+  },
+  {
+    "id": "KB-MSRD-05",
+    "device": "MSR TRACK 1,2/2,3 (DIP)",
+    "m_status": "05",
+    "description": "No data available.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 79",
+    "is_active": true
+  },
+  {
+    "id": "KB-MSRD-146",
+    "device": "MSR TRACK 1,2/2,3 (DIP)",
+    "m_status": "146",
+    "description": "SDC link failure.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 79",
+    "is_active": true
+  },
+  {
+    "id": "KB-MSRS-01",
+    "device": "MSR TRACK 1,2 (SWIPE)",
+    "m_status": "01",
+    "description": "Blank track.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 81",
+    "is_active": true
+  },
+  {
+    "id": "KB-MSRS-02",
+    "device": "MSR TRACK 1,2 (SWIPE)",
+    "m_status": "02",
+    "description": "Track not supported.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 81",
+    "is_active": true
+  },
+  {
+    "id": "KB-MSRS-03",
+    "device": "MSR TRACK 1,2 (SWIPE)",
+    "m_status": "03",
+    "description": "Read error - Parity error.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 81",
+    "is_active": true
+  },
+  {
+    "id": "KB-MSRS-05",
+    "device": "MSR TRACK 1,2 (SWIPE)",
+    "m_status": "05",
+    "description": "No data available.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 81",
+    "is_active": true
+  },
+  {
+    "id": "KB-MSRS-95",
+    "device": "MSR TRACK 1,2 (SWIPE)",
+    "m_status": "95",
+    "description": "RS-232 communications error.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 81",
+    "is_active": true
+  },
+  {
+    "id": "KB-NS-01",
+    "device": "NIGHTSAFE (BASIC AND ENHANCED)",
+    "m_status": "01",
+    "description": "Bag drop switch is closed.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 83",
+    "is_active": true
+  },
+  {
+    "id": "KB-NS-02",
+    "device": "NIGHTSAFE (BASIC AND ENHANCED)",
+    "m_status": "02",
+    "description": "Deposit not done error and bag drop switch is open.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 83",
+    "is_active": true
+  },
+  {
+    "id": "KB-NS-03",
+    "device": "NIGHTSAFE (BASIC AND ENHANCED)",
+    "m_status": "03",
+    "description": "Error in turnaround test.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 83",
+    "is_active": true
+  },
+  {
+    "id": "KB-OPK-146",
+    "device": "OPERATOR PANEL - BASIC OPERATOR PANEL KEYBOARD",
+    "m_status": "146",
+    "description": "SDC link failure.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 84",
+    "is_active": true
+  },
+  {
+    "id": "KB-OPD-146",
+    "device": "OPERATOR PANEL - BASIC OPERATOR PANEL DISPLAY",
+    "m_status": "146",
+    "description": "SDC link failure.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 84",
+    "is_active": true
+  },
+  {
+    "id": "KB-CSP-01",
+    "device": "COMBINED STATEMENT/PASSBOOK PRINTER - STATEMENT PRINTER",
+    "m_status": "01",
+    "description": "Mechanical jam.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 86",
+    "is_active": true
+  },
+  {
+    "id": "KB-CSP-02",
+    "device": "COMBINED STATEMENT/PASSBOOK PRINTER - STATEMENT PRINTER",
+    "m_status": "02",
+    "description": "Communications error.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 86",
+    "is_active": true
+  },
+  {
+    "id": "KB-CSP-03",
+    "device": "COMBINED STATEMENT/PASSBOOK PRINTER - STATEMENT PRINTER",
+    "m_status": "03",
+    "description": "Not used.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 86",
+    "is_active": true
+  },
+  {
+    "id": "KB-CSP-04",
+    "device": "COMBINED STATEMENT/PASSBOOK PRINTER - STATEMENT PRINTER",
+    "m_status": "04",
+    "description": "Black mark error.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 86",
+    "is_active": true
+  },
+  {
+    "id": "KB-CSP-05",
+    "device": "COMBINED STATEMENT/PASSBOOK PRINTER - STATEMENT PRINTER",
+    "m_status": "05",
+    "description": "Media jam (Fatal). / Exit sensor error (Warning).",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 86",
+    "is_active": true
+  },
+  {
+    "id": "KB-CSP-06",
+    "device": "COMBINED STATEMENT/PASSBOOK PRINTER - STATEMENT PRINTER",
+    "m_status": "06",
+    "description": "Not used.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 86",
+    "is_active": true
+  },
+  {
+    "id": "KB-CSP-07",
+    "device": "COMBINED STATEMENT/PASSBOOK PRINTER - STATEMENT PRINTER",
+    "m_status": "07",
+    "description": "Paper out.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 86",
+    "is_active": true
+  },
+  {
+    "id": "KB-CSP-08",
+    "device": "COMBINED STATEMENT/PASSBOOK PRINTER - STATEMENT PRINTER",
+    "m_status": "08",
+    "description": "Ribbon needs replaced now (Fatal). / Ribbon needs replaced soon (Warning).",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 86",
+    "is_active": true
+  },
+  {
+    "id": "KB-CSP-09",
+    "device": "COMBINED STATEMENT/PASSBOOK PRINTER - STATEMENT PRINTER",
+    "m_status": "09",
+    "description": "Knife needs replaced soon.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 86",
+    "is_active": true
+  },
+  {
+    "id": "KB-CSP-10",
+    "device": "COMBINED STATEMENT/PASSBOOK PRINTER - STATEMENT PRINTER",
+    "m_status": "10",
+    "description": "Printhead needs replaced now (Fatal). / Printhead needs replaced soon (Warning).",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 86",
+    "is_active": true
+  },
+  {
+    "id": "KB-CSP-11",
+    "device": "COMBINED STATEMENT/PASSBOOK PRINTER - STATEMENT PRINTER",
+    "m_status": "11",
+    "description": "Printer left open.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 86",
+    "is_active": true
+  },
+  {
+    "id": "KB-CSP-12",
+    "device": "COMBINED STATEMENT/PASSBOOK PRINTER - STATEMENT PRINTER",
+    "m_status": "12",
+    "description": "Shutter jammed open.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 86",
+    "is_active": true
+  },
+  {
+    "id": "KB-CSP-13",
+    "device": "COMBINED STATEMENT/PASSBOOK PRINTER - STATEMENT PRINTER",
+    "m_status": "13",
+    "description": "Shutter jammed closed.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 86",
+    "is_active": true
+  },
+  {
+    "id": "KB-CSP-16",
+    "device": "COMBINED STATEMENT/PASSBOOK PRINTER - STATEMENT PRINTER",
+    "m_status": "16",
+    "description": "Capture jam.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 86",
+    "is_active": true
+  },
+  {
+    "id": "KB-CSP-17",
+    "device": "COMBINED STATEMENT/PASSBOOK PRINTER - STATEMENT PRINTER",
+    "m_status": "17",
+    "description": "Media removed by customer during capture.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 86",
+    "is_active": true
+  },
+  {
+    "id": "KB-CSP-18",
+    "device": "COMBINED STATEMENT/PASSBOOK PRINTER - STATEMENT PRINTER",
+    "m_status": "18",
+    "description": "Media stuck in throat, unable to pull into printer - possible customer tampering.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 86",
+    "is_active": true
+  },
+  {
+    "id": "KB-CSP-19",
+    "device": "COMBINED STATEMENT/PASSBOOK PRINTER - STATEMENT PRINTER",
+    "m_status": "19",
+    "description": "No paper present at start of command.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 86",
+    "is_active": true
+  },
+  {
+    "id": "KB-CSP-20",
+    "device": "COMBINED STATEMENT/PASSBOOK PRINTER - STATEMENT PRINTER",
+    "m_status": "20",
+    "description": "Printer malfunction - media present.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 86",
+    "is_active": true
+  },
+  {
+    "id": "KB-CSP-21",
+    "device": "COMBINED STATEMENT/PASSBOOK PRINTER - STATEMENT PRINTER",
+    "m_status": "21",
+    "description": "Bin overfill.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 86",
+    "is_active": true
+  },
+  {
+    "id": "KB-CSP-22",
+    "device": "COMBINED STATEMENT/PASSBOOK PRINTER - STATEMENT PRINTER",
+    "m_status": "22",
+    "description": "Print attempted beyond end of media.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 86",
+    "is_active": true
+  },
+  {
+    "id": "KB-CSP-23",
+    "device": "COMBINED STATEMENT/PASSBOOK PRINTER - STATEMENT PRINTER",
+    "m_status": "23",
+    "description": "Printer fatal.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 86",
+    "is_active": true
+  },
+  {
+    "id": "KB-CSP-30",
+    "device": "COMBINED STATEMENT/PASSBOOK PRINTER - STATEMENT PRINTER",
+    "m_status": "30",
+    "description": "Illegal media.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 86",
+    "is_active": true
+  },
+  {
+    "id": "KB-CSP-36",
+    "device": "COMBINED STATEMENT/PASSBOOK PRINTER - STATEMENT PRINTER",
+    "m_status": "36",
+    "description": "Capture bin full",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 86",
+    "is_active": true
+  },
+  {
+    "id": "KB-CSP-146",
+    "device": "COMBINED STATEMENT/PASSBOOK PRINTER - STATEMENT PRINTER",
+    "m_status": "146",
+    "description": "SDC link failure.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 86",
+    "is_active": true
+  },
+  {
+    "id": "KB-CPP-01",
+    "device": "COMBINED STATEMENT/PASSBOOK PRINTER - PASSBOOK PRINTER",
+    "m_status": "01",
+    "description": "Blank track.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 90",
+    "is_active": true
+  },
+  {
+    "id": "KB-CPP-02",
+    "device": "COMBINED STATEMENT/PASSBOOK PRINTER - PASSBOOK PRINTER",
+    "m_status": "02",
+    "description": "Track not supported.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 90",
+    "is_active": true
+  },
+  {
+    "id": "KB-CPP-03",
+    "device": "COMBINED STATEMENT/PASSBOOK PRINTER - PASSBOOK PRINTER",
+    "m_status": "03",
+    "description": "Read error.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 90",
+    "is_active": true
+  },
+  {
+    "id": "KB-CPP-04",
+    "device": "COMBINED STATEMENT/PASSBOOK PRINTER - PASSBOOK PRINTER",
+    "m_status": "04",
+    "description": "Write error.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 90",
+    "is_active": true
+  },
+  {
+    "id": "KB-CPP-05",
+    "device": "COMBINED STATEMENT/PASSBOOK PRINTER - PASSBOOK PRINTER",
+    "m_status": "05",
+    "description": "No book in reader at start of command.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 90",
+    "is_active": true
+  },
+  {
+    "id": "KB-CPP-06",
+    "device": "COMBINED STATEMENT/PASSBOOK PRINTER - PASSBOOK PRINTER",
+    "m_status": "06",
+    "description": "Error recovery successful.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 90",
+    "is_active": true
+  },
+  {
+    "id": "KB-CPP-07",
+    "device": "COMBINED STATEMENT/PASSBOOK PRINTER - PASSBOOK PRINTER",
+    "m_status": "07",
+    "description": "Jam.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 90",
+    "is_active": true
+  },
+  {
+    "id": "KB-CPP-08",
+    "device": "COMBINED STATEMENT/PASSBOOK PRINTER - PASSBOOK PRINTER",
+    "m_status": "08",
+    "description": "Too many consecutive read errors.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 90",
+    "is_active": true
+  },
+  {
+    "id": "KB-CPP-09",
+    "device": "COMBINED STATEMENT/PASSBOOK PRINTER - PASSBOOK PRINTER",
+    "m_status": "09",
+    "description": "Too many consecutive write errors.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 90",
+    "is_active": true
+  },
+  {
+    "id": "KB-CPP-10",
+    "device": "COMBINED STATEMENT/PASSBOOK PRINTER - PASSBOOK PRINTER",
+    "m_status": "10",
+    "description": "Too many consecutive jams.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 90",
+    "is_active": true
+  },
+  {
+    "id": "KB-CPP-11",
+    "device": "COMBINED STATEMENT/PASSBOOK PRINTER - PASSBOOK PRINTER",
+    "m_status": "11",
+    "description": "Device inoperative.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 90",
+    "is_active": true
+  },
+  {
+    "id": "KB-CPP-12",
+    "device": "COMBINED STATEMENT/PASSBOOK PRINTER - PASSBOOK PRINTER",
+    "m_status": "12",
+    "description": "Format error.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 90",
+    "is_active": true
+  },
+  {
+    "id": "KB-CPP-13",
+    "device": "COMBINED STATEMENT/PASSBOOK PRINTER - PASSBOOK PRINTER",
+    "m_status": "13",
+    "description": "Communications error.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 90",
+    "is_active": true
+  },
+  {
+    "id": "KB-CPP-14",
+    "device": "COMBINED STATEMENT/PASSBOOK PRINTER - PASSBOOK PRINTER",
+    "m_status": "14",
+    "description": "Passbook jammed in throat - possible customer tampering.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 90",
+    "is_active": true
+  },
+  {
+    "id": "KB-CPP-15",
+    "device": "COMBINED STATEMENT/PASSBOOK PRINTER - PASSBOOK PRINTER",
+    "m_status": "15",
+    "description": "Passbook jammed - unable to capture.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 90",
+    "is_active": true
+  },
+  {
+    "id": "KB-CPP-16",
+    "device": "COMBINED STATEMENT/PASSBOOK PRINTER - PASSBOOK PRINTER",
+    "m_status": "16",
+    "description": "Shutter jammed open.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 90",
+    "is_active": true
+  },
+  {
+    "id": "KB-CPP-17",
+    "device": "COMBINED STATEMENT/PASSBOOK PRINTER - PASSBOOK PRINTER",
+    "m_status": "17",
+    "description": "Shutter jammed closed.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 90",
+    "is_active": true
+  },
+  {
+    "id": "KB-CPP-20",
+    "device": "COMBINED STATEMENT/PASSBOOK PRINTER - PASSBOOK PRINTER",
+    "m_status": "20",
+    "description": "Passbook removed by customer during capture.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 90",
+    "is_active": true
+  },
+  {
+    "id": "KB-CPP-22",
+    "device": "COMBINED STATEMENT/PASSBOOK PRINTER - PASSBOOK PRINTER",
+    "m_status": "22",
+    "description": "Ribbon needs replaced soon.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 90",
+    "is_active": true
+  },
+  {
+    "id": "KB-CPP-23",
+    "device": "COMBINED STATEMENT/PASSBOOK PRINTER - PASSBOOK PRINTER",
+    "m_status": "23",
+    "description": "Printhead needs replaced soon.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 90",
+    "is_active": true
+  },
+  {
+    "id": "KB-CPP-24",
+    "device": "COMBINED STATEMENT/PASSBOOK PRINTER - PASSBOOK PRINTER",
+    "m_status": "24",
+    "description": "Optical scan segment (barcode) error.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 90",
+    "is_active": true
+  },
+  {
+    "id": "KB-CPP-25",
+    "device": "COMBINED STATEMENT/PASSBOOK PRINTER - PASSBOOK PRINTER",
+    "m_status": "25",
+    "description": "Ribbon needs replaced now.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 90",
+    "is_active": true
+  },
+  {
+    "id": "KB-CPP-26",
+    "device": "COMBINED STATEMENT/PASSBOOK PRINTER - PASSBOOK PRINTER",
+    "m_status": "26",
+    "description": "Printhead needs replaced now.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 90",
+    "is_active": true
+  },
+  {
+    "id": "KB-CPP-27",
+    "device": "COMBINED STATEMENT/PASSBOOK PRINTER - PASSBOOK PRINTER",
+    "m_status": "27",
+    "description": "Capture bin overfill.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 90",
+    "is_active": true
+  },
+  {
+    "id": "KB-CPP-28",
+    "device": "COMBINED STATEMENT/PASSBOOK PRINTER - PASSBOOK PRINTER",
+    "m_status": "28",
+    "description": "Mechanical jam.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 90",
+    "is_active": true
+  },
+  {
+    "id": "KB-CPP-29",
+    "device": "COMBINED STATEMENT/PASSBOOK PRINTER - PASSBOOK PRINTER",
+    "m_status": "29",
+    "description": "Printer open.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 90",
+    "is_active": true
+  },
+  {
+    "id": "KB-CPP-30",
+    "device": "COMBINED STATEMENT/PASSBOOK PRINTER - PASSBOOK PRINTER",
+    "m_status": "30",
+    "description": "Illegal media.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 90",
+    "is_active": true
+  },
+  {
+    "id": "KB-CPP-31",
+    "device": "COMBINED STATEMENT/PASSBOOK PRINTER - PASSBOOK PRINTER",
+    "m_status": "31",
+    "description": "Blank page.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 91",
+    "is_active": true
+  },
+  {
+    "id": "KB-CPP-32",
+    "device": "COMBINED STATEMENT/PASSBOOK PRINTER - PASSBOOK PRINTER",
+    "m_status": "32",
+    "description": "Scanner communications error.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 91",
+    "is_active": true
+  },
+  {
+    "id": "KB-CPP-36",
+    "device": "COMBINED STATEMENT/PASSBOOK PRINTER - PASSBOOK PRINTER",
+    "m_status": "36",
+    "description": "Capture bin full.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 91",
+    "is_active": true
+  },
+  {
+    "id": "KB-CPP-146",
+    "device": "COMBINED STATEMENT/PASSBOOK PRINTER - PASSBOOK PRINTER",
+    "m_status": "146",
+    "description": "SDC link failure.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 91",
+    "is_active": true
+  },
+  {
+    "id": "KB-PTP-25",
+    "device": "PAGE TURNING PASSBOOK PRINTER",
+    "m_status": "25",
+    "description": "Ribbon needs to be replaced now",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 96",
+    "is_active": true
+  },
+  {
+    "id": "KB-PTP-26",
+    "device": "PAGE TURNING PASSBOOK PRINTER",
+    "m_status": "26",
+    "description": "Printhead needs to be replaced now",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 96",
+    "is_active": true
+  },
+  {
+    "id": "KB-PTP-27",
+    "device": "PAGE TURNING PASSBOOK PRINTER",
+    "m_status": "27",
+    "description": "Capture bin overfill",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 96",
+    "is_active": true
+  },
+  {
+    "id": "KB-PTP-28",
+    "device": "PAGE TURNING PASSBOOK PRINTER",
+    "m_status": "28",
+    "description": "Mechanical jam",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 96",
+    "is_active": true
+  },
+  {
+    "id": "KB-PTP-29",
+    "device": "PAGE TURNING PASSBOOK PRINTER",
+    "m_status": "29",
+    "description": "Printer open",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 96",
+    "is_active": true
+  },
+  {
+    "id": "KB-PTP-31",
+    "device": "PAGE TURNING PASSBOOK PRINTER",
+    "m_status": "31",
+    "description": "Blank page",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 96",
+    "is_active": true
+  },
+  {
+    "id": "KB-PTP-36",
+    "device": "PAGE TURNING PASSBOOK PRINTER",
+    "m_status": "36",
+    "description": "Capture bin full",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 96",
+    "is_active": true
+  },
+  {
+    "id": "KB-PTP-37",
+    "device": "PAGE TURNING PASSBOOK PRINTER",
+    "m_status": "37",
+    "description": "Page turn error",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 96",
+    "is_active": true
+  },
+  {
+    "id": "KB-PTP-38",
+    "device": "PAGE TURNING PASSBOOK PRINTER",
+    "m_status": "38",
+    "description": "Too many consecutive page turn errors",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 96",
+    "is_active": true
+  },
+  {
+    "id": "KB-PTP-39",
+    "device": "PAGE TURNING PASSBOOK PRINTER",
+    "m_status": "39",
+    "description": "Page turn passbook guide jammed open",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 96",
+    "is_active": true
+  },
+  {
+    "id": "KB-PTP-40",
+    "device": "PAGE TURNING PASSBOOK PRINTER",
+    "m_status": "40",
+    "description": "Page turn passbook guide jammed closed",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 96",
+    "is_active": true
+  },
+  {
+    "id": "KB-PTP-41",
+    "device": "PAGE TURNING PASSBOOK PRINTER",
+    "m_status": "41",
+    "description": "Main electronics board failure",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 96",
+    "is_active": true
+  },
+  {
+    "id": "KB-PTP-42",
+    "device": "PAGE TURNING PASSBOOK PRINTER",
+    "m_status": "42",
+    "description": "Magnetic electronics board failure",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 96",
+    "is_active": true
+  },
+  {
+    "id": "KB-PTP-43",
+    "device": "PAGE TURNING PASSBOOK PRINTER",
+    "m_status": "43",
+    "description": "Magnetic board communication error",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 96",
+    "is_active": true
+  },
+  {
+    "id": "KB-PTP-44",
+    "device": "PAGE TURNING PASSBOOK PRINTER",
+    "m_status": "44",
+    "description": "Book present",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 96",
+    "is_active": true
+  },
+  {
+    "id": "KB-PTP-45",
+    "device": "PAGE TURNING PASSBOOK PRINTER",
+    "m_status": "45",
+    "description": "Adjust data lost",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 96",
+    "is_active": true
+  },
+  {
+    "id": "KB-PTP-46",
+    "device": "PAGE TURNING PASSBOOK PRINTER",
+    "m_status": "46",
+    "description": "Printhead fire error",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 96",
+    "is_active": true
+  },
+  {
+    "id": "KB-RJP-01",
+    "device": "RECEIPT AND JOURNAL PRINTERS",
+    "m_status": "01",
+    "description": "Head jam/Knife jam.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 101",
+    "is_active": true
+  },
+  {
+    "id": "KB-RJP-03",
+    "device": "RECEIPT AND JOURNAL PRINTERS",
+    "m_status": "03",
+    "description": "Black mark error.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 101",
+    "is_active": true
+  },
+  {
+    "id": "KB-RJP-04",
+    "device": "RECEIPT AND JOURNAL PRINTERS",
+    "m_status": "04",
+    "description": "Not used.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 101",
+    "is_active": true
+  },
+  {
+    "id": "KB-RJP-05",
+    "device": "RECEIPT AND JOURNAL PRINTERS",
+    "m_status": "05",
+    "description": "Paper out.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 101",
+    "is_active": true
+  },
+  {
+    "id": "KB-RJP-07",
+    "device": "RECEIPT AND JOURNAL PRINTERS",
+    "m_status": "07",
+    "description": "Paper not loaded or paper jam before transport.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 101",
+    "is_active": true
+  },
+  {
+    "id": "KB-RJP-08",
+    "device": "RECEIPT AND JOURNAL PRINTERS",
+    "m_status": "08",
+    "description": "Communications error.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 101",
+    "is_active": true
+  },
+  {
+    "id": "KB-RJP-09",
+    "device": "RECEIPT AND JOURNAL PRINTERS",
+    "m_status": "09",
+    "description": "Printer open.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 101",
+    "is_active": true
+  },
+  {
+    "id": "KB-RJP-10",
+    "device": "RECEIPT AND JOURNAL PRINTERS",
+    "m_status": "10",
+    "description": "Ribbon needs replaced soon.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 101",
+    "is_active": true
+  },
+  {
+    "id": "KB-RJP-11",
+    "device": "RECEIPT AND JOURNAL PRINTERS",
+    "m_status": "11",
+    "description": "Printhead needs replaced soon.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 101",
+    "is_active": true
+  },
+  {
+    "id": "KB-RJP-12",
+    "device": "RECEIPT AND JOURNAL PRINTERS",
+    "m_status": "12",
+    "description": "Knife needs replaced soon.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 101",
+    "is_active": true
+  },
+  {
+    "id": "KB-RJP-13",
+    "device": "RECEIPT AND JOURNAL PRINTERS",
+    "m_status": "13",
+    "description": "Ribbon needs replaced now.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 101",
+    "is_active": true
+  },
+  {
+    "id": "KB-RJP-14",
+    "device": "RECEIPT AND JOURNAL PRINTERS",
+    "m_status": "14",
+    "description": "Printhead needs replaced now.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 101",
+    "is_active": true
+  },
+  {
+    "id": "KB-RJP-15",
+    "device": "RECEIPT AND JOURNAL PRINTERS",
+    "m_status": "15",
+    "description": "Sideways communications error.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 101",
+    "is_active": true
+  },
+  {
+    "id": "KB-RJP-16",
+    "device": "RECEIPT AND JOURNAL PRINTERS",
+    "m_status": "16",
+    "description": "Eject jam.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 101",
+    "is_active": true
+  },
+  {
+    "id": "KB-RJP-146",
+    "device": "RECEIPT AND JOURNAL PRINTERS",
+    "m_status": "146",
+    "description": "SDC link failure.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 101",
+    "is_active": true
+  },
+  {
+    "id": "KB-SOP-01",
+    "device": "STATEMENT ONLY PRINTER",
+    "m_status": "01",
+    "description": "Mechanical jam.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 103",
+    "is_active": true
+  },
+  {
+    "id": "KB-SOP-02",
+    "device": "STATEMENT ONLY PRINTER",
+    "m_status": "02",
+    "description": "Communications error.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 103",
+    "is_active": true
+  },
+  {
+    "id": "KB-SOP-04",
+    "device": "STATEMENT ONLY PRINTER",
+    "m_status": "04",
+    "description": "Black mark error.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 103",
+    "is_active": true
+  },
+  {
+    "id": "KB-SOP-05",
+    "device": "STATEMENT ONLY PRINTER",
+    "m_status": "05",
+    "description": "Media jam (Fatal). / Exit sensor error (Warning).",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 103",
+    "is_active": true
+  },
+  {
+    "id": "KB-SOP-07",
+    "device": "STATEMENT ONLY PRINTER",
+    "m_status": "07",
+    "description": "Paper out.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 103",
+    "is_active": true
+  },
+  {
+    "id": "KB-SOP-08",
+    "device": "STATEMENT ONLY PRINTER",
+    "m_status": "08",
+    "description": "Ribbon needs replaced now (Fatal). / Ribbon needs replaced soon (Warning).",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 103",
+    "is_active": true
+  },
+  {
+    "id": "KB-SOP-09",
+    "device": "STATEMENT ONLY PRINTER",
+    "m_status": "09",
+    "description": "Knife needs replaced soon.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 103",
+    "is_active": true
+  },
+  {
+    "id": "KB-SOP-10",
+    "device": "STATEMENT ONLY PRINTER",
+    "m_status": "10",
+    "description": "Printhead needs replaced now (Fatal). / Printhead needs replaced soon (Warning).",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 103",
+    "is_active": true
+  },
+  {
+    "id": "KB-SOP-11",
+    "device": "STATEMENT ONLY PRINTER",
+    "m_status": "11",
+    "description": "Printer left open.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 103",
+    "is_active": true
+  },
+  {
+    "id": "KB-SOP-16",
+    "device": "STATEMENT ONLY PRINTER",
+    "m_status": "16",
+    "description": "Capture jam.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 103",
+    "is_active": true
+  },
+  {
+    "id": "KB-SOP-17",
+    "device": "STATEMENT ONLY PRINTER",
+    "m_status": "17",
+    "description": "Media removed by customer during capture.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 103",
+    "is_active": true
+  },
+  {
+    "id": "KB-SOP-18",
+    "device": "STATEMENT ONLY PRINTER",
+    "m_status": "18",
+    "description": "Media stuck in throat, unable to pull into printer - possible customer tampering.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 103",
+    "is_active": true
+  },
+  {
+    "id": "KB-SOP-19",
+    "device": "STATEMENT ONLY PRINTER",
+    "m_status": "19",
+    "description": "No paper present at start of command.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 103",
+    "is_active": true
+  },
+  {
+    "id": "KB-SOP-20",
+    "device": "STATEMENT ONLY PRINTER",
+    "m_status": "20",
+    "description": "Printer malfunction - paper present.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 103",
+    "is_active": true
+  },
+  {
+    "id": "KB-SOP-21",
+    "device": "STATEMENT ONLY PRINTER",
+    "m_status": "21",
+    "description": "Bin overfill.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 103",
+    "is_active": true
+  },
+  {
+    "id": "KB-SOP-22",
+    "device": "STATEMENT ONLY PRINTER",
+    "m_status": "22",
+    "description": "Print attempted beyond end of media.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 103",
+    "is_active": true
+  },
+  {
+    "id": "KB-SOP-23",
+    "device": "STATEMENT ONLY PRINTER",
+    "m_status": "23",
+    "description": "Printer fatal.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 103",
+    "is_active": true
+  },
+  {
+    "id": "KB-SOP-33",
+    "device": "STATEMENT ONLY PRINTER",
+    "m_status": "33",
+    "description": "Buncher communications failure.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 103",
+    "is_active": true
+  },
+  {
+    "id": "KB-SOP-34",
+    "device": "STATEMENT ONLY PRINTER",
+    "m_status": "34",
+    "description": "Clamp drive jammed open.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 103",
+    "is_active": true
+  },
+  {
+    "id": "KB-SOP-35",
+    "device": "STATEMENT ONLY PRINTER",
+    "m_status": "35",
+    "description": "Clamp drive jammed closed.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 103",
+    "is_active": true
+  },
+  {
+    "id": "KB-SOP-36",
+    "device": "STATEMENT ONLY PRINTER",
+    "m_status": "36",
+    "description": "Capture bin full.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 103",
+    "is_active": true
+  },
+  {
+    "id": "KB-SOP-146",
+    "device": "STATEMENT ONLY PRINTER",
+    "m_status": "146",
+    "description": "SDC link failure.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 103",
+    "is_active": true
+  },
+  {
+    "id": "KB-SDC-01",
+    "device": "SDC SERVICE",
+    "m_status": "01",
+    "description": "Turnaround test failure.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 111",
+    "is_active": true
+  },
+  {
+    "id": "KB-SDC-02",
+    "device": "SDC SERVICE",
+    "m_status": "02",
+    "description": "Command rejected",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 111",
+    "is_active": true
+  },
+  {
+    "id": "KB-SDC-146",
+    "device": "SDC SERVICE",
+    "m_status": "146",
+    "description": "SDC link failure",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 111",
+    "is_active": true
+  },
+  {
+    "id": "KB-TS-03",
+    "device": "TOUCH SCREEN",
+    "m_status": "03",
+    "description": "Hardware error - Touch screen controller hardware error",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 114",
+    "is_active": true
+  },
+  {
+    "id": "KB-TS-04",
+    "device": "TOUCH SCREEN",
+    "m_status": "04",
+    "description": "Not calibrated - Touch screen has not been calibrated",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 114",
+    "is_active": true
+  },
+  {
+    "id": "KB-CG1-50",
+    "device": "COMMUNICATIONS GROUP 1",
+    "m_status": "50",
+    "description": "Modem interface error. (Fatal Modem Error for IBM 2265 Async)",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 116",
+    "is_active": true
+  },
+  {
+    "id": "KB-CG1-51",
+    "device": "COMMUNICATIONS GROUP 1",
+    "m_status": "51",
+    "description": "Fatal modem interface error.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 116",
+    "is_active": true
+  },
+  {
+    "id": "KB-CG1-52",
+    "device": "COMMUNICATIONS GROUP 1",
+    "m_status": "52",
+    "description": "Modem interface error.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 116",
+    "is_active": true
+  },
+  {
+    "id": "KB-CG1-60",
+    "device": "COMMUNICATIONS GROUP 1",
+    "m_status": "60",
+    "description": "Could not create DSA for OPEN.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 116",
+    "is_active": true
+  },
+  {
+    "id": "KB-CG1-69",
+    "device": "COMMUNICATIONS GROUP 1",
+    "m_status": "69",
+    "description": "A fatal communications error has been detected.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 116",
+    "is_active": true
+  },
+  {
+    "id": "KB-CG1-81",
+    "device": "COMMUNICATIONS GROUP 1",
+    "m_status": "81",
+    "description": "No Data Set Ready detected.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 116",
+    "is_active": true
+  },
+  {
+    "id": "KB-CG1-82",
+    "device": "COMMUNICATIONS GROUP 1",
+    "m_status": "82",
+    "description": "No Carrier detected.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 116",
+    "is_active": true
+  },
+  {
+    "id": "KB-CG1-83",
+    "device": "COMMUNICATIONS GROUP 1",
+    "m_status": "83",
+    "description": "No Clear to Send detected",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 116",
+    "is_active": true
+  },
+  {
+    "id": "KB-CG1-84",
+    "device": "COMMUNICATIONS GROUP 1",
+    "m_status": "84",
+    "description": "No characters transmitted.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 116",
+    "is_active": true
+  },
+  {
+    "id": "KB-CG1-85",
+    "device": "COMMUNICATIONS GROUP 1",
+    "m_status": "85",
+    "description": "No characters received.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 116",
+    "is_active": true
+  },
+  {
+    "id": "KB-CG1-86",
+    "device": "COMMUNICATIONS GROUP 1",
+    "m_status": "86",
+    "description": "Parity error detected.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 116",
+    "is_active": true
+  },
+  {
+    "id": "KB-CG1-87",
+    "device": "COMMUNICATIONS GROUP 1",
+    "m_status": "87",
+    "description": "Receiver overrun error",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 116",
+    "is_active": true
+  },
+  {
+    "id": "KB-CG1-88",
+    "device": "COMMUNICATIONS GROUP 1",
+    "m_status": "88",
+    "description": "Data mismatch. The data received was not the same as the test pattern transmitted.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 116",
+    "is_active": true
+  },
+  {
+    "id": "KB-CG1-89",
+    "device": "COMMUNICATIONS GROUP 1",
+    "m_status": "89",
+    "description": "No external turnaround detected. The Test Indicator failed to turn ON.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 116",
+    "is_active": true
+  },
+  {
+    "id": "KB-CG1-90",
+    "device": "COMMUNICATIONS GROUP 1",
+    "m_status": "90",
+    "description": "CRC error.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 116",
+    "is_active": true
+  },
+  {
+    "id": "KB-CG2-34",
+    "device": "COMMUNICATIONS GROUP 2",
+    "m_status": "34",
+    "description": "Load procedure error. (Bracket error for General SNA/SDLC)",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 119",
+    "is_active": true
+  },
+  {
+    "id": "KB-CG2-35",
+    "device": "COMMUNICATIONS GROUP 2",
+    "m_status": "35",
+    "description": "Illegal or out of sequence message during load. (SEND not possible because in Receive Mode for General SNA/SDLC)",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 119",
+    "is_active": true
+  },
+  {
+    "id": "KB-CG2-36",
+    "device": "COMMUNICATIONS GROUP 2",
+    "m_status": "36",
+    "description": "No SNA response received in time.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 119",
+    "is_active": true
+  },
+  {
+    "id": "KB-CG2-37",
+    "device": "COMMUNICATIONS GROUP 2",
+    "m_status": "37",
+    "description": "Send not possible due to Data Traffic not allowed.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 119",
+    "is_active": true
+  },
+  {
+    "id": "KB-CG2-38",
+    "device": "COMMUNICATIONS GROUP 2",
+    "m_status": "38",
+    "description": "SEND invalid or not allowed.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 119",
+    "is_active": true
+  },
+  {
+    "id": "KB-CG2-40",
+    "device": "COMMUNICATIONS GROUP 2",
+    "m_status": "40",
+    "description": "Send not possible within 150 seconds or Send is not acknowledged.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 119",
+    "is_active": true
+  },
+  {
+    "id": "KB-CG2-44",
+    "device": "COMMUNICATIONS GROUP 2",
+    "m_status": "44",
+    "description": "Negative SNA response transmitted.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 119",
+    "is_active": true
+  },
+  {
+    "id": "KB-CG2-45",
+    "device": "COMMUNICATIONS GROUP 2",
+    "m_status": "45",
+    "description": "Special SNA Command received.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 119",
+    "is_active": true
+  },
+  {
+    "id": "KB-CG2-50",
+    "device": "COMMUNICATIONS GROUP 2",
+    "m_status": "50",
+    "description": "Modem failure. DSR has failed to switch ON after DTR was switched ON during OPEN.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 119",
+    "is_active": true
+  },
+  {
+    "id": "KB-CG2-51",
+    "device": "COMMUNICATIONS GROUP 2",
+    "m_status": "51",
+    "description": "Modem failure. CTS has failed to switch ON after RTS was switched ON.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 119",
+    "is_active": true
+  },
+  {
+    "id": "KB-CG2-52",
+    "device": "COMMUNICATIONS GROUP 2",
+    "m_status": "52",
+    "description": "Modem failure. CTS dropped while RTS was still ON or CSR dropped while DTR was still ON.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 119",
+    "is_active": true
+  },
+  {
+    "id": "KB-CG2-53",
+    "device": "COMMUNICATIONS GROUP 2",
+    "m_status": "53",
+    "description": "DSR is raised.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 119",
+    "is_active": true
+  },
+  {
+    "id": "KB-CG2-61",
+    "device": "COMMUNICATIONS GROUP 2",
+    "m_status": "61",
+    "description": "No DSA available to assemble/segment chain message.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 119",
+    "is_active": true
+  },
+  {
+    "id": "KB-CG2-62",
+    "device": "COMMUNICATIONS GROUP 2",
+    "m_status": "62",
+    "description": "Requested Local Network Address not available.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 119",
+    "is_active": true
+  },
+  {
+    "id": "KB-CG2-63",
+    "device": "COMMUNICATIONS GROUP 2",
+    "m_status": "63",
+    "description": "Logical Connection not closed.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 119",
+    "is_active": true
+  },
+  {
+    "id": "KB-CG2-69",
+    "device": "COMMUNICATIONS GROUP 2",
+    "m_status": "69",
+    "description": "A fatal communications error had been detected.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 119",
+    "is_active": true
+  },
+  {
+    "id": "KB-CG2-81",
+    "device": "COMMUNICATIONS GROUP 2",
+    "m_status": "81",
+    "description": "No Data Set Ready detected.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 119",
+    "is_active": true
+  },
+  {
+    "id": "KB-CG2-82",
+    "device": "COMMUNICATIONS GROUP 2",
+    "m_status": "82",
+    "description": "No Carrier (RLSD) detected.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 119",
+    "is_active": true
+  },
+  {
+    "id": "KB-CG2-83",
+    "device": "COMMUNICATIONS GROUP 2",
+    "m_status": "83",
+    "description": "No Clear to Send detected.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 119",
+    "is_active": true
+  },
+  {
+    "id": "KB-CG2-84",
+    "device": "COMMUNICATIONS GROUP 2",
+    "m_status": "84",
+    "description": "Timeout on transmit (no characters transmitted).",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 119",
+    "is_active": true
+  },
+  {
+    "id": "KB-CG2-85",
+    "device": "COMMUNICATIONS GROUP 2",
+    "m_status": "85",
+    "description": "Timeout on receive (no characters received).",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 119",
+    "is_active": true
+  },
+  {
+    "id": "KB-CG2-86",
+    "device": "COMMUNICATIONS GROUP 2",
+    "m_status": "86",
+    "description": "(Reserved).",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 119",
+    "is_active": true
+  },
+  {
+    "id": "KB-CG2-87",
+    "device": "COMMUNICATIONS GROUP 2",
+    "m_status": "87",
+    "description": "Receiver overrun error.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 119",
+    "is_active": true
+  },
+  {
+    "id": "KB-CG2-88",
+    "device": "COMMUNICATIONS GROUP 2",
+    "m_status": "88",
+    "description": "Data mismatch. The data received was not the same as the test pattern transmitted.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 120",
+    "is_active": true
+  },
+  {
+    "id": "KB-CG2-89",
+    "device": "COMMUNICATIONS GROUP 2",
+    "m_status": "89",
+    "description": "No external turnaround detected. The test indicator failed to turn ON.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 120",
+    "is_active": true
+  },
+  {
+    "id": "KB-CG2-90",
+    "device": "COMMUNICATIONS GROUP 2",
+    "m_status": "90",
+    "description": "Data mismatch or FCS error detected.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 120",
+    "is_active": true
+  },
+  {
+    "id": "KB-HAY-88",
+    "device": "HAYES MODEM",
+    "m_status": "88",
+    "description": "Data mismatch",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 124",
+    "is_active": true
+  },
+  {
+    "id": "KB-HAY-93",
+    "device": "HAYES MODEM",
+    "m_status": "93",
+    "description": "Sloop 3 test failed",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 124",
+    "is_active": true
+  },
+  {
+    "id": "KB-HAY-94",
+    "device": "HAYES MODEM",
+    "m_status": "94",
+    "description": "Loop 2 test failed",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 124",
+    "is_active": true
+  },
+  {
+    "id": "KB-HAY-95",
+    "device": "HAYES MODEM",
+    "m_status": "95",
+    "description": "Loop 3 test failed",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 124",
+    "is_active": true
+  },
+  {
+    "id": "KB-HAY-98",
+    "device": "HAYES MODEM",
+    "m_status": "98",
+    "description": "Maintenance report",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 124",
+    "is_active": true
+  },
+  {
+    "id": "KB-IFL-15",
+    "device": "IBM FINANCIAL LOOP",
+    "m_status": "15",
+    "description": "Communications loss. loss of synchronization with the loop",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 126",
+    "is_active": true
+  },
+  {
+    "id": "KB-IFL-24",
+    "device": "IBM FINANCIAL LOOP",
+    "m_status": "24",
+    "description": "Communications restored.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 126",
+    "is_active": true
+  },
+  {
+    "id": "KB-IFL-30",
+    "device": "IBM FINANCIAL LOOP",
+    "m_status": "30",
+    "description": "Output abandoned due to the driver receiving three transmit fail statuses from the IFLA",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 126",
+    "is_active": true
+  },
+  {
+    "id": "KB-IFL-46",
+    "device": "IBM FINANCIAL LOOP",
+    "m_status": "46",
+    "description": "Receive overflow.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 126",
+    "is_active": true
+  },
+  {
+    "id": "KB-IFL-50",
+    "device": "IBM FINANCIAL LOOP",
+    "m_status": "50",
+    "description": "Modem failure. DSR has failed to switch on while the Loop driver tries to connect to a Remote Loop",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 126",
+    "is_active": true
+  },
+  {
+    "id": "KB-IFL-52",
+    "device": "IBM FINANCIAL LOOP",
+    "m_status": "52",
+    "description": "Modem failure. CTS has dropped while RTS was ON",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 126",
+    "is_active": true
+  },
+  {
+    "id": "KB-IFL-53",
+    "device": "IBM FINANCIAL LOOP",
+    "m_status": "53",
+    "description": "IFLA failure. IFLA level 0 diagnostics failed",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 126",
+    "is_active": true
+  },
+  {
+    "id": "KB-IFL-54",
+    "device": "IBM FINANCIAL LOOP",
+    "m_status": "54",
+    "description": "IFLA failure. No response to command or bad command status",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 126",
+    "is_active": true
+  },
+  {
+    "id": "KB-IFL-88",
+    "device": "IBM FINANCIAL LOOP",
+    "m_status": "88",
+    "description": "Data mismatch. The data received was not the same as the test pattern transmitted. The M_DATA associated with this report is the actual data received. If the M_DATA is all FF's then no data was received",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 126",
+    "is_active": true
+  },
+  {
+    "id": "KB-MIR-10",
+    "device": "PC MIRLAN",
+    "m_status": "10",
+    "description": "Communications loss.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 127",
+    "is_active": true
+  },
+  {
+    "id": "KB-MIR-20",
+    "device": "PC MIRLAN",
+    "m_status": "20",
+    "description": "Communications restored.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 127",
+    "is_active": true
+  },
+  {
+    "id": "KB-MIR-30",
+    "device": "PC MIRLAN",
+    "m_status": "30",
+    "description": "Transmit abandoned. Retry limit exceeded",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 127",
+    "is_active": true
+  },
+  {
+    "id": "KB-MIR-32",
+    "device": "PC MIRLAN",
+    "m_status": "32",
+    "description": "Transmit abandoned. The DPM layer did not receive a reply within the timeout limit.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 127",
+    "is_active": true
+  },
+  {
+    "id": "KB-MIR-33",
+    "device": "PC MIRLAN",
+    "m_status": "33",
+    "description": "Transmit abandoned. The DPM layer received an invalid DPM status.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 127",
+    "is_active": true
+  },
+  {
+    "id": "KB-MIR-34",
+    "device": "PC MIRLAN",
+    "m_status": "34",
+    "description": "Transmit abandoned. The LLC layer could not transmit successfully an LLC originated frame or was closed before it could retry.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 127",
+    "is_active": true
+  },
+  {
+    "id": "KB-MIR-35",
+    "device": "PC MIRLAN",
+    "m_status": "35",
+    "description": "Transmit abandoned. The DPM layer received an invalid DPM in the IBSTATCD field of the header.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 127",
+    "is_active": true
+  },
+  {
+    "id": "KB-MIR-40",
+    "device": "PC MIRLAN",
+    "m_status": "40",
+    "description": "A message was received which was too long.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 127",
+    "is_active": true
+  },
+  {
+    "id": "KB-MIR-41",
+    "device": "PC MIRLAN",
+    "m_status": "41",
+    "description": "A message (other than a type 0 message) was received in which the source address was equal to the destination address.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 127",
+    "is_active": true
+  },
+  {
+    "id": "KB-MIR-42",
+    "device": "PC MIRLAN",
+    "m_status": "42",
+    "description": "An unrecognized frame is received by the LLC.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 127",
+    "is_active": true
+  },
+  {
+    "id": "KB-MIR-43",
+    "device": "PC MIRLAN",
+    "m_status": "43",
+    "description": "Power-up frame received from a remote station.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 127",
+    "is_active": true
+  },
+  {
+    "id": "KB-MIR-44",
+    "device": "PC MIRLAN",
+    "m_status": "44",
+    "description": "No-Memory status has been received by LLC.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 127",
+    "is_active": true
+  },
+  {
+    "id": "KB-MIR-45",
+    "device": "PC MIRLAN",
+    "m_status": "45",
+    "description": "A No-Buffer status has been received by LLC.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 127",
+    "is_active": true
+  },
+  {
+    "id": "KB-MIR-61",
+    "device": "PC MIRLAN",
+    "m_status": "61",
+    "description": "No DSA for message.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 127",
+    "is_active": true
+  },
+  {
+    "id": "KB-MIR-65",
+    "device": "PC MIRLAN",
+    "m_status": "65",
+    "description": "Bus interface problem. Could not load driver onto LAN board.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 127",
+    "is_active": true
+  },
+  {
+    "id": "KB-MIR-66",
+    "device": "PC MIRLAN",
+    "m_status": "66",
+    "description": "Driver on LAN board experienced an RMX exception.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 127",
+    "is_active": true
+  },
+  {
+    "id": "KB-MIR-67",
+    "device": "PC MIRLAN",
+    "m_status": "67",
+    "description": "82586 LAN processor in the no-resources state for longer that 10 milliseconds.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 127",
+    "is_active": true
+  },
+  {
+    "id": "KB-MIR-68",
+    "device": "PC MIRLAN",
+    "m_status": "68",
+    "description": "Hardware error.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 127",
+    "is_active": true
+  },
+  {
+    "id": "KB-MIR-69",
+    "device": "PC MIRLAN",
+    "m_status": "69",
+    "description": "LAN processor failed to respond.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 127",
+    "is_active": true
+  },
+  {
+    "id": "KB-MIR-88",
+    "device": "PC MIRLAN",
+    "m_status": "88",
+    "description": "Data mismatch.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 127",
+    "is_active": true
+  },
+  {
+    "id": "KB-MIR-90",
+    "device": "PC MIRLAN",
+    "m_status": "90",
+    "description": "Checksum error.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 127",
+    "is_active": true
+  },
+  {
+    "id": "KB-MIR-91",
+    "device": "PC MIRLAN",
+    "m_status": "91",
+    "description": "Loop1 internal test failed.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 127",
+    "is_active": true
+  },
+  {
+    "id": "KB-MIR-92",
+    "device": "PC MIRLAN",
+    "m_status": "92",
+    "description": "Loop1 test failed.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 127",
+    "is_active": true
+  },
+  {
+    "id": "KB-MIR-93",
+    "device": "PC MIRLAN",
+    "m_status": "93",
+    "description": "Loop1 command not executed.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 128",
+    "is_active": true
+  },
+  {
+    "id": "KB-MIR-94",
+    "device": "PC MIRLAN",
+    "m_status": "94",
+    "description": "Loop2 command not executed.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 128",
+    "is_active": true
+  },
+  {
+    "id": "KB-MIR-95",
+    "device": "PC MIRLAN",
+    "m_status": "95",
+    "description": "Loop3 command not executed.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 128",
+    "is_active": true
+  },
+  {
+    "id": "KB-MIR-96",
+    "device": "PC MIRLAN",
+    "m_status": "96",
+    "description": "Loop2 command transmission failed.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 128",
+    "is_active": true
+  },
+  {
+    "id": "KB-MIR-97",
+    "device": "PC MIRLAN",
+    "m_status": "97",
+    "description": "Loop2 reception failed. Routine severity.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 128",
+    "is_active": true
+  },
+  {
+    "id": "KB-MIR-98",
+    "device": "PC MIRLAN",
+    "m_status": "98",
+    "description": "Loop2 received from remote station.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 128",
+    "is_active": true
+  },
+  {
+    "id": "KB-X21-10",
+    "device": "SNA X.21 ATM/CSS WITH SHM",
+    "m_status": "10",
+    "description": "No Poll received within specified time frame in Normal Response Mode (open).",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 131",
+    "is_active": true
+  },
+  {
+    "id": "KB-X21-11",
+    "device": "SNA X.21 ATM/CSS WITH SHM",
+    "m_status": "11",
+    "description": "DISC received while in NRM.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 131",
+    "is_active": true
+  },
+  {
+    "id": "KB-X21-12",
+    "device": "SNA X.21 ATM/CSS WITH SHM",
+    "m_status": "12",
+    "description": "No SNRM received during OPEN within specified time frame.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 131",
+    "is_active": true
+  },
+  {
+    "id": "KB-X21-13",
+    "device": "SNA X.21 ATM/CSS WITH SHM",
+    "m_status": "13",
+    "description": "LU-LU session terminated due to receipt of UNBIND or ACTLU or DACTLU or ACTPU.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 131",
+    "is_active": true
+  },
+  {
+    "id": "KB-X21-14",
+    "device": "SNA X.21 ATM/CSS WITH SHM",
+    "m_status": "14",
+    "description": "Waiting for Network connection (OPEN Command)",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 131",
+    "is_active": true
+  },
+  {
+    "id": "KB-X21-21",
+    "device": "SNA X.21 ATM/CSS WITH SHM",
+    "m_status": "21",
+    "description": "Link protocol established. SNRM has been received while in NDM.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 131",
+    "is_active": true
+  },
+  {
+    "id": "KB-X21-22",
+    "device": "SNA X.21 ATM/CSS WITH SHM",
+    "m_status": "22",
+    "description": "Link protocol reset. SNRM has been received while in NRM.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 131",
+    "is_active": true
+  },
+  {
+    "id": "KB-X21-23",
+    "device": "SNA X.21 ATM/CSS WITH SHM",
+    "m_status": "23",
+    "description": "Communications restored. LU-LU session has been (re-)established.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 131",
+    "is_active": true
+  },
+  {
+    "id": "KB-X21-28",
+    "device": "SNA X.21 ATM/CSS WITH SHM",
+    "m_status": "28",
+    "description": "XID command received or TEST/FRMR response sent (first time)",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 131",
+    "is_active": true
+  },
+  {
+    "id": "KB-X21-30",
+    "device": "SNA X.21 ATM/CSS WITH SHM",
+    "m_status": "30",
+    "description": "Output abandoned due to I-frame being rejected by primary N-2+1 times. (SDLC level).",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 131",
+    "is_active": true
+  },
+  {
+    "id": "KB-X21-31",
+    "device": "SNA X.21 ATM/CSS WITH SHM",
+    "m_status": "31",
+    "description": "RLSD error.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 131",
+    "is_active": true
+  },
+  {
+    "id": "KB-X21-32",
+    "device": "SNA X.21 ATM/CSS WITH SHM",
+    "m_status": "32",
+    "description": "Timeout on transmit. Output complete interrupt did not occur in time.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 131",
+    "is_active": true
+  },
+  {
+    "id": "KB-X21-33",
+    "device": "SNA X.21 ATM/CSS WITH SHM",
+    "m_status": "33",
+    "description": "Negative SNA response received.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 131",
+    "is_active": true
+  },
+  {
+    "id": "KB-X21-34",
+    "device": "SNA X.21 ATM/CSS WITH SHM",
+    "m_status": "34",
+    "description": "Bracket error (only when Bracketing is used) For example SEND not possible because Bracket of previous transaction has not ended.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 131",
+    "is_active": true
+  },
+  {
+    "id": "KB-X21-35",
+    "device": "SNA X.21 ATM/CSS WITH SHM",
+    "m_status": "35",
+    "description": "SEND not possible because in Receive Mode (Half Duplex Flip-Flop and Contention modes only).",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 131",
+    "is_active": true
+  },
+  {
+    "id": "KB-X21-36",
+    "device": "SNA X.21 ATM/CSS WITH SHM",
+    "m_status": "36",
+    "description": "No SNA Response received in time.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 131",
+    "is_active": true
+  },
+  {
+    "id": "KB-X21-37",
+    "device": "SNA X.21 ATM/CSS WITH SHM",
+    "m_status": "37",
+    "description": "SEND not possible due to Data Traffic not allowed. For example Quiesced, Shutdown or cleared.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 131",
+    "is_active": true
+  },
+  {
+    "id": "KB-X21-38",
+    "device": "SNA X.21 ATM/CSS WITH SHM",
+    "m_status": "38",
+    "description": "SEND (SNA Command/Response) invalid or not allowed with current FM profile, or chaining error when application does control the chaining.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 131",
+    "is_active": true
+  },
+  {
+    "id": "KB-X21-44",
+    "device": "SNA X.21 ATM/CSS WITH SHM",
+    "m_status": "44",
+    "description": "Negative SNA response transmitted.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 131",
+    "is_active": true
+  },
+  {
+    "id": "KB-X21-45",
+    "device": "SNA X.21 ATM/CSS WITH SHM",
+    "m_status": "45",
+    "description": "Special SNA Command received.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 132",
+    "is_active": true
+  },
+  {
+    "id": "KB-X21-50",
+    "device": "SNA X.21 ATM/CSS WITH SHM",
+    "m_status": "50",
+    "description": "Modem failure. DSR has failed to switch ON after DTR was switched ON during OPEN.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 132",
+    "is_active": true
+  },
+  {
+    "id": "KB-X21-51",
+    "device": "SNA X.21 ATM/CSS WITH SHM",
+    "m_status": "51",
+    "description": "Modem failure. CTS has failed to switch ON after RTS was switched ON.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 132",
+    "is_active": true
+  },
+  {
+    "id": "KB-X21-52",
+    "device": "SNA X.21 ATM/CSS WITH SHM",
+    "m_status": "52",
+    "description": "Modem failure. CTS or (DSR) dropped while RTS or (DTR) was still ON (X.21 Disconnection).",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 132",
+    "is_active": true
+  },
+  {
+    "id": "KB-X21-53",
+    "device": "SNA X.21 ATM/CSS WITH SHM",
+    "m_status": "53",
+    "description": "DSR raised (X.21 Connection).",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 132",
+    "is_active": true
+  },
+  {
+    "id": "KB-X21-61",
+    "device": "SNA X.21 ATM/CSS WITH SHM",
+    "m_status": "61",
+    "description": "No DSA available to assemble/segment a chainmessage, or to send an SNA Response initiated by the application.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 132",
+    "is_active": true
+  },
+  {
+    "id": "KB-X21-62",
+    "device": "SNA X.21 ATM/CSS WITH SHM",
+    "m_status": "62",
+    "description": "Requested Local Network Address not available.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 132",
+    "is_active": true
+  },
+  {
+    "id": "KB-X21-63",
+    "device": "SNA X.21 ATM/CSS WITH SHM",
+    "m_status": "63",
+    "description": "Logical Connection not closed/released.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 132",
+    "is_active": true
+  },
+  {
+    "id": "KB-X21-69",
+    "device": "SNA X.21 ATM/CSS WITH SHM",
+    "m_status": "69",
+    "description": "A fatal communications error has been detected.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 132",
+    "is_active": true
+  },
+  {
+    "id": "KB-X21-81",
+    "device": "SNA X.21 ATM/CSS WITH SHM",
+    "m_status": "81",
+    "description": "No Data Set Ready detected.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 132",
+    "is_active": true
+  },
+  {
+    "id": "KB-X21-82",
+    "device": "SNA X.21 ATM/CSS WITH SHM",
+    "m_status": "82",
+    "description": "No carrier (RLSD) detected.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 132",
+    "is_active": true
+  },
+  {
+    "id": "KB-X21-83",
+    "device": "SNA X.21 ATM/CSS WITH SHM",
+    "m_status": "83",
+    "description": "No Clear To Send detected.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 132",
+    "is_active": true
+  },
+  {
+    "id": "KB-X21-84",
+    "device": "SNA X.21 ATM/CSS WITH SHM",
+    "m_status": "84",
+    "description": "Timeout on transmit (no characters transmitted).",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 132",
+    "is_active": true
+  },
+  {
+    "id": "KB-X21-85",
+    "device": "SNA X.21 ATM/CSS WITH SHM",
+    "m_status": "85",
+    "description": "Timeout on receive (no characters received).",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 132",
+    "is_active": true
+  },
+  {
+    "id": "KB-X21-86",
+    "device": "SNA X.21 ATM/CSS WITH SHM",
+    "m_status": "86",
+    "description": "(Reserved).",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 132",
+    "is_active": true
+  },
+  {
+    "id": "KB-X21-87",
+    "device": "SNA X.21 ATM/CSS WITH SHM",
+    "m_status": "87",
+    "description": "Receiver overrun error.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 132",
+    "is_active": true
+  },
+  {
+    "id": "KB-X21-88",
+    "device": "SNA X.21 ATM/CSS WITH SHM",
+    "m_status": "88",
+    "description": "Data mismatch The data received was not the same as the test pattern transmitted.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 132",
+    "is_active": true
+  },
+  {
+    "id": "KB-X21-89",
+    "device": "SNA X.21 ATM/CSS WITH SHM",
+    "m_status": "89",
+    "description": "No external turnaround detected. The Test Indicator failed to turn ON.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 132",
+    "is_active": true
+  },
+  {
+    "id": "KB-X21-90",
+    "device": "SNA X.21 ATM/CSS WITH SHM",
+    "m_status": "90",
+    "description": "FCS error. The FCE of the received data was incorrect.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 132",
+    "is_active": true
+  },
+  {
+    "id": "KB-SNA25-10",
+    "device": "SNA X.25",
+    "m_status": "10",
+    "description": "Retry count expired (DISC or SABM).",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 135",
+    "is_active": true
+  },
+  {
+    "id": "KB-SNA25-11",
+    "device": "SNA X.25",
+    "m_status": "11",
+    "description": "DISC/DM received while in ABM.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 135",
+    "is_active": true
+  },
+  {
+    "id": "KB-SNA25-13",
+    "device": "SNA X.25",
+    "m_status": "13",
+    "description": "Logical Connection terminated.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 135",
+    "is_active": true
+  },
+  {
+    "id": "KB-SNA25-14",
+    "device": "SNA X.25",
+    "m_status": "14",
+    "description": "X.25 Network connection waited for or terminated.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 135",
+    "is_active": true
+  },
+  {
+    "id": "KB-SNA25-16",
+    "device": "SNA X.25",
+    "m_status": "16",
+    "description": "LLC Expected Frame not received or retry count expired.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 135",
+    "is_active": true
+  },
+  {
+    "id": "KB-SNA25-17",
+    "device": "SNA X.25",
+    "m_status": "17",
+    "description": "Link protocol reset failed.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 135",
+    "is_active": true
+  },
+  {
+    "id": "KB-SNA25-18",
+    "device": "SNA X.25",
+    "m_status": "18",
+    "description": "LLC LDISC/LDM received while in ITS.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 135",
+    "is_active": true
+  },
+  {
+    "id": "KB-SNA25-19",
+    "device": "SNA X.25",
+    "m_status": "19",
+    "description": "LLC Link protocol reset failed.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 135",
+    "is_active": true
+  },
+  {
+    "id": "KB-SNA25-20",
+    "device": "SNA X.25",
+    "m_status": "20",
+    "description": "Link protocol reset. SABM sent, caused by N2 expiry.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 135",
+    "is_active": true
+  },
+  {
+    "id": "KB-SNA25-21",
+    "device": "SNA X.25",
+    "m_status": "21",
+    "description": "Link protocol established. SABM has been received while in Disconnect Mode.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 135",
+    "is_active": true
+  },
+  {
+    "id": "KB-SNA25-22",
+    "device": "SNA X.25",
+    "m_status": "22",
+    "description": "Link protocol reset. SABM has been received while in ABM or SABM sent, caused by protocol error.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 135",
+    "is_active": true
+  },
+  {
+    "id": "KB-SNA25-23",
+    "device": "SNA X.25",
+    "m_status": "23",
+    "description": "Communications restored. Logical connection has been (re-) established.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 135",
+    "is_active": true
+  },
+  {
+    "id": "KB-SNA25-24",
+    "device": "SNA X.25",
+    "m_status": "24",
+    "description": "X.25 Network connection initiated or re-established.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 135",
+    "is_active": true
+  },
+  {
+    "id": "KB-SNA25-25",
+    "device": "SNA X.25",
+    "m_status": "25",
+    "description": "LLC Link protocol reset. LSABM/LSNRM sent, caused by LN2 expiry.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 135",
+    "is_active": true
+  },
+  {
+    "id": "KB-SNA25-26",
+    "device": "SNA X.25",
+    "m_status": "26",
+    "description": "LLC Link protocol established.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 135",
+    "is_active": true
+  },
+  {
+    "id": "KB-SNA25-27",
+    "device": "SNA X.25",
+    "m_status": "27",
+    "description": "LLC Link protocol reset. LSABM/LSNRM received in ITS.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 135",
+    "is_active": true
+  },
+  {
+    "id": "KB-SNA25-28",
+    "device": "SNA X.25",
+    "m_status": "28",
+    "description": "LLC XID command received/TEST/FRMR response sent (first time).",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 135",
+    "is_active": true
+  },
+  {
+    "id": "KB-SNA25-29",
+    "device": "SNA X.25",
+    "m_status": "29",
+    "description": "FRMR sent (first time).",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 135",
+    "is_active": true
+  },
+  {
+    "id": "KB-SNA25-30",
+    "device": "SNA X.25",
+    "m_status": "30",
+    "description": "Output abandoned due to I-frame having been rejected by primary three times (SDLC level).",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 135",
+    "is_active": true
+  },
+  {
+    "id": "KB-SNA25-31",
+    "device": "SNA X.25",
+    "m_status": "31",
+    "description": "RLSD error. RLSD failed to drop.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 135",
+    "is_active": true
+  },
+  {
+    "id": "KB-SNA25-32",
+    "device": "SNA X.25",
+    "m_status": "32",
+    "description": "Timeout on transmit. Output Complete interrupt did not occur in time.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 135",
+    "is_active": true
+  },
+  {
+    "id": "KB-SNA25-33",
+    "device": "SNA X.25",
+    "m_status": "33",
+    "description": "Negative SNA response received.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 135",
+    "is_active": true
+  },
+  {
+    "id": "KB-SNA25-34",
+    "device": "SNA X.25",
+    "m_status": "34",
+    "description": "Bracket error (only when bracket is used).",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 135",
+    "is_active": true
+  },
+  {
+    "id": "KB-SNA25-35",
+    "device": "SNA X.25",
+    "m_status": "35",
+    "description": "Send not possible because in Receive Mode.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 136",
+    "is_active": true
+  },
+  {
+    "id": "KB-SNA25-36",
+    "device": "SNA X.25",
+    "m_status": "36",
+    "description": "No SNA Response received in time.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 136",
+    "is_active": true
+  },
+  {
+    "id": "KB-SNA25-37",
+    "device": "SNA X.25",
+    "m_status": "37",
+    "description": "Send not possible due to Data Traffic not allowed.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 136",
+    "is_active": true
+  },
+  {
+    "id": "KB-SNA25-38",
+    "device": "SNA X.25",
+    "m_status": "38",
+    "description": "Send (SNA Command) invalid, or not allowed with current FM profile, or chaining error when application does control the chaining.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 136",
+    "is_active": true
+  },
+  {
+    "id": "KB-SNA25-39",
+    "device": "SNA X.25",
+    "m_status": "39",
+    "description": "DCE busy (RNR received).",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 136",
+    "is_active": true
+  },
+  {
+    "id": "KB-SNA25-44",
+    "device": "SNA X.25",
+    "m_status": "44",
+    "description": "Negative SNA response transmitted.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 136",
+    "is_active": true
+  },
+  {
+    "id": "KB-SNA25-45",
+    "device": "SNA X.25",
+    "m_status": "45",
+    "description": "Special SNA Command received.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 136",
+    "is_active": true
+  },
+  {
+    "id": "KB-SNA25-46",
+    "device": "SNA X.25",
+    "m_status": "46",
+    "description": "Network diagnostic information.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 136",
+    "is_active": true
+  },
+  {
+    "id": "KB-SNA25-47",
+    "device": "SNA X.25",
+    "m_status": "47",
+    "description": "DTE busy (RNR transmitted).",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 136",
+    "is_active": true
+  },
+  {
+    "id": "KB-SNA25-48",
+    "device": "SNA X.25",
+    "m_status": "48",
+    "description": "LLC ATM busy (LRNR transmitted).",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 136",
+    "is_active": true
+  },
+  {
+    "id": "KB-SNA25-50",
+    "device": "SNA X.25",
+    "m_status": "50",
+    "description": "Modem failure. DSR has failed to switch ON after DTR was switched ON during OPEN.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 136",
+    "is_active": true
+  },
+  {
+    "id": "KB-SNA25-51",
+    "device": "SNA X.25",
+    "m_status": "51",
+    "description": "Modem failure. CTS has failed to switch ON after RTS was switched ON.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 136",
+    "is_active": true
+  },
+  {
+    "id": "KB-SNA25-52",
+    "device": "SNA X.25",
+    "m_status": "52",
+    "description": "Modem failure. CTS dropped while RTS was still ON or DSR dropped while DTR was still ON.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 136",
+    "is_active": true
+  },
+  {
+    "id": "KB-SNA25-53",
+    "device": "SNA X.25",
+    "m_status": "53",
+    "description": "DSR raised.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 136",
+    "is_active": true
+  },
+  {
+    "id": "KB-SNA25-60",
+    "device": "SNA X.25",
+    "m_status": "60",
+    "description": "No DSA available to generate structures for a logical connection.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 136",
+    "is_active": true
+  },
+  {
+    "id": "KB-SNA25-61",
+    "device": "SNA X.25",
+    "m_status": "61",
+    "description": "No DSA available to assemble/segment a message.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 136",
+    "is_active": true
+  },
+  {
+    "id": "KB-SNA25-62",
+    "device": "SNA X.25",
+    "m_status": "62",
+    "description": "Requested Local Network Address not available.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 136",
+    "is_active": true
+  },
+  {
+    "id": "KB-SNA25-63",
+    "device": "SNA X.25",
+    "m_status": "63",
+    "description": "Logical Connection not closed/released.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 136",
+    "is_active": true
+  },
+  {
+    "id": "KB-SNA25-69",
+    "device": "SNA X.25",
+    "m_status": "69",
+    "description": "A fatal communications error has been detected.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 136",
+    "is_active": true
+  },
+  {
+    "id": "KB-SNA25-70",
+    "device": "SNA X.25",
+    "m_status": "70",
+    "description": "X.25 Network Level response timeout or VC reset.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 136",
+    "is_active": true
+  },
+  {
+    "id": "KB-SNA25-71",
+    "device": "SNA X.25",
+    "m_status": "71",
+    "description": "LLC Output abandoned due to LI-frame been rejected by primary three times.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 136",
+    "is_active": true
+  },
+  {
+    "id": "KB-SNA25-72",
+    "device": "SNA X.25",
+    "m_status": "72",
+    "description": "LLC Host busy (LRNR received).",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 136",
+    "is_active": true
+  },
+  {
+    "id": "KB-SNA25-81",
+    "device": "SNA X.25",
+    "m_status": "81",
+    "description": "No Data Set Ready detected.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 136",
+    "is_active": true
+  },
+  {
+    "id": "KB-SNA25-82",
+    "device": "SNA X.25",
+    "m_status": "82",
+    "description": "No carrier (RLSD) detected.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 137",
+    "is_active": true
+  },
+  {
+    "id": "KB-SNA25-83",
+    "device": "SNA X.25",
+    "m_status": "83",
+    "description": "No Clear to Send detected.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 137",
+    "is_active": true
+  },
+  {
+    "id": "KB-SNA25-84",
+    "device": "SNA X.25",
+    "m_status": "84",
+    "description": "Timeout on transmit (no characters transmitted).",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 137",
+    "is_active": true
+  },
+  {
+    "id": "KB-SNA25-85",
+    "device": "SNA X.25",
+    "m_status": "85",
+    "description": "Timeout on receive (no characters received).",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 137",
+    "is_active": true
+  },
+  {
+    "id": "KB-SNA25-86",
+    "device": "SNA X.25",
+    "m_status": "86",
+    "description": "(Reserved).",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 137",
+    "is_active": true
+  },
+  {
+    "id": "KB-SNA25-87",
+    "device": "SNA X.25",
+    "m_status": "87",
+    "description": "Receiver overrun error.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 137",
+    "is_active": true
+  },
+  {
+    "id": "KB-SNA25-88",
+    "device": "SNA X.25",
+    "m_status": "88",
+    "description": "Data mismatch. The data received was not the same as the test pattern transmitted.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 137",
+    "is_active": true
+  },
+  {
+    "id": "KB-SNA25-89",
+    "device": "SNA X.25",
+    "m_status": "89",
+    "description": "No external turnaround detected. The Test Indicator failed to turn ON.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 137",
+    "is_active": true
+  },
+  {
+    "id": "KB-SNA25-90",
+    "device": "SNA X.25",
+    "m_status": "90",
+    "description": "FCS error detected.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 137",
+    "is_active": true
+  },
+  {
+    "id": "KB-TCP-0A",
+    "device": "TCP/IP",
+    "m_status": "0A",
+    "description": "Communications lost.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 141",
+    "is_active": true
+  },
+  {
+    "id": "KB-TCP-1E",
+    "device": "TCP/IP",
+    "m_status": "1E",
+    "description": "Transmit failure.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 141",
+    "is_active": true
+  },
+  {
+    "id": "KB-TCP-28",
+    "device": "TCP/IP",
+    "m_status": "28",
+    "description": "Receive failure.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 141",
+    "is_active": true
+  },
+  {
+    "id": "KB-TRA-10",
+    "device": "TOKEN RING ADAPTER",
+    "m_status": "10",
+    "description": "Communications lost due to protocol procedure event.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 144",
+    "is_active": true
+  },
+  {
+    "id": "KB-TRA-20",
+    "device": "TOKEN RING ADAPTER",
+    "m_status": "20",
+    "description": "Communications restored due to protocol procedure event.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 144",
+    "is_active": true
+  },
+  {
+    "id": "KB-TRA-30",
+    "device": "TOKEN RING ADAPTER",
+    "m_status": "30",
+    "description": "Transmit failure.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 144",
+    "is_active": true
+  },
+  {
+    "id": "KB-TRA-40",
+    "device": "TOKEN RING ADAPTER",
+    "m_status": "40",
+    "description": "Receive failure.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 144",
+    "is_active": true
+  },
+  {
+    "id": "KB-TRA-50",
+    "device": "TOKEN RING ADAPTER",
+    "m_status": "50",
+    "description": "Failure with hardware, for example cable fault.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 144",
+    "is_active": true
+  },
+  {
+    "id": "KB-TRA-60",
+    "device": "TOKEN RING ADAPTER",
+    "m_status": "60",
+    "description": "System failure, for example no DSA.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 144",
+    "is_active": true
+  },
+  {
+    "id": "KB-TRA-88",
+    "device": "TOKEN RING ADAPTER",
+    "m_status": "88",
+    "description": "Data mismatch, the data received was not the same as the test pattern transmitted.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 144",
+    "is_active": true
+  },
+  {
+    "id": "KB-TRA-92",
+    "device": "TOKEN RING ADAPTER",
+    "m_status": "92",
+    "description": "Loop 1 test failed.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 144",
+    "is_active": true
+  },
+  {
+    "id": "KB-TRA-94",
+    "device": "TOKEN RING ADAPTER",
+    "m_status": "94",
+    "description": "Loop 2 test failed.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 144",
+    "is_active": true
+  },
+  {
+    "id": "KB-TRA-95",
+    "device": "TOKEN RING ADAPTER",
+    "m_status": "95",
+    "description": "Loop 3 test failed.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 144",
+    "is_active": true
+  },
+  {
+    "id": "KB-TRA-96",
+    "device": "TOKEN RING ADAPTER",
+    "m_status": "96",
+    "description": "Ring status.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 144",
+    "is_active": true
+  },
+  {
+    "id": "KB-TRA-97",
+    "device": "TOKEN RING ADAPTER",
+    "m_status": "97",
+    "description": "PCTR Adapter check.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 144",
+    "is_active": true
+  },
+  {
+    "id": "KB-X25-10",
+    "device": "X.25/LAPB",
+    "m_status": "10",
+    "description": "Retry count expired (DISC or SABM).",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 149",
+    "is_active": true
+  },
+  {
+    "id": "KB-X25-11",
+    "device": "X.25/LAPB",
+    "m_status": "11",
+    "description": "DISC/DM received while in ABM.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 149",
+    "is_active": true
+  },
+  {
+    "id": "KB-X25-12",
+    "device": "X.25/LAPB",
+    "m_status": "12",
+    "description": "No UA received during OPEN within specified time frame.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 149",
+    "is_active": true
+  },
+  {
+    "id": "KB-X25-13",
+    "device": "X.25/LAPB",
+    "m_status": "13",
+    "description": "Logical connection terminated (unexpected).",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 149",
+    "is_active": true
+  },
+  {
+    "id": "KB-X25-14",
+    "device": "X.25/LAPB",
+    "m_status": "14",
+    "description": "Waiting for Network connection (OPEN Command).",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 149",
+    "is_active": true
+  },
+  {
+    "id": "KB-X25-17",
+    "device": "X.25/LAPB",
+    "m_status": "17",
+    "description": "Link protocol reset failed.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 149",
+    "is_active": true
+  },
+  {
+    "id": "KB-X25-20",
+    "device": "X.25/LAPB",
+    "m_status": "20",
+    "description": "Link protocol reset. SABM sent.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 149",
+    "is_active": true
+  },
+  {
+    "id": "KB-X25-21",
+    "device": "X.25/LAPB",
+    "m_status": "21",
+    "description": "Link protocol established. SABM has been received while in Disconnect Mode.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 149",
+    "is_active": true
+  },
+  {
+    "id": "KB-X25-22",
+    "device": "X.25/LAPB",
+    "m_status": "22",
+    "description": "Link protocol reset. SABM has been received while in ABM.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 149",
+    "is_active": true
+  },
+  {
+    "id": "KB-X25-23",
+    "device": "X.25/LAPB",
+    "m_status": "23",
+    "description": "Communications restored. Logical connection has been (re-)established.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 149",
+    "is_active": true
+  },
+  {
+    "id": "KB-X25-24",
+    "device": "X.25/LAPB",
+    "m_status": "24",
+    "description": "Connection set-up initiated.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 149",
+    "is_active": true
+  },
+  {
+    "id": "KB-X25-29",
+    "device": "X.25/LAPB",
+    "m_status": "29",
+    "description": "FRMR sent (first time).",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 149",
+    "is_active": true
+  },
+  {
+    "id": "KB-X25-30",
+    "device": "X.25/LAPB",
+    "m_status": "30",
+    "description": "Output abandoned due to I-frame been rejected by primary three times. (SDLC level).",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 149",
+    "is_active": true
+  },
+  {
+    "id": "KB-X25-31",
+    "device": "X.25/LAPB",
+    "m_status": "31",
+    "description": "RLSD error. RLSD failed to drop when this station wanted to transmit and Carrier Flags indicate that RLSD must be OFF first.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 149",
+    "is_active": true
+  },
+  {
+    "id": "KB-X25-32",
+    "device": "X.25/LAPB",
+    "m_status": "32",
+    "description": "Timeout on transmit. Output Complete interrupt did not occur in time.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 149",
+    "is_active": true
+  },
+  {
+    "id": "KB-X25-33",
+    "device": "X.25/LAPB",
+    "m_status": "33",
+    "description": "Output abandoned due to receipt of negative network level response.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 149",
+    "is_active": true
+  },
+  {
+    "id": "KB-X25-36",
+    "device": "X.25/LAPB",
+    "m_status": "36",
+    "description": "Network Level response timeout.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 149",
+    "is_active": true
+  },
+  {
+    "id": "KB-X25-37",
+    "device": "X.25/LAPB",
+    "m_status": "37",
+    "description": "Logical Connection reset.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 149",
+    "is_active": true
+  },
+  {
+    "id": "KB-X25-39",
+    "device": "X.25/LAPB",
+    "m_status": "39",
+    "description": "DCE busy (RNR received).",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 149",
+    "is_active": true
+  },
+  {
+    "id": "KB-X25-46",
+    "device": "X.25/LAPB",
+    "m_status": "46",
+    "description": "Network diagnostic information.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 149",
+    "is_active": true
+  },
+  {
+    "id": "KB-X25-47",
+    "device": "X.25/LAPB",
+    "m_status": "47",
+    "description": "DTE busy (RNR transmitted).",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 149",
+    "is_active": true
+  },
+  {
+    "id": "KB-X25-50",
+    "device": "X.25/LAPB",
+    "m_status": "50",
+    "description": "Modem failure. DSR has failed to switch ON after DTR was switched ON during OPEN.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 149",
+    "is_active": true
+  },
+  {
+    "id": "KB-X25-51",
+    "device": "X.25/LAPB",
+    "m_status": "51",
+    "description": "Modem failure. CTS has failed to switch ON after RTS was switched ON.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 150",
+    "is_active": true
+  },
+  {
+    "id": "KB-X25-52",
+    "device": "X.25/LAPB",
+    "m_status": "52",
+    "description": "Modem failure. CTS dropped while RTS was still ON or DSR dropped while DTR was still ON.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 150",
+    "is_active": true
+  },
+  {
+    "id": "KB-X25-60",
+    "device": "X.25/LAPB",
+    "m_status": "60",
+    "description": "No DSA available to generate structures for a logical connection.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 150",
+    "is_active": true
+  },
+  {
+    "id": "KB-X25-61",
+    "device": "X.25/LAPB",
+    "m_status": "61",
+    "description": "No DSA available to assemble/segment a message.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 150",
+    "is_active": true
+  },
+  {
+    "id": "KB-X25-62",
+    "device": "X.25/LAPB",
+    "m_status": "62",
+    "description": "No logical channel available.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 150",
+    "is_active": true
+  },
+  {
+    "id": "KB-X25-63",
+    "device": "X.25/LAPB",
+    "m_status": "63",
+    "description": "Logical Connection not closed/released.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 150",
+    "is_active": true
+  },
+  {
+    "id": "KB-X25-69",
+    "device": "X.25/LAPB",
+    "m_status": "69",
+    "description": "A fatal communications error has been detected.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 150",
+    "is_active": true
+  },
+  {
+    "id": "KB-X25-81",
+    "device": "X.25/LAPB",
+    "m_status": "81",
+    "description": "No Data Set Ready detected.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 150",
+    "is_active": true
+  },
+  {
+    "id": "KB-X25-82",
+    "device": "X.25/LAPB",
+    "m_status": "82",
+    "description": "No Carrier (RLSD) detected.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 150",
+    "is_active": true
+  },
+  {
+    "id": "KB-X25-83",
+    "device": "X.25/LAPB",
+    "m_status": "83",
+    "description": "No Clear To Send detected.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 150",
+    "is_active": true
+  },
+  {
+    "id": "KB-X25-84",
+    "device": "X.25/LAPB",
+    "m_status": "84",
+    "description": "Timeout on transmit (no characters transmitted).",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 150",
+    "is_active": true
+  },
+  {
+    "id": "KB-X25-85",
+    "device": "X.25/LAPB",
+    "m_status": "85",
+    "description": "Timeout on receive (no characters received).",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 150",
+    "is_active": true
+  },
+  {
+    "id": "KB-X25-86",
+    "device": "X.25/LAPB",
+    "m_status": "86",
+    "description": "(Reserved).",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 150",
+    "is_active": true
+  },
+  {
+    "id": "KB-X25-87",
+    "device": "X.25/LAPB",
+    "m_status": "87",
+    "description": "Receiver overrun error.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 150",
+    "is_active": true
+  },
+  {
+    "id": "KB-X25-88",
+    "device": "X.25/LAPB",
+    "m_status": "88",
+    "description": "Data mismatch. The data received was not the same as the test pattern transmitted.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 150",
+    "is_active": true
+  },
+  {
+    "id": "KB-X25-89",
+    "device": "X.25/LAPB",
+    "m_status": "89",
+    "description": "No external turnaround detected. The Test Indicator failed to turn ON.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 150",
+    "is_active": true
+  },
+  {
+    "id": "KB-X25-90",
+    "device": "X.25/LAPB",
+    "m_status": "90",
+    "description": "Data-mismatch or FCS error detected.",
+    "action": [],
+    "source": "56XX Diagnostic Status Code Note Book, hlm. 150",
+    "is_active": true
+  }
+]

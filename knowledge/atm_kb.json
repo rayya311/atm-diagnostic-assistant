@@ -1,0 +1,126 @@
+[
+  {
+    "id": "KB-001",
+    "title": "Card reader tidak membaca kartu / card read error",
+    "tags": ["card reader", "kartu", "chip", "magnetic", "dip", "read error"],
+    "errorCodes": ["CR-101", "CR-102"],
+    "symptoms": ["Kartu ditolak atau dikeluarkan kembali", "Layar menampilkan 'kartu tidak dapat dibaca'", "Kartu tersangkut di slot"],
+    "causes": ["Head reader kotor", "Skimming device / benda asing di slot", "Kabel USB/serial card reader longgar", "Shutter card reader macet"],
+    "steps": [
+      "Periksa slot kartu secara visual: pastikan tidak ada skimmer atau benda asing.",
+      "Jalankan diagnostik card reader dari menu supervisor.",
+      "Bersihkan head reader dengan kartu pembersih.",
+      "Periksa kabel dan konektor card reader ke PC modul.",
+      "Jika shutter macet, cek motor dan sensor shutter; ganti unit jika perlu."
+    ],
+    "safety": "Matikan daya sebelum mencabut konektor. Jika ada indikasi skimmer, hentikan layanan dan laporkan ke tim keamanan."
+  },
+  {
+    "id": "KB-002",
+    "title": "Cash dispenser jam / uang macet di jalur",
+    "tags": ["dispenser", "jam", "macet", "uang", "note", "transport", "pick"],
+    "errorCodes": ["CD-201", "CD-210", "CD-215"],
+    "symptoms": ["Transaksi gagal saat penarikan tunai", "Suara mesin tertahan", "Uang tidak keluar tetapi saldo terdebet"],
+    "causes": ["Uang lecet, lembab, atau menempel", "Roller pick kotor atau aus", "Sensor double-note kotor", "Kaset tidak terpasang sempurna"],
+    "steps": [
+      "Buka brankas dengan prosedur dual-control, keluarkan kaset.",
+      "Periksa jalur transport dan buang uang yang tersangkut.",
+      "Bersihkan roller pick dan sensor dengan lap bebas serat.",
+      "Periksa kondisi uang di kaset; ganti uang lecet atau lembab.",
+      "Pasang ulang kaset hingga terkunci, lalu jalankan tes dispense.",
+      "Catat transaksi gagal untuk proses rekonsiliasi dan reversal."
+    ],
+    "safety": "Brankas hanya boleh dibuka dengan dual-control. Matikan daya modul dispenser sebelum menyentuh roller."
+  },
+  {
+    "id": "KB-003",
+    "title": "Receipt printer tidak mencetak atau kertas macet",
+    "tags": ["printer", "receipt", "struk", "kertas", "thermal"],
+    "errorCodes": ["RP-301", "RP-302"],
+    "symptoms": ["Struk tidak keluar", "Cetakan pudar atau terpotong", "Indikator paper out menyala"],
+    "causes": ["Kertas habis atau salah pasang", "Head thermal kotor", "Sensor paper out kotor", "Pisau pemotong macet"],
+    "steps": [
+      "Periksa sisa kertas dan arah gulungan thermal (sisi cetak menghadap head).",
+      "Buka printer, bersihkan head thermal dengan isopropyl alcohol.",
+      "Bersihkan sensor kertas dan periksa pisau pemotong.",
+      "Jalankan test print dari menu supervisor."
+    ],
+    "safety": "Head thermal bisa panas; tunggu dingin sebelum dibersihkan."
+  },
+  {
+    "id": "KB-004",
+    "title": "ATM offline / tidak terhubung ke host",
+    "tags": ["offline", "network", "host", "jaringan", "koneksi", "router", "vpn"],
+    "errorCodes": ["NW-401", "NW-402"],
+    "symptoms": ["Layar 'Sedang tidak dapat melayani'", "Semua transaksi timeout", "Status host disconnected"],
+    "causes": ["Router/modem mati atau hang", "Kabel LAN atau antena bermasalah", "Gangguan provider/VPN", "Konfigurasi IP berubah"],
+    "steps": [
+      "Periksa lampu indikator router/modem.",
+      "Ping gateway dan IP host dari PC ATM.",
+      "Periksa kabel LAN dan konektor; ganti jika rusak.",
+      "Restart router, lalu restart aplikasi ATM.",
+      "Jika gateway bisa di-ping tetapi host tidak, eskalasi ke tim jaringan/provider."
+    ],
+    "safety": "Jangan mengubah konfigurasi jaringan tanpa otorisasi tim jaringan."
+  },
+  {
+    "id": "KB-005",
+    "title": "Kaset uang habis / cassette empty atau low cash",
+    "tags": ["kaset", "cassette", "cash", "empty", "low", "replenish", "isi uang"],
+    "errorCodes": ["CS-501", "CS-502"],
+    "symptoms": ["Nominal tertentu tidak tersedia", "Peringatan low cash", "Kaset dinyatakan kosong padahal masih ada uang"],
+    "causes": ["Uang memang habis", "Sensor kaset salah baca", "Pengaturan denominasi tidak sesuai", "Kaset belum di-reset setelah pengisian"],
+    "steps": [
+      "Cek counter kaset di menu supervisor dan bandingkan dengan fisik.",
+      "Jika uang ada tetapi terbaca kosong, bersihkan sensor dan pasang ulang kaset.",
+      "Pastikan setting denominasi sesuai isi kaset.",
+      "Lakukan proses replenishment dan reset counter sesuai SOP."
+    ],
+    "safety": "Pengisian uang wajib dual-control dan dicatat pada berita acara."
+  },
+  {
+    "id": "KB-006",
+    "title": "Encrypting PIN Pad (EPP) tidak merespons",
+    "tags": ["epp", "pin pad", "keypad", "tombol", "enkripsi"],
+    "errorCodes": ["PP-601"],
+    "symptoms": ["Tombol tidak merespons", "Layar tidak menerima PIN", "Error EPP saat startup"],
+    "causes": ["Kabel EPP longgar", "Tombol rusak/aus", "Kunci enkripsi hilang setelah tamper", "Firmware bermasalah"],
+    "steps": [
+      "Periksa kabel dan konektor EPP.",
+      "Jalankan tes keypad dari menu supervisor.",
+      "Jika muncul pesan tamper/key lost, JANGAN reset sendiri; eskalasi ke tim keamanan untuk load ulang master key.",
+      "Ganti unit EPP bila tombol rusak."
+    ],
+    "safety": "EPP menyimpan kunci kriptografi; jangan membuka casing atau memasukkan kunci di luar prosedur key management."
+  },
+  {
+    "id": "KB-007",
+    "title": "Reject bin penuh / banyak uang ditolak",
+    "tags": ["reject", "bin", "purge", "uang ditolak", "reject bin"],
+    "errorCodes": ["RB-701", "RB-702"],
+    "symptoms": ["Peringatan reject bin full", "Dispense sering menolak uang", "Uang reject bertambah cepat"],
+    "causes": ["Reject bin belum dikosongkan", "Kualitas uang buruk", "Sensor ketebalan perlu kalibrasi"],
+    "steps": [
+      "Kosongkan reject bin dengan dual-control dan catat jumlahnya.",
+      "Reset counter reject bin.",
+      "Ganti uang berkualitas buruk di kaset.",
+      "Jika reject tetap tinggi, bersihkan dan kalibrasi sensor ketebalan."
+    ],
+    "safety": "Uang reject harus dihitung dan dicatat sebelum dimasukkan kembali."
+  },
+  {
+    "id": "KB-008",
+    "title": "ATM tidak menyala atau restart berulang",
+    "tags": ["power", "mati", "restart", "ups", "listrik", "boot", "psu"],
+    "errorCodes": ["PW-801"],
+    "symptoms": ["Layar mati total", "Mesin restart terus", "Bunyi beep saat booting"],
+    "causes": ["Suplai listrik atau UPS bermasalah", "Power supply unit rusak", "Kabel power longgar", "Storage/OS korup"],
+    "steps": [
+      "Ukur tegangan input dan cek breaker serta UPS.",
+      "Periksa kabel power internal dan indikator PSU.",
+      "Catat pola beep atau kode boot, lalu cocokkan dengan manual.",
+      "Jika restart berulang setelah power normal, eskalasi ke vendor untuk cek PC core."
+    ],
+    "safety": "Bahaya listrik: pengukuran hanya oleh teknisi berwenang, gunakan alat ukur yang sesuai."
+  }
+]

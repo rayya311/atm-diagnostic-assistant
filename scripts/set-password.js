@@ -1,9 +1,10 @@
-// Ganti password user.
+// Ganti password user (berlaku untuk DB_DRIVER sqlite maupun supabase).
 // Pemakaian: npm run set-password -- <username>
 // Password diminta lewat input tersembunyi (tidak masuk riwayat shell).
 
 import readline from 'node:readline';
-import { db, hash } from '../db.js';
+import { hash } from '../password.js';
+import { createStore } from '../store/index.js';
 
 const username = process.argv[2];
 
@@ -12,10 +13,13 @@ if (!username) {
   process.exit(1);
 }
 
-const user = db.prepare('SELECT id FROM users WHERE username = ?').get(username);
+const store = createStore();
+await store.init();
+
+const user = await store.users.findByUsername(username);
 
 if (!user) {
-  console.error(`User "${username}" tidak ditemukan.`);
+  console.error(`User "${username}" tidak ditemukan (database: ${store.driver}).`);
   process.exit(1);
 }
 
@@ -47,6 +51,7 @@ if (password !== confirm) {
   process.exit(1);
 }
 
-db.prepare('UPDATE users SET pass = ? WHERE id = ?').run(hash(password), user.id);
+await store.users.setPassword(user.id, hash(password));
+await store.close();
 
-console.log(`Password user "${username}" berhasil diganti.`);
+console.log(`Password user "${username}" berhasil diganti (database: ${store.driver}).`);

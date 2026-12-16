@@ -15,3 +15,11 @@ node_modules/
 # Log
 *.log
 npm-debug.log*
+
+# Master lokasi ATM (data operasional pelanggan)
+data/lokasi-atm.csv
+data/sn-dobel.csv
+
+# Tabel tindakan perusahaan (ekspor dari kirim.xlsx)
+data/kirim-actions.csv
+kirim.xlsx
